@@ -1,21 +1,17 @@
 using Sirenix.OdinInspector;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>
 /// Similar to a Singleton except it will override the current instance instead of destroying it
 /// </summary>
-public abstract class MonoStaticInstance<T> : SerializedMonoBehaviour
+public abstract partial class MonoStaticInstance<T> : SerializedMonoBehaviour
 	where T : MonoBehaviour
 {
+	[AutoStaticsCleanup]
 	public static T Instance { get; private set; }
 
 	protected virtual void Awake() => Instance = this as T;
-
-	protected virtual void OnApplicationQuit()
-	{
-		Instance = null;
-		Destroy(gameObject);
-	}
 }
 
 /// <summary>
