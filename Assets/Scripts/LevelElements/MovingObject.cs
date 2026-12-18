@@ -3,7 +3,7 @@ using UnityEngine;
 // platform that moves back and forth in a straight line.
 // the position is computed analytically so hopefully platforms
 // don't go out of sync when you mess with time?
-public class MovingPlatform : TimeScaleBehaviour
+public class MovingObject : TimeScaleBehaviour
 {
     [Header("Params")]
     public Rigidbody2D Rb;
