@@ -1,3 +1,4 @@
+using System;
 using Animancer;
 using Player;
 using UnityEngine;
@@ -13,6 +14,36 @@ public class PlayerVisualsController : MonoBehaviour
 
 	[SerializeField]
 	private AnimancerComponent _animancerComponent;
+
+	[SerializeField]
+	private AfterImagesVfx _afterImages;
+
+	[Header("Settings")]
+	[SerializeField]
+	private Gradient _dashColor;
+
+	[SerializeField]
+	private Gradient _doubleJumpColor;
+
+	[SerializeField]
+	private float _doubleJumpFadeDuration;
+
+	private void OnEnable()
+	{
+		_characterController.OnDashStart += StartDashAfterimages;
+		_characterController.OnAirJump += StartDoubleJumpAfterimages;
+		_characterController.OnDashEnd += StopAfterimages;
+	}
+
+	private void OnDisable()
+	{
+		if (_characterController)
+		{
+			_characterController.OnDashStart -= StartDashAfterimages;
+			_characterController.OnAirJump -= StartDoubleJumpAfterimages;
+			_characterController.OnDashEnd -= StopAfterimages;
+		}
+	}
 
 	private void Update()
 	{
@@ -32,5 +63,20 @@ public class PlayerVisualsController : MonoBehaviour
 			localScale.y,
 			localScale.z
 		);
+	}
+
+	private void StartDashAfterimages()
+	{
+		_afterImages.StartImages(_dashColor);
+	}
+
+	private void StartDoubleJumpAfterimages()
+	{
+		_afterImages.StartImages(_doubleJumpColor, _doubleJumpFadeDuration);
+	}
+
+	private void StopAfterimages()
+	{
+		_afterImages.EndImages();
 	}
 }
