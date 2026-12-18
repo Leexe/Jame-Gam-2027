@@ -53,6 +53,12 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  _loadingSceneName: AsyncLoader
+  _mainMenuSceneName: MainMenu
+  _levelSceneNames:
+  - Level1
+  - Level2
+  - Level3
   _debugMessages: 0
   OnGamePaused:
     m_PersistentCalls:

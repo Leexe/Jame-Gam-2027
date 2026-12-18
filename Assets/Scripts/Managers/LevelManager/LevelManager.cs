@@ -6,12 +6,11 @@ using UnityEngine.SceneManagement;
 
 public class LevelManager : PersistentMonoSingleton<LevelManager>
 {
-	public enum SceneNames
-	{
-		Loading,
-		MainMenu,
-		Game,
-	}
+	[SerializeField]
+	private string _loadingSceneName;
+
+	[SerializeField]
+	private string _mainMenuSceneName;
 
 	[SerializeField]
 	private bool _debugMessages;
@@ -29,6 +28,10 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 	// Private Variables
 	private AsyncOperation _asyncOperation;
 
+	// Public Getters
+	public string LoadingSceneName => _loadingSceneName;
+	public string MainMenuSceneName => _mainMenuSceneName;
+
 	private void OnEnable()
 	{
 		SceneManager.sceneLoaded += SceneLoaded;
@@ -43,7 +46,7 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 	{
 		RemoveDuplicateEventSystems(scene);
 
-		if (scene.buildIndex == (int)SceneNames.Game)
+		if (scene.name != _loadingSceneName && scene.name != _mainMenuSceneName)
 		{
 			HideCursor();
 		}
@@ -98,7 +101,7 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 	/// Loads up the scene asynchronously
 	/// </summary>
 	/// <param name="sceneName"></param>
-	public void LoadSceneAsync(SceneNames sceneName)
+	public void LoadSceneAsync(string sceneName)
 	{
 		StartCoroutine(LoadSceneAsyncEnumerator(sceneName));
 	}
@@ -107,10 +110,10 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 	/// Helper method for loading up a scene asynchronously
 	/// </summary>
 	/// <param name="sceneName">Scene Name To Load</param>
-	private IEnumerator LoadSceneAsyncEnumerator(SceneNames sceneName)
+	private IEnumerator LoadSceneAsyncEnumerator(string sceneName)
 	{
 		// Start loading the scene asynchronously in the background
-		_asyncOperation = SceneManager.LoadSceneAsync((int)sceneName, LoadSceneMode.Single);
+		_asyncOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
 
 		if (_asyncOperation != null)
 		{
@@ -141,11 +144,11 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 		}
 	}
 
-	public void UnloadSceneAsync(SceneNames sceneName)
+	public void UnloadSceneAsync(string sceneName)
 	{
-		if (SceneManager.GetSceneByBuildIndex((int)sceneName).isLoaded)
+		if (SceneManager.GetSceneByName(sceneName).isLoaded)
 		{
-			SceneManager.UnloadSceneAsync((int)sceneName);
+			SceneManager.UnloadSceneAsync(sceneName);
 		}
 	}
 
@@ -164,8 +167,8 @@ public class LevelManager : PersistentMonoSingleton<LevelManager>
 	/// Switches to a different scene
 	/// </summary>
 	/// <param name="sceneName">Scene Name To Switch To</param>
-	public void SwitchScenes(SceneNames sceneName)
+	public void SwitchScenes(string sceneName)
 	{
-		SceneManager.LoadSceneAsync((int)sceneName);
+		SceneManager.LoadSceneAsync(sceneName);
 	}
 }

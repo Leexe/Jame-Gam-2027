@@ -153,7 +153,7 @@ MonoBehaviour:
   - Music
   - SFX
   - AMB
-  Scene: Main
+  Scene: MainMenu
 --- !u!4 &1557461027
 Transform:
   m_ObjectHideFlags: 0

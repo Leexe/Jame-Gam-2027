@@ -1395,9 +1395,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6734569161705387877, guid: ff5be6791560345cca12083022a32cf5, type: 3}
+      propertyPath: LoadingSceneName
+      value: AsyncLoader
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734569161705387877, guid: ff5be6791560345cca12083022a32cf5, type: 3}
+      propertyPath: MainMenuSceneName
+      value: Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734569161705387877, guid: ff5be6791560345cca12083022a32cf5, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 6734569161705387877, guid: ff5be6791560345cca12083022a32cf5, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 7210974108583797648, guid: ff5be6791560345cca12083022a32cf5, type: 3}
       propertyPath: m_Name
       value: Level Manager
