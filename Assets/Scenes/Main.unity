@@ -1065,8 +1065,8 @@ MonoBehaviour:
   TargetOffset: {x: 0, y: 0, z: 0}
   Damping: {x: 0.1, y: 0.5, z: 0}
   Lookahead:
-    Enabled: 0
-    Time: 0.765
+    Enabled: 1
+    Time: 0.543
     Smoothing: 8.1
     IgnoreY: 1
 --- !u!1 &1655825855

@@ -59,6 +59,7 @@ public partial class CharacterController
 				{
 					_dashDir = LookDir;
 					OnGroundDash?.Invoke();
+					OnDashStart?.Invoke();
 					_dashActiveCounter = _dashActive;
 					_dashStunCounter = _dashStun;
 					_dashCooldownCounter = _dashCooldown;
@@ -77,6 +78,7 @@ public partial class CharacterController
 				{
 					_dashDir = LookDir;
 					OnAirDash?.Invoke();
+					OnDashStart?.Invoke();
 					_dashActiveCounter = _dashActive;
 					_dashStunCounter = _dashStun;
 					_dashCooldownCounter = _dashCooldown;
@@ -128,6 +130,7 @@ public partial class CharacterController
 				_allowPlayerControl = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
+				OnDashEnd?.Invoke();
 				break;
 			}
 
@@ -163,6 +166,7 @@ public partial class CharacterController
 				_allowPlayerControl = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
+				OnDashEnd?.Invoke();
 				break;
 			}
 		}

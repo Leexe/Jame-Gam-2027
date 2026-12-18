@@ -123,6 +123,8 @@ public partial class CharacterController : MonoBehaviour
 
 	// Events
 	public Action OnAirJump;
+	public Action OnDashStart;
+	public Action OnDashEnd;
 	public Action OnGroundJump;
 	public Action OnGroundDash;
 	public Action OnAirDash;
