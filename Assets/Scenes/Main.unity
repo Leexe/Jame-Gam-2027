@@ -791,9 +791,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _rb: {fileID: 885126148}
-  _moveSpeed: 8
+  _baseMoveSpeed: 5
   _horizontalAcceleration: 10
   _horizontalDeacceleration: 15
+  _allowAirDash: 1
+  _maxAirDash: 1
+  _dashPowerMult: 1.1
+  _airDashPowerMult: 0.75
+  _dashBuffer: 0.1
+  _dashCooldown: 1
+  _dashActive: 0.5
+  _dashStun: 0.2
   _maxAirJumps: 1
   _jumpPower: 8
   _maxFallSpeed: 15
@@ -1028,7 +1036,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5377358, g: 0.45910463, b: 0.45910463, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1477,21 +1485,21 @@ MonoBehaviour:
   CameraDistance: 10
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0.000000011175871, y: -0.000000077299774}
+    ScreenPosition: {x: 0, y: 0}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.06, y: 0.012383902}
+      Size: {x: 0.04, y: 0}
     HardLimits:
       Enabled: 1
-      Size: {x: 0.6012905, y: 0.17254876}
+      Size: {x: 0.6, y: 0.25}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0.1, y: 0.6, z: 0.6}
+  Damping: {x: 0.1, y: 0.5, z: 0}
   Lookahead:
-    Enabled: 1
-    Time: 0.173
-    Smoothing: 9.6
+    Enabled: 0
+    Time: 0.765
+    Smoothing: 8.1
     IgnoreY: 1
 --- !u!1 &1655825855
 GameObject:

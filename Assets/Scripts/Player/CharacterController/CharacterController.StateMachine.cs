@@ -1,0 +1,221 @@
+using Player;
+using UnityEngine;
+
+public partial class CharacterController
+{
+	private void TransitionState(MovementStates newState)
+	{
+		// Don't transition if the states are the same
+		if (newState == MovementState)
+		{
+			return;
+		}
+
+		// If you can't exit the state cancle the transtion
+		if (!ExitState(MovementState, newState))
+		{
+			return;
+		}
+
+		// Enter the requested state
+		EnterState(MovementState, newState);
+		MovementState = newState;
+	}
+
+	private void EnterState(MovementStates oldState, MovementStates newState)
+	{
+		switch (newState)
+		{
+			case MovementStates.Stable:
+			{
+				break;
+			}
+
+			case MovementStates.GroundJump:
+			{
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
+				_jumpBufferCounter = 0f;
+				_coyoteTimeCounter = 0f;
+				_jumpCooldownCounter = _jumpCooldown;
+				OnGroundJump?.Invoke();
+				break;
+			}
+
+			case MovementStates.AirJump:
+			{
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
+				_numAirJumps--;
+				_jumpCooldownCounter = _jumpCooldown;
+				OnAirJump?.Invoke();
+				break;
+			}
+
+			case MovementStates.GroundDash:
+			{
+				_allowPlayerControl = false;
+				SetHorSpeed(_dashPowerMult * _baseMoveSpeed * LookDir);
+				// Reset dash only if not already in a dash state
+				if (_dashActiveCounter <= 0f)
+				{
+					_dashDir = LookDir;
+					OnGroundDash?.Invoke();
+					_dashActiveCounter = _dashActive;
+					_dashStunCounter = _dashStun;
+					_dashCooldownCounter = _dashCooldown;
+					_dashBufferCounter = 0f;
+				}
+				break;
+			}
+
+			case MovementStates.AirDash:
+			{
+				_allowPlayerControl = false;
+				SetHorSpeed(_airDashPowerMult * _baseMoveSpeed * LookDir);
+				_numAirDash--;
+				// Reset dash only if not already in a dash state
+				if (_dashActiveCounter <= 0f)
+				{
+					_dashDir = LookDir;
+					OnAirDash?.Invoke();
+					_dashActiveCounter = _dashActive;
+					_dashStunCounter = _dashStun;
+					_dashCooldownCounter = _dashCooldown;
+					_dashBufferCounter = 0f;
+				}
+				break;
+			}
+		}
+	}
+
+	private bool ExitState(MovementStates oldState, MovementStates newState)
+	{
+		switch (oldState)
+		{
+			case MovementStates.Stable:
+			{
+				break;
+			}
+
+			case MovementStates.GroundDash:
+			{
+				if (_dashActiveCounter > 0f)
+				{
+					// Enter the air dash state but don't reset dash counters
+					if (newState == MovementStates.AirDash)
+					{
+						return true;
+					}
+					// If the player doesn't input opposite, then continue the dash
+					else if (newState is MovementStates.Stable or MovementStates.Running)
+					{
+						if (_dashStunCounter > 0f)
+						{
+							return false;
+						}
+
+						if (LookDir == _dashDir)
+						{
+							return false;
+						}
+					}
+					// Transition to air dash if suddenly in air
+					else if (newState is MovementStates.InAir)
+					{
+						TransitionState(MovementStates.AirDash);
+						return false;
+					}
+				}
+				_allowPlayerControl = true;
+				_dashActiveCounter = 0f;
+				_dashStunCounter = 0f;
+				break;
+			}
+
+			case MovementStates.AirDash:
+			{
+				if (_dashActiveCounter > 0f)
+				{
+					// Enter the ground dash state but don't reset dash counters
+					if (newState == MovementStates.GroundDash)
+					{
+						return true;
+					}
+					// If the player doesn't input opposite, then continue the air dash
+					else if (newState is MovementStates.InAir)
+					{
+						if (_dashStunCounter > 0f)
+						{
+							return false;
+						}
+
+						if (LookDir == _dashDir)
+						{
+							return false;
+						}
+					}
+					// Transition to ground dash if suddenly on ground
+					else if (newState is MovementStates.Running or MovementStates.Stable)
+					{
+						TransitionState(MovementStates.GroundDash);
+						return false;
+					}
+				}
+				_allowPlayerControl = true;
+				_dashActiveCounter = 0f;
+				_dashStunCounter = 0f;
+				break;
+			}
+		}
+
+		return true;
+	}
+
+	private void HandleStates()
+	{
+		if (IsGrounded())
+		{
+			// Ground Jump: If buffered and is grounded / coyote time
+			if (
+				_jumpCooldownCounter <= 0f
+				&& _jumpBufferCounter > 0f
+				&& _coyoteTimeCounter > 0f
+				&& _rb.linearVelocityY <= 0.01f
+			)
+			{
+				TransitionState(MovementStates.GroundJump);
+			}
+			// Ground Dash
+			else if (_dashCooldownCounter <= 0f && _dashBufferCounter > 0f)
+			{
+				TransitionState(MovementStates.GroundDash);
+			}
+			else if (Mathf.Abs(_rb.linearVelocityX) > 0f)
+			{
+				TransitionState(MovementStates.Running);
+			}
+			// Stable
+			else
+			{
+				TransitionState(MovementStates.Stable);
+			}
+		}
+		else
+		{
+			// Air Jump: If player has air jumps and in the air
+			if (_jumpCooldownCounter <= 0f && _jumpBufferCounter > 0f && _numAirJumps != 0)
+			{
+				TransitionState(MovementStates.AirJump);
+			}
+			// Air Dashing
+			else if (_allowAirDash && _dashCooldownCounter <= 0f && _dashBufferCounter > 0f)
+			{
+				TransitionState(MovementStates.AirDash);
+			}
+			// In Air
+			else
+			{
+				TransitionState(MovementStates.InAir);
+			}
+		}
+	}
+}
