@@ -2,6 +2,7 @@ using UnityEngine;
 
 // a spinning thing.
 // the children do not spin with it.
+[SelectionBase]
 public class SpinningAssembly : TimeScaleBehaviour
 {
 	[Header("Params")]
@@ -44,10 +45,16 @@ public class SpinningAssembly : TimeScaleBehaviour
 
 	private void OnDrawGizmos()
 	{
+        float largestDistance = 1f;
+
 		foreach (Rigidbody2D rb in _elements)
 		{
 			Gizmos.color = Color.limeGreen;
 			Gizmos.DrawLine(transform.position, rb.transform.position);
+            largestDistance = Mathf.Max(largestDistance, Vector2.Distance(transform.position, rb.transform.position));
 		}
+
+        Gizmos.color = Color.white;
+        Gizmos.DrawWireSphere(transform.position, largestDistance);
 	}
 }
