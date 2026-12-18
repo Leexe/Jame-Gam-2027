@@ -113,7 +113,7 @@ public partial class CharacterController : MonoBehaviour
 	private bool _enableDebugging = true;
 
 	private float HorizontalMovement => _movementInput.x;
-	private int LookDir => _isLookingRight ? 1 : -1;
+	public int LookDir => _isLookingRight ? 1 : -1;
 
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
