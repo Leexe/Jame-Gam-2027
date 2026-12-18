@@ -8,8 +8,13 @@ public class TimeManager : MonoSingleton<TimeManager>
 	private bool _isPaused = false;
 	private float _debugTimeScale = 1f;
 
+	[HideInInspector]
 	public float GameplayTimeScale1 = 1f; // for slowmo vfx
+
+	[HideInInspector]
 	public float GameplayTimeScale2 = 1f; // for freezeframe vfx
+
+	[HideInInspector]
 	public float TimestopStrength = 0f; // in-game timestop
 
 	public float GameplayTimeScale => GameplayTimeScale1 * GameplayTimeScale2;
