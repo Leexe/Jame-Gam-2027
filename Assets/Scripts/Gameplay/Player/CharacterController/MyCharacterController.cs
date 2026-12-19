@@ -262,7 +262,10 @@ public partial class MyCharacterController : MonoBehaviour
 		_rb.linearVelocityX = force;
 	}
 
-	public void Stun(float duration) { }
+	public void Stun(float duration)
+	{
+		_stunCounter = duration;
+	}
 
 	// Debug
 

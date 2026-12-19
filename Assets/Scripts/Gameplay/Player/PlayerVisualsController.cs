@@ -108,10 +108,10 @@ public class PlayerVisualsController : MonoBehaviour
 		);
 	}
 
-	private void PlayDamageEffect(float _)
+	private void PlayDamageEffect()
 	{
 		_spriteColorSequence.Stop();
-		float blinkDuration = _playerSettings.InvincibilityTimeAfterDamage - _playerSettings.HitStunDuration;
+		float blinkDuration = _playerSettings.HitInvincibility - _playerSettings.HitStunDuration;
 		int blinkingCycles = Mathf.CeilToInt(blinkDuration / _iframeBlinkInterval);
 		_spriteColorSequence = Sequence
 			.Create()

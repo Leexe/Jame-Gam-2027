@@ -1,3 +1,4 @@
+using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,6 +23,7 @@ public class HealthController : MonoBehaviour
 	private float _maxHealth;
 	private float _regeneration;
 	private bool _isInvincible;
+	private Tween _invincibilityTween;
 
 	public bool IsDead { get; private set; }
 
@@ -39,7 +41,7 @@ public class HealthController : MonoBehaviour
 				return false;
 			}
 
-			if (_healthSO.ToggleInvincibilityFramesAfterHit && _timeSinceHurt <= _healthSO.InvincibilityTimeAfterDamage)
+			if (_isInvincible)
 			{
 				return false;
 			}
@@ -135,14 +137,21 @@ public class HealthController : MonoBehaviour
 		IsDead = false;
 
 		_regeneration = _healthSO.ToggleRegeneration ? _healthSO.BaseRegen : 0f;
-		_timeSinceHurt =
-			_healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility ? 0f : float.MaxValue;
-		_isInvincible = _healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility;
+		_timeSinceHurt = float.MaxValue;
+		if (_healthSO.SpawnInvincibility > 0f)
+		{
+			StartInvincibility(_healthSO.SpawnInvincibility);
+		}
 	}
 
 	private void Start()
 	{
 		InitializeHealth();
+	}
+
+	private void OnDisable()
+	{
+		_invincibilityTween.Stop();
 	}
 
 	private void InitializeHealth()
@@ -158,15 +167,6 @@ public class HealthController : MonoBehaviour
 	private void Update()
 	{
 		HandleRegeneration(Time.deltaTime);
-		if (
-			_isInvincible
-			&& _healthSO.ToggleInvincibilityFramesAfterHit
-			&& _timeSinceHurt > _healthSO.InvincibilityTimeAfterDamage
-		)
-		{
-			_isInvincible = false;
-			_healthSO.Channel?.RaiseIFramesEnd();
-		}
 		_timeSinceHurt += Time.deltaTime;
 	}
 
@@ -206,7 +206,7 @@ public class HealthController : MonoBehaviour
 		float previousHealth = Health;
 		Health = 0f;
 		IsDead = true;
-		_isInvincible = false;
+		EndInvincibility();
 
 		if (!Mathf.Approximately(Health, previousHealth))
 		{
@@ -253,9 +253,10 @@ public class HealthController : MonoBehaviour
 	/// Make the entity take the given amount of damage and mark the entity as dead when health is less than or equal to 0
 	/// </summary>
 	/// <param name="damage">Damage to take</param>
+	/// <param name="triggerIFrames">Whether to trigger iframes on hit</param>
 	[TabGroup("Details", "Debug")]
 	[Button("Take Damage")]
-	public void TakeDamage(float damage)
+	public void TakeDamage(float damage, bool triggerIFrames = true)
 	{
 		if (CanTakeDamage)
 		{
@@ -281,10 +282,9 @@ public class HealthController : MonoBehaviour
 			// If entity doesn't die, then toggle iframes
 			else
 			{
-				if (_healthSO.ToggleInvincibilityFramesAfterHit)
+				if (triggerIFrames && _healthSO.HitInvincibility > 0f)
 				{
-					_healthSO.Channel?.RaiseIFramesStart(_healthSO.InvincibilityTimeAfterDamage);
-					_isInvincible = true;
+					StartInvincibility(_healthSO.SpawnInvincibility);
 				}
 			}
 		}
@@ -307,16 +307,14 @@ public class HealthController : MonoBehaviour
 		Health = Mathf.Clamp(healAmount, 0, _maxHealth);
 		float diff = Health - previousHealth;
 
-		if (_healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility)
+		// If the player has spawn iframes, give them it
+		if (_healthSO.SpawnInvincibility > 0f)
 		{
-			_isInvincible = true;
-			_timeSinceHurt = 0f;
-			_healthSO.Channel?.RaiseIFramesStart(_healthSO.InvincibilityTimeAfterDamage);
+			StartInvincibility(_healthSO.HitInvincibility);
 		}
 		else
 		{
-			_isInvincible = false;
-			_timeSinceHurt = float.MaxValue;
+			EndInvincibility();
 		}
 
 		OnRevive?.Invoke(Health, _maxHealth);
@@ -349,6 +347,50 @@ public class HealthController : MonoBehaviour
 
 		OnHealthChanged?.Invoke(diff, Health, _maxHealth);
 		_healthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
+	}
+
+	/// <summary>
+	/// Prevent the player from being hit
+	/// </summary>
+	public void StartInvincibility()
+	{
+		if (IsDead)
+		{
+			return;
+		}
+
+		_invincibilityTween.Stop();
+		_isInvincible = true;
+		_healthSO.Channel?.RaiseIFramesStart();
+	}
+
+	/// <summary>
+	/// Prevent the player from being hit
+	/// </summary>
+	public void StartInvincibility(float duration)
+	{
+		if (IsDead)
+		{
+			return;
+		}
+
+		_isInvincible = true;
+		_invincibilityTween.Stop();
+		_invincibilityTween = Tween.Delay(duration, EndInvincibility);
+		_healthSO.Channel?.RaiseIFramesStart();
+	}
+
+	/// <summary>
+	/// Allow the player to be hit
+	/// </summary>
+	public void EndInvincibility()
+	{
+		if (_isInvincible)
+		{
+			_healthSO.Channel?.RaiseIFramesEnd();
+		}
+		_invincibilityTween.Stop();
+		_isInvincible = false;
 	}
 
 	/// <summary>

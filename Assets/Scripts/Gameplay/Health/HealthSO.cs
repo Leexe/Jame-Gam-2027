@@ -48,17 +48,12 @@ public class HealthSO : ScriptableObject
 	public float RegenerationDelay { get; private set; }
 
 	[field: TabGroup("Details", "Invincibility")]
-	[field: Tooltip("If true, the entity will be invincible for a short time after taking damage")]
+	[field: Tooltip("How long the i-frames last after spawning in")]
 	[field: SerializeField]
-	[field: ToggleLeft]
-	public bool ToggleInvincibilityFramesAfterHit { get; private set; }
-
-	[field: TabGroup("Details", "Invincibility")]
-	[field: Tooltip("If true, the entity will be invincible for a short time after spawning")]
-	[field: SerializeField]
-	[field: ShowIf("ToggleInvincibilityFramesAfterHit")]
+	[field: MinValue(0)]
+	[field: SuffixLabel("seconds")]
 	[field: Indent]
-	public bool SpawnInvincibility { get; private set; }
+	public float SpawnInvincibility { get; private set; } = 1f;
 
 	[field: TabGroup("Details", "Invincibility")]
 	[field: Tooltip("How long the i-frames last after getting damaged")]
@@ -67,7 +62,7 @@ public class HealthSO : ScriptableObject
 	[field: MinValue(0)]
 	[field: SuffixLabel("seconds")]
 	[field: Indent]
-	public float InvincibilityTimeAfterDamage { get; private set; } = 1f;
+	public float HitInvincibility { get; private set; } = 1f;
 
 	[field: TabGroup("Details", "Debug")]
 	[field: Tooltip("When enabled, the entity cannot take damage")]

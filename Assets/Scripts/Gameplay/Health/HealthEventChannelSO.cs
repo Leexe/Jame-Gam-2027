@@ -62,11 +62,11 @@ public class HealthEventChannelSO : ScriptableObject
 	/// Event triggered when entity gets i-frames
 	/// Parameters: Invincibility Duration
 	/// </summary>
-	public UnityAction<float> OnIFramesStart;
+	public UnityAction OnIFramesStart;
 
-	public void RaiseIFramesStart(float duration)
+	public void RaiseIFramesStart()
 	{
-		OnIFramesStart?.Invoke(duration);
+		OnIFramesStart?.Invoke();
 	}
 
 	/// <summary>
