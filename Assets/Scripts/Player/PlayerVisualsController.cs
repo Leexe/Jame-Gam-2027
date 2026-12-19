@@ -1,4 +1,3 @@
-using System;
 using Animancer;
 using Player;
 using PrimeTween;
