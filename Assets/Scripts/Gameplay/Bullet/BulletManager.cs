@@ -34,7 +34,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 	private bool _drawHitboxes;
 
 	// Events
-	public event Action OnPlayerCollision;
+	public event Action<Bullet> OnPlayerCollision;
 
 	private bool _playerIsTargetable = true;
 	private ContactFilter2D _wallContactFilter;
@@ -224,7 +224,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 					if ((bullet.Position - playerPos).sqrMagnitude < hitRadiusSqr)
 					{
 						DeactivateBullet(i);
-						OnPlayerCollision?.Invoke();
+						OnPlayerCollision?.Invoke(bullet);
 						continue;
 					}
 				}	
