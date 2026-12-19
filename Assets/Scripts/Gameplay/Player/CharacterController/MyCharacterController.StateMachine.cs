@@ -34,6 +34,7 @@ public partial class MyCharacterController
 			case MovementStates.Stunned:
 			{
 				_canInput = false;
+				_applyHorFriction = false;
 				SetBuffersZero();
 				break;
 			}
@@ -62,7 +63,7 @@ public partial class MyCharacterController
 
 			case MovementStates.GroundDash:
 			{
-				_allowPlayerControl = false;
+				_applyHorFriction = false;
 				SetHorSpeed(_playerSettings.DashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
@@ -80,7 +81,7 @@ public partial class MyCharacterController
 
 			case MovementStates.AirDash:
 			{
-				_allowPlayerControl = false;
+				_applyHorFriction = false;
 				SetHorSpeed(_playerSettings.AirDashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
@@ -111,6 +112,7 @@ public partial class MyCharacterController
 			case MovementStates.Stunned:
 			{
 				_canInput = true;
+				_applyHorFriction = true;
 				break;
 			}
 
@@ -143,7 +145,7 @@ public partial class MyCharacterController
 						return false;
 					}
 				}
-				_allowPlayerControl = true;
+				_applyHorFriction = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
 				OnDashEnd?.Invoke();
@@ -179,7 +181,7 @@ public partial class MyCharacterController
 						return false;
 					}
 				}
-				_allowPlayerControl = true;
+				_applyHorFriction = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
 				OnDashEnd?.Invoke();

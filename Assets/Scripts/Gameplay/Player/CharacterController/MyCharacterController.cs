@@ -51,7 +51,7 @@ public partial class MyCharacterController : MonoBehaviour
 	// Misc
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
-	private bool _allowPlayerControl = true;
+	private bool _applyHorFriction = true;
 	public MovementStates MovementState { get; private set; }
 	private bool _prevIsGrounded; // Was the player grounded in the last check
 
@@ -86,17 +86,17 @@ public partial class MyCharacterController : MonoBehaviour
 	private void FixedUpdate()
 	{
 		float deltaTime = Time.fixedDeltaTime;
+		HandleStun(deltaTime);
 		HandleStates();
 		HandleHorizontalFriction();
 		HandleJump(deltaTime);
 		HandleDash(deltaTime);
 		HandleGravity(deltaTime);
-		HandleStun(deltaTime);
 	}
 
 	private void HandleHorizontalFriction()
 	{
-		if (_allowPlayerControl)
+		if (_applyHorFriction)
 		{
 			float speedDiff = (HorizontalMovement * _playerSettings.BaseMoveSpeed) - _rb.linearVelocityX;
 			float accelRate =
@@ -218,12 +218,13 @@ public partial class MyCharacterController : MonoBehaviour
 
 	private void OnMovementInput(Vector2 movement)
 	{
+		_movementInput = movement;
+
 		if (!_canInput)
 		{
 			return;
 		}
 
-		_movementInput = movement;
 		if (HorizontalMovement != 0f)
 		{
 			_isLookingRight = HorizontalMovement > 0f;
