@@ -19,9 +19,8 @@ public class AfterimageInstance : MonoBehaviour
 		_fadeTween.Stop();
 		_spriteRenderer.sprite = sprite;
 		_spriteRenderer.color = color;
-		transform.localScale = t.localScale;
-		transform.localRotation = t.rotation;
-		transform.localPosition = t.position;
+		transform.localScale = t.lossyScale;
+		transform.SetPositionAndRotation(t.position, t.rotation);
 		_fadeTween = Tween.Alpha(_spriteRenderer, startOpacity, 0f, fadeDuration);
 	}
 }

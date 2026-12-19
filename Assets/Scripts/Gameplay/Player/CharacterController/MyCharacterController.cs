@@ -38,7 +38,7 @@ public partial class MyCharacterController : MonoBehaviour
 
 	// Stun
 	private float _stunCounter;
-	private bool _canInput;
+	private bool _canInput = true;
 
 	// Dash
 	private int _numAirDash;
@@ -89,6 +89,7 @@ public partial class MyCharacterController : MonoBehaviour
 		HandleJump(deltaTime);
 		HandleDash(deltaTime);
 		HandleGravity(deltaTime);
+		HandleStun(deltaTime);
 	}
 
 	private void HandleHorizontalFriction()
@@ -159,6 +160,14 @@ public partial class MyCharacterController : MonoBehaviour
 		if (_jumpCooldownCounter >= 0f)
 		{
 			_jumpCooldownCounter -= deltaTime;
+		}
+	}
+
+	private void HandleStun(float deltaTime)
+	{
+		if (_stunCounter >= 0f)
+		{
+			_stunCounter -= deltaTime;
 		}
 	}
 

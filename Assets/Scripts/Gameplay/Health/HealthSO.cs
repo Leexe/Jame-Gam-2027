@@ -16,12 +16,13 @@ public class HealthSO : ScriptableObject
 	[field: ToggleLeft]
 	public bool EnableEventChannel { get; private set; }
 
-	[field: TabGroup("Details", "General")]
-	[field: Tooltip("Event channel to raise events")]
-	[field: SerializeField]
-	[field: ShowIf("_enableEventChannel")]
-	[field: Indent]
-	public HealthEventChannelSO Channel { get; private set; }
+	[TabGroup("Details", "General")]
+	[Tooltip("Event channel to raise events")]
+	[SerializeField]
+	[ShowIf("EnableEventChannel")]
+	[Indent]
+	private HealthEventChannelSO _channel;
+	public HealthEventChannelSO Channel => EnableEventChannel ? _channel : null;
 
 	[field: TabGroup("Details", "Regeneration")]
 	[field: Tooltip("Allows the entity to regenerate health over time")]
@@ -31,7 +32,7 @@ public class HealthSO : ScriptableObject
 
 	[field: TabGroup("Details", "Regeneration")]
 	[field: Tooltip("How much health the entity heals per second")]
-	[field: ShowIf("_toggleRegeneration")]
+	[field: ShowIf("ToggleRegeneration")]
 	[field: SerializeField]
 	[field: MinValue(0)]
 	[field: Indent]
@@ -39,7 +40,7 @@ public class HealthSO : ScriptableObject
 
 	[field: TabGroup("Details", "Regeneration")]
 	[field: Tooltip("How long after being hit does regeneration start")]
-	[field: ShowIf("_toggleRegeneration")]
+	[field: ShowIf("ToggleRegeneration")]
 	[field: SerializeField]
 	[field: MinValue(0)]
 	[field: SuffixLabel("seconds")]
@@ -55,13 +56,13 @@ public class HealthSO : ScriptableObject
 	[field: TabGroup("Details", "Invincibility")]
 	[field: Tooltip("If true, the entity will be invincible for a short time after spawning")]
 	[field: SerializeField]
-	[field: ShowIf("_toggleInvincibilityFramesAfterHit")]
+	[field: ShowIf("ToggleInvincibilityFramesAfterHit")]
 	[field: Indent]
 	public bool SpawnInvincibility { get; private set; }
 
 	[field: TabGroup("Details", "Invincibility")]
 	[field: Tooltip("How long the i-frames last after getting damaged")]
-	[field: ShowIf("_toggleInvincibilityFramesAfterHit")]
+	[field: ShowIf("ToggleInvincibilityFramesAfterHit")]
 	[field: SerializeField]
 	[field: MinValue(0)]
 	[field: SuffixLabel("seconds")]

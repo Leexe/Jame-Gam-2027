@@ -1,3 +1,4 @@
+using AfterImages;
 using Animancer;
 using Player;
 using PrimeTween;
@@ -13,6 +14,9 @@ public class PlayerVisualsController : MonoBehaviour
 	private MyCharacterController _myCharacterController;
 
 	[SerializeField]
+	private PlayerSettingsSO _playerSettings;
+
+	[SerializeField]
 	private HealthEventChannelSO _playerHealth;
 
 	[SerializeField]
@@ -26,15 +30,20 @@ public class PlayerVisualsController : MonoBehaviour
 
 	[Header("After Image Settings")]
 	[SerializeField]
-	private Gradient _dashColor;
+	private AfterimageSettings _dashAfterimageSettings;
 
 	[SerializeField]
-	private Gradient _doubleJumpColor;
-
-	[SerializeField]
-	private float _doubleJumpFadeDuration;
+	private AfterimageSettings _doubleJumpAfterimageSettings;
 
 	[Header("IFrame Settings")]
+	[SerializeField]
+	private Color _hurtColor = Color.red;
+
+	[SerializeField]
+	[Tooltip("How long to hold the hurtColor, before lerping back to the default color")]
+	[Range(0f, 1f)]
+	private float _hurtHold = 0.5f;
+
 	[SerializeField]
 	private float _startIframeAlpha = 1f;
 
@@ -42,13 +51,7 @@ public class PlayerVisualsController : MonoBehaviour
 	private float _endIframeAlpha = 0.3f;
 
 	[SerializeField]
-	[Tooltip("How long to show hurt color before blinking iframes")]
-	private float _damageDuration = 0.1f;
-
-	[SerializeField]
-	private Color _hurtColor = Color.red;
-
-	[SerializeField]
+	[Min(0.01f)]
 	private float _iframeBlinkInterval = 0.08f;
 
 	private Sequence _spriteColorSequence;
@@ -57,12 +60,20 @@ public class PlayerVisualsController : MonoBehaviour
 	{
 		_myCharacterController.OnDashStart += StartDashAfterimages;
 		_myCharacterController.OnAirJump += StartDoubleJumpAfterimages;
-		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_myCharacterController.OnDashEnd += StopAfterimages;
+		_playerHealth.OnIFramesStart += PlayDamageEffect;
+		_playerHealth.OnDeath += PlayDeathEffect;
 	}
 
 	private void OnDisable()
 	{
+		_spriteColorSequence.Stop();
+		if (_spriteGroup)
+		{
+			_spriteGroup.Alpha = 1f;
+			_spriteGroup.Color = Color.white;
+		}
+
 		if (_myCharacterController)
 		{
 			_myCharacterController.OnDashStart -= StartDashAfterimages;
@@ -73,6 +84,7 @@ public class PlayerVisualsController : MonoBehaviour
 		if (_playerHealth)
 		{
 			_playerHealth.OnIFramesStart -= PlayDamageEffect;
+			_playerHealth.OnDeath -= PlayDeathEffect;
 		}
 	}
 
@@ -96,15 +108,14 @@ public class PlayerVisualsController : MonoBehaviour
 		);
 	}
 
-	private void PlayDamageEffect(float duration)
+	private void PlayDamageEffect(float _)
 	{
 		_spriteColorSequence.Stop();
-		int cycles = Mathf.CeilToInt(duration / _iframeBlinkInterval);
+		float blinkDuration = _playerSettings.InvincibilityTimeAfterDamage - _playerSettings.HitStunDuration;
+		int blinkingCycles = Mathf.CeilToInt(blinkDuration / _iframeBlinkInterval);
 		_spriteColorSequence = Sequence
 			.Create()
-			.ChainCallback(() => SetSpriteGroupColor(_hurtColor))
-			.ChainDelay(_damageDuration)
-			.ChainCallback(() => SetSpriteGroupColor(Color.white))
+			.Chain(HurtSequence())
 			.Chain(
 				Tween
 					.Custom(
@@ -114,11 +125,41 @@ public class PlayerVisualsController : MonoBehaviour
 						onValueChange: (sg, val) => sg.Alpha = val,
 						duration: _iframeBlinkInterval,
 						cycleMode: CycleMode.Yoyo,
-						cycles: cycles
+						cycles: blinkingCycles
 					)
 					.OnComplete(_spriteGroup, sg => sg.Alpha = 1f)
 			);
-		;
+	}
+
+	private void PlayDeathEffect()
+	{
+		_spriteColorSequence.Stop();
+		_spriteColorSequence = HurtSequence();
+	}
+
+	private Sequence HurtSequence()
+	{
+		return Sequence
+			.Create()
+			.Chain(
+				Tween.Custom(
+					_spriteGroup,
+					startValue: Color.white,
+					endValue: _hurtColor,
+					onValueChange: (sg, val) => sg.Color = val,
+					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
+				)
+			)
+			.ChainDelay(_playerSettings.HitStunDuration * _hurtHold)
+			.Chain(
+				Tween.Custom(
+					_spriteGroup,
+					startValue: _hurtColor,
+					endValue: Color.white,
+					onValueChange: (sg, val) => sg.Color = val,
+					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
+				)
+			);
 	}
 
 	private void SetSpriteGroupColor(Color color)
@@ -128,12 +169,12 @@ public class PlayerVisualsController : MonoBehaviour
 
 	private void StartDashAfterimages()
 	{
-		_afterImages.StartImages(_dashColor);
+		_afterImages.StartImages(_dashAfterimageSettings);
 	}
 
 	private void StartDoubleJumpAfterimages()
 	{
-		_afterImages.StartImages(_doubleJumpColor, _doubleJumpFadeDuration);
+		_afterImages.StartImages(_doubleJumpAfterimageSettings);
 	}
 
 	private void StopAfterimages()

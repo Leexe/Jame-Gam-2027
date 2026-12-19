@@ -2,7 +2,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerSettingsSO", menuName = "Gameplay/PlayerSettings")]
-public class PlayerSettingsSO : ScriptableObject
+public class PlayerSettingsSO : HealthSO
 {
 	[Header("Horizontal Movement")]
 	public float BaseMoveSpeed = 5f;
@@ -25,7 +25,7 @@ public class PlayerSettingsSO : ScriptableObject
 	public float DashCooldown = 1f;
 
 	[Tooltip("How long the dash last without any input")]
-	public float DashActive = 0.8f;
+	public float DashActive = 0.25f;
 
 	[Tooltip("How long before the dash can be interrupted with an opposite input")]
 	public float DashStun = 0.2f;
@@ -33,6 +33,7 @@ public class PlayerSettingsSO : ScriptableObject
 	[Header("Jumping")]
 	public int MaxAirJumps;
 	public float JumpPower = 7f;
+	public float AirJumpPowerMult = 1f;
 	public float MaxFallSpeed = 15;
 	public float CoyoteTime = 0.1f;
 
@@ -43,9 +44,8 @@ public class PlayerSettingsSO : ScriptableObject
 	public float JumpBuffer = 0.1f;
 
 	[Header("Damage Stun & IFrames")]
-	[Tooltip("How long to stun the player after getting hit")]
+	[Tooltip("Time of disabled inputs")]
 	public float HitStunDuration = 0.4f;
-	public float IframeDuration = 0.75f;
 
 	[Header("Gravity")]
 	public float DefaultGravityScale = 1f;

@@ -1,6 +1,53 @@
 using System.Collections.Generic;
+using AfterImages;
 using PrimeTween;
 using UnityEngine;
+
+namespace AfterImages
+{
+	[System.Serializable]
+	public struct AfterimageSettings
+	{
+		[Tooltip("Gradient to cycle through")]
+		public Gradient DashGradient;
+
+		[Tooltip("The starting opacity of the afterimages")]
+		[Range(0f, 1f)]
+		public float StartOpacity;
+
+		[Tooltip("How long before a afterimage instance fades out")]
+		[Min(0f)]
+		public float FadeDuration;
+
+		[Tooltip("How long to play the afterimages, if negative, then play forever until turned off manually")]
+		public float AfterImageDuration;
+
+		[Tooltip("Interval duration between after image")]
+		[Min(0f)]
+		public float IntervalDuration;
+
+		[Tooltip("How fast to cycle through the gradient")]
+		[Min(0f)]
+		public float GradientSpeed;
+
+		public AfterimageSettings(
+			Gradient dashGradient,
+			float startOpacity,
+			float fadeDuration,
+			float intervalDuration,
+			float gradientSpeed,
+			float afterImageDuration = -1f
+		)
+		{
+			DashGradient = dashGradient;
+			StartOpacity = startOpacity;
+			FadeDuration = fadeDuration;
+			IntervalDuration = intervalDuration;
+			GradientSpeed = gradientSpeed;
+			AfterImageDuration = afterImageDuration;
+		}
+	}
+}
 
 public class AfterImagesVfx : MonoBehaviour
 {
@@ -13,26 +60,15 @@ public class AfterImagesVfx : MonoBehaviour
 
 	[Header("Settings")]
 	[SerializeField]
-	private int _maxPoolCount = 10;
+	[Tooltip("The number of pooled after image instances")]
+	private int _maxPoolCount = 20;
 
-	[SerializeField]
-	private float _startOpacity = 0.6f;
-
-	[SerializeField]
-	private float _fadeDuration = 0.5f;
-
-	[SerializeField]
-	private float _intervalDuration = 0.1f;
-
-	[SerializeField]
-	private float _gradientSpeed = 1f;
-
-	private Gradient _gradient;
+	private AfterimageSettings? _settings;
 	private readonly List<List<AfterimageInstance>> _pool = new();
 	private float _intervalCounter;
 	private int _poolIndex;
 	private bool _enableAfterImages;
-	private Tween _tween;
+	private Tween _shutdownTween;
 
 	private void Start()
 	{
@@ -47,11 +83,22 @@ public class AfterImagesVfx : MonoBehaviour
 		}
 	}
 
+	private void OnDisable()
+	{
+		_shutdownTween.Complete();
+	}
+
 	private void Update()
 	{
+		if (_settings == null)
+		{
+			return;
+		}
+		AfterimageSettings settings = _settings.Value;
+
 		if (!_enableAfterImages)
 		{
-			_intervalDuration -= 0f;
+			_intervalCounter = 0f;
 			return;
 		}
 
@@ -64,33 +111,32 @@ public class AfterImagesVfx : MonoBehaviour
 					.ShowImage(
 						_spriteToCopy[i].transform,
 						_spriteToCopy[i].sprite,
-						_gradient.Evaluate(Mathf.PingPong(Time.time * _gradientSpeed, 1f)),
-						_startOpacity,
-						_fadeDuration
+						settings.DashGradient.Evaluate(Mathf.PingPong(Time.time * settings.GradientSpeed, 1f)),
+						settings.StartOpacity,
+						settings.FadeDuration
 					);
-				_poolIndex = (_poolIndex + 1) % _maxPoolCount;
-				_intervalCounter = _intervalDuration;
 			}
+			_poolIndex = (_poolIndex + 1) % _maxPoolCount;
+			_intervalCounter = settings.IntervalDuration;
 		}
 		_intervalCounter -= Time.deltaTime;
 	}
 
-	public void StartImages(Gradient gradient)
+	public void StartImages(AfterimageSettings settings)
 	{
-		_gradient = gradient;
+		_shutdownTween.Stop();
+		_settings = settings;
+		_intervalCounter = 0f;
 		_enableAfterImages = true;
-	}
-
-	public void StartImages(Gradient gradient, float duration)
-	{
-		_gradient = gradient;
-		_enableAfterImages = true;
-		_tween.Stop();
-		_tween = Tween.Delay(this, duration, script => script.EndImages());
+		if (settings.AfterImageDuration >= 0)
+		{
+			_shutdownTween = Tween.Delay(this, settings.AfterImageDuration, script => script.EndImages());
+		}
 	}
 
 	public void EndImages()
 	{
+		_shutdownTween.Stop();
 		_enableAfterImages = false;
 	}
 }

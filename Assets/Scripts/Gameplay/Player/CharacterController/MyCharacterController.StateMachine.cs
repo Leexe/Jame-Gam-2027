@@ -50,7 +50,10 @@ public partial class MyCharacterController
 
 			case MovementStates.AirJump:
 			{
-				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _playerSettings.JumpPower);
+				_rb.linearVelocity = new Vector2(
+					_rb.linearVelocityX,
+					_playerSettings.JumpPower * _playerSettings.AirJumpPowerMult
+				);
 				_numAirJumps--;
 				_jumpCooldownCounter = _playerSettings.JumpCooldown;
 				OnAirJump?.Invoke();
@@ -189,11 +192,11 @@ public partial class MyCharacterController
 
 	private void HandleStates()
 	{
-		if (_stunCounter >= 0f)
+		if (_stunCounter > 0f)
 		{
 			TransitionState(MovementStates.Stunned);
 		}
-		if (IsGrounded())
+		else if (IsGrounded())
 		{
 			// Ground Jump: If buffered and is grounded / coyote time
 			if (

@@ -119,10 +119,10 @@ public class HealthController : MonoBehaviour
 
 	// Getters
 	public bool IsAlive => !IsDead;
-	public bool IsFullHealth => Health >= _healthSO.MaxHealth;
+	public bool IsFullHealth => Health >= _maxHealth;
 
-	public float MaxHealth => _healthSO.MaxHealth;
-	public float GetNormalizedHealth => _healthSO.MaxHealth > 0 ? Health / _healthSO.MaxHealth : 0;
+	public float MaxHealth => _maxHealth;
+	public float GetNormalizedHealth => _maxHealth > 0 ? Health / _maxHealth : 0;
 
 	#endregion
 
@@ -137,6 +137,7 @@ public class HealthController : MonoBehaviour
 		_regeneration = _healthSO.ToggleRegeneration ? _healthSO.BaseRegen : 0f;
 		_timeSinceHurt =
 			_healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility ? 0f : float.MaxValue;
+		_isInvincible = _healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility;
 	}
 
 	private void Start()
@@ -160,7 +161,7 @@ public class HealthController : MonoBehaviour
 		if (
 			_isInvincible
 			&& _healthSO.ToggleInvincibilityFramesAfterHit
-			&& _timeSinceHurt >= _healthSO.InvincibilityTimeAfterDamage
+			&& _timeSinceHurt > _healthSO.InvincibilityTimeAfterDamage
 		)
 		{
 			_isInvincible = false;
@@ -207,13 +208,13 @@ public class HealthController : MonoBehaviour
 		IsDead = true;
 		_isInvincible = false;
 
-		if (Mathf.Approximately(Health, previousHealth))
+		if (!Mathf.Approximately(Health, previousHealth))
 		{
 			OnHealthChanged?.Invoke(Health - previousHealth, Health, _maxHealth);
+			_healthSO.Channel?.RaiseHealthChanged(Health - previousHealth, Health, _maxHealth);
 		}
 		OnDeath?.Invoke();
 		_healthSO.Channel?.RaiseDeath();
-		_healthSO.Channel?.RaiseHealthChanged(Health - previousHealth, Health, _maxHealth);
 	}
 
 	/// <summary>
@@ -306,7 +307,7 @@ public class HealthController : MonoBehaviour
 		Health = Mathf.Clamp(healAmount, 0, _maxHealth);
 		float diff = Health - previousHealth;
 
-		if (_healthSO.SpawnInvincibility)
+		if (_healthSO.ToggleInvincibilityFramesAfterHit && _healthSO.SpawnInvincibility)
 		{
 			_isInvincible = true;
 			_timeSinceHurt = 0f;

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55857f12d6c4449c87839a7fa3873d7d, type: 3}
+  m_Name: PlayerSettingsSO
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSettingsSO
+  <MaxHealth>k__BackingField: 2
+  <EnableEventChannel>k__BackingField: 1
+  _channel: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
+  <ToggleRegeneration>k__BackingField: 0
+  <BaseRegen>k__BackingField: 1
+  <RegenerationDelay>k__BackingField: 0
+  <ToggleInvincibilityFramesAfterHit>k__BackingField: 1
+  <SpawnInvincibility>k__BackingField: 0
+  <InvincibilityTimeAfterDamage>k__BackingField: 1
+  <GodMode>k__BackingField: 0
+  BaseMoveSpeed: 7
+  HorizontalAcceleration: 10
+  HorizontalDeacceleration: 15
+  AllowAirDash: 1
+  MaxAirDash: 1
+  DashPowerMult: 1.35
+  AirDashPowerMult: 0.9
+  DashBuffer: 0.1
+  DashCooldown: 1
+  DashActive: 0.4
+  DashStun: 0.15
+  MaxAirJumps: 1
+  JumpPower: 8
+  AirJumpPowerMult: 1.3
+  MaxFallSpeed: 15
+  CoyoteTime: 0.2
+  JumpCooldown: 0.12
+  JumpBuffer: 0.1
+  HitStunDuration: 0.4
+  DefaultGravityScale: 3
+  FallingGravityMult: 1.45
+  JumpHangGravityMult: 0.8
+  JumpHangInterval: 0.4

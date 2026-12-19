@@ -1,23 +1,17 @@
 using System.Collections.Generic;
-using Febucci.Numbers;
 using UnityEngine;
 using Color = UnityEngine.Color;
 using Mathf = UnityEngine.Mathf;
-using Vector3 = UnityEngine.Vector3;
 
 public class SpriteGroup : MonoBehaviour
 {
 	[SerializeField]
 	private List<SpriteRenderer> _sprites;
 
-	[SerializeField]
-	[Range(0f, 1f)]
 	private float _alpha = 1f;
+	private Color _color = Color.white;
 
-	[SerializeField]
-	private Color _color;
-
-	private List<float> _baseAlpha = new();
+	private List<Color> _baseColor = new();
 
 	public float Alpha
 	{
@@ -43,12 +37,7 @@ public class SpriteGroup : MonoBehaviour
 	{
 		foreach (SpriteRenderer t in _sprites)
 		{
-			if (!t)
-			{
-				continue;
-			}
-
-			_baseAlpha.Add(t.color.a);
+			_baseColor.Add(!t ? Color.white : t.color);
 		}
 		ApplyAlpha();
 	}
@@ -65,7 +54,7 @@ public class SpriteGroup : MonoBehaviour
 			}
 
 			Color c = spriteRenderer.color;
-			c.a = _alpha * _baseAlpha[i];
+			c.a = _alpha * _baseColor[i].a;
 			spriteRenderer.color = c;
 		}
 	}
@@ -81,7 +70,8 @@ public class SpriteGroup : MonoBehaviour
 				continue;
 			}
 
-			spriteRenderer.color = _color;
+			Color c = _color;
+			spriteRenderer.color = _color * _baseColor[i];
 		}
 	}
 }
