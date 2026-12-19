@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatternSO
   _attacks:
   - Attack: {fileID: 11400000, guid: 39ec5cbfc52354f4b9c483a2cb6dce90, type: 2}
-    DelayAfter: 1
+    DelayAfter: 0.2

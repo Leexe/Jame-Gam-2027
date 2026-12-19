@@ -121,6 +121,8 @@ public partial class CharacterController : MonoBehaviour
 	public MovementStates MovementState { get; private set; }
 	private bool _prevIsGrounded; // Was the player grounded in the last check
 
+	public Rigidbody2D Rb => _rb;
+
 	// Events
 	public Action OnAirJump;
 	public Action OnDashStart;
