@@ -1,7 +1,7 @@
+using System;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class HealthController : MonoBehaviour
 {
@@ -9,7 +9,7 @@ public class HealthController : MonoBehaviour
 
 	[SerializeField]
 	[InlineEditor]
-	private HealthSO _healthSO;
+	public HealthSO HealthSO;
 
 	#endregion
 
@@ -31,7 +31,7 @@ public class HealthController : MonoBehaviour
 	{
 		get
 		{
-			if (_healthSO.GodMode)
+			if (HealthSO.GodMode)
 			{
 				return false;
 			}
@@ -54,7 +54,7 @@ public class HealthController : MonoBehaviour
 	{
 		get
 		{
-			if (_healthSO.GodMode)
+			if (HealthSO.GodMode)
 			{
 				return false;
 			}
@@ -64,7 +64,7 @@ public class HealthController : MonoBehaviour
 				return false;
 			}
 
-			if (!_healthSO.ToggleRegeneration || IsFullHealth || _timeSinceHurt <= _healthSO.RegenerationDelay)
+			if (!HealthSO.ToggleRegeneration || IsFullHealth || _timeSinceHurt <= HealthSO.RegenerationDelay)
 			{
 				return false;
 			}
@@ -82,38 +82,42 @@ public class HealthController : MonoBehaviour
 	/// <summary>
 	/// Event triggered when health is regenerated. Parameters: delta (amount regenerated), currentHealth, maxHealth
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent<float, float, float> OnRegen;
+	public Action<float, float, float> OnRegen;
 
 	/// <summary>
 	/// Event triggered when entity is healed. Parameters: delta (amount healed), currentHealth, maxHealth
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent<float, float, float> OnHeal;
+	public Action<float, float, float> OnHeal;
 
 	/// <summary>
 	/// Event triggered when entity takes damage. Parameters: delta (damage taken), currentHealth, maxHealth
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent<float, float, float> OnDamage;
+	public Action<float, float, float> OnDamage;
 
 	/// <summary>
 	/// Event triggered when entity is revived. Parameters: currentHealth, maxHealth
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent<float, float> OnRevive;
+	public Action<float, float> OnRevive;
+
+	/// <summary>
+	/// Event triggered when entity got iframes
+	/// </summary>
+	public Action OnEndIFrames;
+
+	/// <summary>
+	/// Event triggered when entity loses iframes
+	/// </summary>
+	public Action OnStartIFrames;
 
 	/// <summary>
 	/// Event triggered when entity dies.
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent OnDeath;
+	public Action OnDeath;
 
 	/// <summary>
 	/// Event triggered when health changes. Parameters: delta (change amount), currentHealth, maxHealth
 	/// </summary>
-	[HideInInspector]
-	public UnityEvent<float, float, float> OnHealthChanged;
+	public Action<float, float, float> OnHealthChanged;
 
 	#endregion
 
@@ -121,6 +125,7 @@ public class HealthController : MonoBehaviour
 
 	// Getters
 	public bool IsAlive => !IsDead;
+	public bool IsInvincible => _isInvincible;
 	public bool IsFullHealth => Health >= _maxHealth;
 
 	public float MaxHealth => _maxHealth;
@@ -132,15 +137,15 @@ public class HealthController : MonoBehaviour
 
 	private void Awake()
 	{
-		Health = _healthSO.MaxHealth;
-		_maxHealth = _healthSO.MaxHealth;
+		Health = HealthSO.MaxHealth;
+		_maxHealth = HealthSO.MaxHealth;
 		IsDead = false;
 
-		_regeneration = _healthSO.ToggleRegeneration ? _healthSO.BaseRegen : 0f;
+		_regeneration = HealthSO.ToggleRegeneration ? HealthSO.BaseRegen : 0f;
 		_timeSinceHurt = float.MaxValue;
-		if (_healthSO.SpawnInvincibility > 0f)
+		if (HealthSO.SpawnInvincibility > 0f)
 		{
-			StartInvincibility(_healthSO.SpawnInvincibility);
+			StartInvincibility(HealthSO.SpawnInvincibility);
 		}
 	}
 
@@ -157,7 +162,7 @@ public class HealthController : MonoBehaviour
 	private void InitializeHealth()
 	{
 		OnHealthChanged?.Invoke(0, Health, _maxHealth);
-		_healthSO.Channel?.RaiseHealthChanged(0, Health, _maxHealth);
+		HealthSO.Channel?.RaiseHealthChanged(0, Health, _maxHealth);
 	}
 
 	#endregion
@@ -183,7 +188,7 @@ public class HealthController : MonoBehaviour
 
 			Heal(amount);
 			OnRegen?.Invoke(amount, Health, _maxHealth);
-			_healthSO.Channel?.RaiseRegen(amount, Health, _maxHealth);
+			HealthSO.Channel?.RaiseRegen(amount, Health, _maxHealth);
 		}
 	}
 
@@ -211,10 +216,11 @@ public class HealthController : MonoBehaviour
 		if (!Mathf.Approximately(Health, previousHealth))
 		{
 			OnHealthChanged?.Invoke(Health - previousHealth, Health, _maxHealth);
-			_healthSO.Channel?.RaiseHealthChanged(Health - previousHealth, Health, _maxHealth);
+			HealthSO.Channel?.RaiseHealthChanged(Health - previousHealth, Health, _maxHealth);
 		}
+
 		OnDeath?.Invoke();
-		_healthSO.Channel?.RaiseDeath();
+		HealthSO.Channel?.RaiseDeath();
 	}
 
 	/// <summary>
@@ -244,8 +250,8 @@ public class HealthController : MonoBehaviour
 		{
 			OnHeal?.Invoke(diff, Health, _maxHealth);
 			OnHealthChanged?.Invoke(diff, Health, _maxHealth);
-			_healthSO.Channel?.RaiseHeal(diff, Health, _maxHealth);
-			_healthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
+			HealthSO.Channel?.RaiseHeal(diff, Health, _maxHealth);
+			HealthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
 		}
 	}
 
@@ -256,13 +262,13 @@ public class HealthController : MonoBehaviour
 	/// <param name="triggerIFrames">Whether to trigger iframes on hit</param>
 	[TabGroup("Details", "Debug")]
 	[Button("Take Damage")]
-	public void TakeDamage(float damage, bool triggerIFrames = true)
+	public bool TakeDamage(float damage, bool triggerIFrames = true)
 	{
 		if (CanTakeDamage)
 		{
 			if (damage <= 0)
 			{
-				return;
+				return false;
 			}
 
 			Health -= damage;
@@ -271,8 +277,8 @@ public class HealthController : MonoBehaviour
 
 			OnDamage?.Invoke(damage, Health, _maxHealth);
 			OnHealthChanged?.Invoke(-damage, Health, _maxHealth);
-			_healthSO.Channel?.RaiseDamage(damage, Health, _maxHealth);
-			_healthSO.Channel?.RaiseHealthChanged(-damage, Health, _maxHealth);
+			HealthSO.Channel?.RaiseDamage(damage, Health, _maxHealth);
+			HealthSO.Channel?.RaiseHealthChanged(-damage, Health, _maxHealth);
 
 			// If the entity is below a certain threshold of health, trigger death
 			if (Health <= 0.01f)
@@ -282,12 +288,16 @@ public class HealthController : MonoBehaviour
 			// If entity doesn't die, then toggle iframes
 			else
 			{
-				if (triggerIFrames && _healthSO.HitInvincibility > 0f)
+				if (triggerIFrames && HealthSO.HitInvincibility > 0f)
 				{
-					StartInvincibility(_healthSO.SpawnInvincibility);
+					StartInvincibility(HealthSO.HitInvincibility);
 				}
 			}
+
+			return true;
 		}
+
+		return false;
 	}
 
 	/// <summary>
@@ -308,9 +318,9 @@ public class HealthController : MonoBehaviour
 		float diff = Health - previousHealth;
 
 		// If the player has spawn iframes, give them it
-		if (_healthSO.SpawnInvincibility > 0f)
+		if (HealthSO.SpawnInvincibility > 0f)
 		{
-			StartInvincibility(_healthSO.HitInvincibility);
+			StartInvincibility(HealthSO.SpawnInvincibility);
 		}
 		else
 		{
@@ -319,8 +329,8 @@ public class HealthController : MonoBehaviour
 
 		OnRevive?.Invoke(Health, _maxHealth);
 		OnHealthChanged?.Invoke(diff, Health, _maxHealth);
-		_healthSO.Channel?.RaiseRevive(Health, _maxHealth);
-		_healthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
+		HealthSO.Channel?.RaiseRevive(Health, _maxHealth);
+		HealthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
 	}
 
 	/// <summary>
@@ -346,7 +356,7 @@ public class HealthController : MonoBehaviour
 		float diff = Health - previousHealth;
 
 		OnHealthChanged?.Invoke(diff, Health, _maxHealth);
-		_healthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
+		HealthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
 	}
 
 	/// <summary>
@@ -361,7 +371,8 @@ public class HealthController : MonoBehaviour
 
 		_invincibilityTween.Stop();
 		_isInvincible = true;
-		_healthSO.Channel?.RaiseIFramesStart();
+		OnStartIFrames?.Invoke();
+		HealthSO.Channel?.RaiseIFramesStart();
 	}
 
 	/// <summary>
@@ -377,7 +388,8 @@ public class HealthController : MonoBehaviour
 		_isInvincible = true;
 		_invincibilityTween.Stop();
 		_invincibilityTween = Tween.Delay(duration, EndInvincibility);
-		_healthSO.Channel?.RaiseIFramesStart();
+		OnStartIFrames?.Invoke();
+		HealthSO.Channel?.RaiseIFramesStart();
 	}
 
 	/// <summary>
@@ -387,7 +399,8 @@ public class HealthController : MonoBehaviour
 	{
 		if (_isInvincible)
 		{
-			_healthSO.Channel?.RaiseIFramesEnd();
+			OnEndIFrames?.Invoke();
+			HealthSO.Channel?.RaiseIFramesEnd();
 		}
 		_invincibilityTween.Stop();
 		_isInvincible = false;
@@ -419,7 +432,7 @@ public class HealthController : MonoBehaviour
 
 		float diff = Health - previousHealth;
 		OnHealthChanged?.Invoke(diff, Health, _maxHealth);
-		_healthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
+		HealthSO.Channel?.RaiseHealthChanged(diff, Health, _maxHealth);
 	}
 
 	#endregion

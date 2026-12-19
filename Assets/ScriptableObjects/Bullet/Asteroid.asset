@@ -16,4 +16,6 @@ MonoBehaviour:
   _material: {fileID: 2100000, guid: 59489cb3a7f74427ab90f64e0c13bf23, type: 2}
   _hitboxRadius: 0.6
   _damage: 1
+  _knockback: 20
+  _slowedTimeScale: 0
   _visualScale: 2.1

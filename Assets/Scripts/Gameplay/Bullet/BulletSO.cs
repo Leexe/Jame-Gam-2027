@@ -18,6 +18,9 @@ public class BulletSO : ScriptableObject
 	private int _damage = 1;
 
 	[SerializeField]
+	private int _knockback = 1;
+
+	[SerializeField]
 	private float _slowedTimeScale = 0f;
 
 	[Header("Visual Interpolation")]
@@ -28,6 +31,7 @@ public class BulletSO : ScriptableObject
 	public Material Material => _material;
 	public float HitboxRadius => _hitboxRadius;
 	public int Damage => _damage;
+	public int Knockback => _knockback;
 	public float SlowedTimeScale => _slowedTimeScale;
 	public float VisualScale => _visualScale;
 }

@@ -41,10 +41,10 @@ public partial class MyCharacterController
 
 			case MovementStates.GroundJump:
 			{
-				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _playerSettings.JumpPower);
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, PlayerSettings.JumpPower);
 				_jumpBufferCounter = 0f;
 				_coyoteTimeCounter = 0f;
-				_jumpCooldownCounter = _playerSettings.JumpCooldown;
+				_jumpCooldownCounter = PlayerSettings.JumpCooldown;
 				OnGroundJump?.Invoke();
 				break;
 			}
@@ -53,10 +53,10 @@ public partial class MyCharacterController
 			{
 				_rb.linearVelocity = new Vector2(
 					_rb.linearVelocityX,
-					_playerSettings.JumpPower * _playerSettings.AirJumpPowerMult
+					PlayerSettings.JumpPower * PlayerSettings.AirJumpPowerMult
 				);
 				_numAirJumps--;
-				_jumpCooldownCounter = _playerSettings.JumpCooldown;
+				_jumpCooldownCounter = PlayerSettings.JumpCooldown;
 				OnAirJump?.Invoke();
 				break;
 			}
@@ -64,16 +64,16 @@ public partial class MyCharacterController
 			case MovementStates.GroundDash:
 			{
 				_applyHorFriction = false;
-				SetHorSpeed(_playerSettings.DashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
+				SetHorSpeed(PlayerSettings.DashPowerMult * PlayerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
 					_dashDir = LookDir;
 					OnGroundDash?.Invoke();
 					OnDashStart?.Invoke();
-					_dashActiveCounter = _playerSettings.DashActive;
-					_dashStunCounter = _playerSettings.DashStun;
-					_dashCooldownCounter = _playerSettings.DashCooldown;
+					_dashActiveCounter = PlayerSettings.DashActive;
+					_dashStunCounter = PlayerSettings.DashStun;
+					_dashCooldownCounter = PlayerSettings.DashCooldown;
 					_dashBufferCounter = 0f;
 				}
 				break;
@@ -82,7 +82,7 @@ public partial class MyCharacterController
 			case MovementStates.AirDash:
 			{
 				_applyHorFriction = false;
-				SetHorSpeed(_playerSettings.AirDashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
+				SetHorSpeed(PlayerSettings.AirDashPowerMult * PlayerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
@@ -90,9 +90,9 @@ public partial class MyCharacterController
 					_dashDir = LookDir;
 					OnAirDash?.Invoke();
 					OnDashStart?.Invoke();
-					_dashActiveCounter = _playerSettings.DashActive;
-					_dashStunCounter = _playerSettings.DashStun;
-					_dashCooldownCounter = _playerSettings.DashCooldown;
+					_dashActiveCounter = PlayerSettings.DashActive;
+					_dashStunCounter = PlayerSettings.DashStun;
+					_dashCooldownCounter = PlayerSettings.DashCooldown;
 					_dashBufferCounter = 0f;
 				}
 				break;
@@ -234,7 +234,7 @@ public partial class MyCharacterController
 			}
 			// Air Dashing
 			else if (
-				_playerSettings.AllowAirDash
+				PlayerSettings.AllowAirDash
 				&& _dashCooldownCounter <= 0f
 				&& _dashBufferCounter > 0f
 				&& _numAirDash > 0

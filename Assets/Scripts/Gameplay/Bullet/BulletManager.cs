@@ -64,26 +64,20 @@ public class BulletManager : MonoSingleton<BulletManager>
 		InitializePool();
 		_propertyBlock = new MaterialPropertyBlock();
 
-		_wallContactFilter = new()
-		{
-			layerMask = _wallLayerMask,
-		};
-		_wallAndEnemyContactFilter = new()
-		{
-			layerMask = _wallLayerMask | _enemyLayerMask,
-		};
+		_wallContactFilter = new() { layerMask = _wallLayerMask };
+		_wallAndEnemyContactFilter = new() { layerMask = _wallLayerMask | _enemyLayerMask };
 	}
 
 	private void OnEnable()
 	{
-		GameManager.Instance.OnPlayerDeath.AddListener(DisableHitbox);
+		GameManager.Instance.OnPlayerDeath.AddListener(DisablePlayerHitbox);
 	}
 
 	private void OnDisable()
 	{
 		if (GameManager.Instance)
 		{
-			GameManager.Instance.OnPlayerDeath.RemoveListener(DisableHitbox);
+			GameManager.Instance.OnPlayerDeath.RemoveListener(DisablePlayerHitbox);
 		}
 	}
 
@@ -208,7 +202,6 @@ public class BulletManager : MonoSingleton<BulletManager>
 						hitWall = true;
 					}
 				}
-				
 
 				if (hitWall)
 				{
@@ -227,7 +220,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 						OnPlayerCollision?.Invoke(bullet);
 						continue;
 					}
-				}	
+				}
 			}
 
 			// Off-screen cleanup bounds
@@ -280,7 +273,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 			_bullets[i].IsFading = false;
 			_freeInstances.Push(i);
 		}
-		EnableHitbox();
+		EnablePlayerHitbox();
 	}
 
 	/// <summary>
@@ -345,6 +338,8 @@ public class BulletManager : MonoSingleton<BulletManager>
 
 			_bullets[index].IsActive = true;
 			_bullets[index].SO = pattern.BulletSO;
+			_bullets[index].Damage = pattern.BulletSO.Damage;
+			_bullets[index].Knockback = pattern.BulletSO.Knockback;
 			_bullets[index].SlowedTimeScale = pattern.BulletSO.SlowedTimeScale;
 			_bullets[index].Team = team;
 			_bullets[index].Position = origin;
@@ -416,12 +411,12 @@ public class BulletManager : MonoSingleton<BulletManager>
 		_alphaBatches[bullet.SO].Add(alpha);
 	}
 
-	private void EnableHitbox()
+	public void EnablePlayerHitbox()
 	{
 		_playerIsTargetable = true;
 	}
 
-	private void DisableHitbox()
+	public void DisablePlayerHitbox()
 	{
 		_playerIsTargetable = false;
 	}

@@ -21,6 +21,10 @@ public struct Bullet
 	public bool IsActive;
 	public BulletSO SO;
 
+	// Information
+	public float Damage;
+	public float Knockback;
+
 	// TIME
 	public float SlowedTimeScale;
 	public BulletTeam Team;

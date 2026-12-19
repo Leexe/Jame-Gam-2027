@@ -57,7 +57,6 @@ public class HealthSO : ScriptableObject
 
 	[field: TabGroup("Details", "Invincibility")]
 	[field: Tooltip("How long the i-frames last after getting damaged")]
-	[field: ShowIf("ToggleInvincibilityFramesAfterHit")]
 	[field: SerializeField]
 	[field: MinValue(0)]
 	[field: SuffixLabel("seconds")]

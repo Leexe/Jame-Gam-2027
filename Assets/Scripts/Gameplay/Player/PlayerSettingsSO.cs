@@ -6,8 +6,9 @@ public class PlayerSettingsSO : HealthSO
 {
 	[Header("Horizontal Movement")]
 	public float BaseMoveSpeed = 5f;
-	public float HorizontalAcceleration = 5f;
-	public float HorizontalDeacceleration = 5f;
+	public float HorizontalAcceleration = 10f;
+	public float HorizontalDeacceleration = 15f;
+	public float StunHorDrag = 6f;
 
 	[Header("Dashing")]
 	public bool AllowAirDash;

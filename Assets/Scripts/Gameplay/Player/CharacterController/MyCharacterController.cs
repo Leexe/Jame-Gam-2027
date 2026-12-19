@@ -11,7 +11,7 @@ public partial class MyCharacterController : MonoBehaviour
 
 	[SerializeField]
 	[InlineEditor]
-	private PlayerSettingsSO _playerSettings;
+	public PlayerSettingsSO PlayerSettings;
 
 	[Header("Ground Check")]
 	[SerializeField]
@@ -98,13 +98,19 @@ public partial class MyCharacterController : MonoBehaviour
 	{
 		if (_applyHorFriction)
 		{
-			float speedDiff = (HorizontalMovement * _playerSettings.BaseMoveSpeed) - _rb.linearVelocityX;
+			float speedDiff = (HorizontalMovement * PlayerSettings.BaseMoveSpeed) - _rb.linearVelocityX;
 			float accelRate =
 				HorizontalMovement != 0f
-					? _playerSettings.HorizontalAcceleration
-					: _playerSettings.HorizontalDeacceleration;
+					? PlayerSettings.HorizontalAcceleration
+					: PlayerSettings.HorizontalDeacceleration;
 			float movement = Mathf.Abs(speedDiff) * accelRate * Mathf.Sign(speedDiff);
 			_rb.AddForceX(movement);
+		}
+		// Adds ground drag on stun
+		else if (MovementState == MovementStates.Stunned && IsGrounded() && _rb.linearVelocityY <= 0.01f)
+		{
+			float dragForce = -_rb.linearVelocityX * PlayerSettings.StunHorDrag;
+			_rb.AddForceX(dragForce);
 		}
 	}
 
@@ -116,33 +122,33 @@ public partial class MyCharacterController : MonoBehaviour
 			HandleGrounded();
 		}
 		// If the player is around the apex of their jump, reduce gravity
-		else if (Mathf.Abs(_rb.linearVelocityY) < _playerSettings.JumpHangInterval)
+		else if (Mathf.Abs(_rb.linearVelocityY) < PlayerSettings.JumpHangInterval)
 		{
-			_rb.gravityScale = _playerSettings.DefaultGravityScale * _playerSettings.JumpHangGravityMult;
+			_rb.gravityScale = PlayerSettings.DefaultGravityScale * PlayerSettings.JumpHangGravityMult;
 		}
 		// If the player is falling, increase gravity
 		else if (_rb.linearVelocityY < 0f)
 		{
-			_rb.gravityScale = _playerSettings.DefaultGravityScale * _playerSettings.FallingGravityMult;
+			_rb.gravityScale = PlayerSettings.DefaultGravityScale * PlayerSettings.FallingGravityMult;
 			// Imposes a max fall speed
 			_rb.linearVelocity = new Vector2(
 				_rb.linearVelocityX,
-				Mathf.Max(_rb.linearVelocityY, -_playerSettings.MaxFallSpeed)
+				Mathf.Max(_rb.linearVelocityY, -PlayerSettings.MaxFallSpeed)
 			);
 		}
 		// Else, reset their gravity to the default
 		else
 		{
-			_rb.gravityScale = _playerSettings.DefaultGravityScale;
+			_rb.gravityScale = PlayerSettings.DefaultGravityScale;
 		}
 	}
 
 	private void HandleGrounded()
 	{
-		_numAirJumps = _playerSettings.MaxAirJumps;
-		_numAirDash = _playerSettings.MaxAirDash;
-		_coyoteTimeCounter = _playerSettings.CoyoteTime;
-		_rb.gravityScale = _playerSettings.DefaultGravityScale;
+		_numAirJumps = PlayerSettings.MaxAirJumps;
+		_numAirDash = PlayerSettings.MaxAirDash;
+		_coyoteTimeCounter = PlayerSettings.CoyoteTime;
+		_rb.gravityScale = PlayerSettings.DefaultGravityScale;
 	}
 
 	private void HandleJump(float deltaTime)
@@ -203,7 +209,7 @@ public partial class MyCharacterController : MonoBehaviour
 			return;
 		}
 
-		_jumpBufferCounter = _playerSettings.JumpBuffer;
+		_jumpBufferCounter = PlayerSettings.JumpBuffer;
 	}
 
 	private void OnDashInput()
@@ -213,7 +219,7 @@ public partial class MyCharacterController : MonoBehaviour
 			return;
 		}
 
-		_dashBufferCounter = _playerSettings.DashBuffer;
+		_dashBufferCounter = PlayerSettings.DashBuffer;
 	}
 
 	private void OnMovementInput(Vector2 movement)
@@ -262,9 +268,19 @@ public partial class MyCharacterController : MonoBehaviour
 		_rb.linearVelocityX = force;
 	}
 
+	public void TakeKnockback(Vector2 knockbackVelocity)
+	{
+		_rb.linearVelocity = knockbackVelocity;
+	}
+
+	public void TurnPlayer(bool facingRight)
+	{
+		_isLookingRight = facingRight;
+	}
+
 	public void Stun(float duration)
 	{
-		_stunCounter = duration;
+		_stunCounter = Mathf.Max(_stunCounter, duration);
 	}
 
 	// Debug

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3183807921053348774}
   - component: {fileID: 3138421485608791841}
   - component: {fileID: 8606416769405753378}
+  - component: {fileID: 712701856273809098}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -163,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _rb: {fileID: 1859669691615438771}
-  _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
+  PlayerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   _groundCheckTransform: {fileID: 4708914307212821860}
   _groundCheckSize: {x: 0.94, y: 0.07}
   _groundCheckLayerMask:
@@ -262,6 +263,7 @@ MonoBehaviour:
     IntervalDuration: 0.04
     GradientSpeed: 1
   _hurtColor: {r: 1, g: 0, b: 0, a: 1}
+  _hurtHold: 0.5
   _startIframeAlpha: 1
   _endIframeAlpha: 0.4
   _iframeBlinkInterval: 0.1
@@ -277,26 +279,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a84896da3898426a82c15118f2ef41b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _healthSO: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
+  HealthSO: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   <Health>k__BackingField: 0
-  OnRegen:
-    m_PersistentCalls:
-      m_Calls: []
-  OnHeal:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDamage:
-    m_PersistentCalls:
-      m_Calls: []
-  OnRevive:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  OnHealthChanged:
-    m_PersistentCalls:
-      m_Calls: []
+--- !u!114 &712701856273809098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 957159926869711062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a97f5c216164ee6a82f1d4c991719b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  Health: {fileID: 8606416769405753378}
+  PlayerMovement: {fileID: 3183807921053348774}
 --- !u!1 &2638890750616704997
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,8 +376,6 @@ MonoBehaviour:
   _sprites:
   - {fileID: 5453973760115993934}
   - {fileID: 7237417083159400547}
-  _alpha: 1
-  _color: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &3388556758923823927
 GameObject:
   m_ObjectHideFlags: 0

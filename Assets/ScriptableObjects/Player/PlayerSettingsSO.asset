@@ -15,16 +15,16 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 2
   <EnableEventChannel>k__BackingField: 1
   _channel: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
-  <ToggleRegeneration>k__BackingField: 0
+  <ToggleRegeneration>k__BackingField: 1
   <BaseRegen>k__BackingField: 1
-  <RegenerationDelay>k__BackingField: 0
-  <ToggleInvincibilityFramesAfterHit>k__BackingField: 1
+  <RegenerationDelay>k__BackingField: 4
   <SpawnInvincibility>k__BackingField: 0
-  <InvincibilityTimeAfterDamage>k__BackingField: 1.4
+  <HitInvincibility>k__BackingField: 1
   <GodMode>k__BackingField: 0
   BaseMoveSpeed: 7
   HorizontalAcceleration: 10
   HorizontalDeacceleration: 15
+  StunHorDrag: 1
   AllowAirDash: 1
   MaxAirDash: 1
   DashPowerMult: 1.35
