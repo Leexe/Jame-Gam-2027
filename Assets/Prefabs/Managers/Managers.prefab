@@ -53,6 +53,10 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  OnPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  _player: {fileID: 0}
 --- !u!1 &1589015870669368663
 GameObject:
   m_ObjectHideFlags: 0

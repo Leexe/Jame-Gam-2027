@@ -3,12 +3,11 @@ using UnityEngine.Events;
 
 public class GameManager : MonoSingleton<GameManager>
 {
-    [HideInInspector]
-    public UnityEvent OnPlayerDeath;
+	[HideInInspector]
+	public UnityEvent OnPlayerDeath;
 
-    [SerializeField]
-    private CharacterController _player;
+	[SerializeField]
+	private MyCharacterController _player;
 
-    public CharacterController Player => _player;
-
+	public MyCharacterController Player => _player;
 }

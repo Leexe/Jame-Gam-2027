@@ -20,7 +20,7 @@ MonoBehaviour:
   <RegenerationDelay>k__BackingField: 0
   <ToggleInvincibilityFramesAfterHit>k__BackingField: 1
   <SpawnInvincibility>k__BackingField: 0
-  <InvincibilityTimeAfterDamage>k__BackingField: 1
+  <InvincibilityTimeAfterDamage>k__BackingField: 1.4
   <GodMode>k__BackingField: 0
   BaseMoveSpeed: 7
   HorizontalAcceleration: 10
@@ -28,7 +28,7 @@ MonoBehaviour:
   AllowAirDash: 1
   MaxAirDash: 1
   DashPowerMult: 1.35
-  AirDashPowerMult: 0.9
+  AirDashPowerMult: 1
   DashBuffer: 0.1
   DashCooldown: 1
   DashActive: 0.4
