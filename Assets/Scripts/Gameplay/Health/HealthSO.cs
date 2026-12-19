@@ -4,74 +4,73 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "HealthSO", menuName = "Gameplay/HealthSO")]
 public class HealthSO : ScriptableObject
 {
-	[TabGroup("Details", "General")]
-	[Tooltip("How much health the entity has")]
-	[SerializeField]
-	[MinValue(0)]
-	private float _maxHealth = 100f;
+	[field: TabGroup("Details", "General")]
+	[field: Tooltip("How much health the entity has")]
+	[field: SerializeField]
+	[field: MinValue(0)]
+	public float MaxHealth { get; private set; } = 100f;
 
-	[TabGroup("Details", "General")]
-	[Tooltip("Enable broadcasting health events via ScriptableObject channel")]
-	[SerializeField]
-	[ToggleLeft]
-	private bool _enableEventChannel;
+	[field: TabGroup("Details", "General")]
+	[field: Tooltip("Enable broadcasting health events via ScriptableObject channel")]
+	[field: SerializeField]
+	[field: ToggleLeft]
+	public bool EnableEventChannel { get; private set; }
 
-	[TabGroup("Details", "General")]
-	[Tooltip("Event channel to raise events")]
-	[SerializeField]
-	[ShowIf("_enableEventChannel")]
-	[Indent]
-	private HealthEventChannelSO _channel;
-	private HealthEventChannelSO Channel => _enableEventChannel ? _channel : null;
+	[field: TabGroup("Details", "General")]
+	[field: Tooltip("Event channel to raise events")]
+	[field: SerializeField]
+	[field: ShowIf("_enableEventChannel")]
+	[field: Indent]
+	public HealthEventChannelSO Channel { get; private set; }
 
-	[TabGroup("Details", "Regeneration")]
-	[Tooltip("Allows the entity to regenerate health over time")]
-	[SerializeField]
-	[ToggleLeft]
-	private bool _toggleRegeneration;
+	[field: TabGroup("Details", "Regeneration")]
+	[field: Tooltip("Allows the entity to regenerate health over time")]
+	[field: SerializeField]
+	[field: ToggleLeft]
+	public bool ToggleRegeneration { get; private set; }
 
-	[TabGroup("Details", "Regeneration")]
-	[Tooltip("How much health the entity heals per second")]
-	[ShowIf("_toggleRegeneration")]
-	[SerializeField]
-	[MinValue(0)]
-	[Indent]
-	private float _baseRegen = 1f;
+	[field: TabGroup("Details", "Regeneration")]
+	[field: Tooltip("How much health the entity heals per second")]
+	[field: ShowIf("_toggleRegeneration")]
+	[field: SerializeField]
+	[field: MinValue(0)]
+	[field: Indent]
+	public float BaseRegen { get; private set; } = 1f;
 
-	[TabGroup("Details", "Regeneration")]
-	[Tooltip("How long after being hit does regeneration start")]
-	[ShowIf("_toggleRegeneration")]
-	[SerializeField]
-	[MinValue(0)]
-	[SuffixLabel("seconds")]
-	[Indent]
-	private float _regenerationDelay;
+	[field: TabGroup("Details", "Regeneration")]
+	[field: Tooltip("How long after being hit does regeneration start")]
+	[field: ShowIf("_toggleRegeneration")]
+	[field: SerializeField]
+	[field: MinValue(0)]
+	[field: SuffixLabel("seconds")]
+	[field: Indent]
+	public float RegenerationDelay { get; private set; }
 
-	[TabGroup("Details", "Invincibility")]
-	[Tooltip("If true, the entity will be invincible for a short time after taking damage")]
-	[SerializeField]
-	[ToggleLeft]
-	private bool _toggleInvincibilityFramesAfterHit;
+	[field: TabGroup("Details", "Invincibility")]
+	[field: Tooltip("If true, the entity will be invincible for a short time after taking damage")]
+	[field: SerializeField]
+	[field: ToggleLeft]
+	public bool ToggleInvincibilityFramesAfterHit { get; private set; }
 
-	[TabGroup("Details", "Invincibility")]
-	[Tooltip("If true, the entity will be invincible for a short time after spawning")]
-	[SerializeField]
-	[ShowIf("_toggleInvincibilityFramesAfterHit")]
-	[Indent]
-	private bool _spawnInvincibility;
+	[field: TabGroup("Details", "Invincibility")]
+	[field: Tooltip("If true, the entity will be invincible for a short time after spawning")]
+	[field: SerializeField]
+	[field: ShowIf("_toggleInvincibilityFramesAfterHit")]
+	[field: Indent]
+	public bool SpawnInvincibility { get; private set; }
 
-	[TabGroup("Details", "Invincibility")]
-	[Tooltip("How long the i-frames last after getting damaged")]
-	[ShowIf("_toggleInvincibilityFramesAfterHit")]
-	[SerializeField]
-	[MinValue(0)]
-	[SuffixLabel("seconds")]
-	[Indent]
-	private float _invincibilityTimeAfterDamage = 1f;
+	[field: TabGroup("Details", "Invincibility")]
+	[field: Tooltip("How long the i-frames last after getting damaged")]
+	[field: ShowIf("_toggleInvincibilityFramesAfterHit")]
+	[field: SerializeField]
+	[field: MinValue(0)]
+	[field: SuffixLabel("seconds")]
+	[field: Indent]
+	public float InvincibilityTimeAfterDamage { get; private set; } = 1f;
 
-	[TabGroup("Details", "Debug")]
-	[Tooltip("When enabled, the entity cannot take damage")]
-	[SerializeField]
-	[ToggleLeft]
-	private bool _godMode;
+	[field: TabGroup("Details", "Debug")]
+	[field: Tooltip("When enabled, the entity cannot take damage")]
+	[field: SerializeField]
+	[field: ToggleLeft]
+	public bool GodMode { get; private set; }
 }
