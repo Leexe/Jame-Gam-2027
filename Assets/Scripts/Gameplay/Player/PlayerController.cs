@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
 		BulletManager.Instance.OnPlayerCollision += HandleBulletHit;
 		Health.OnStartIFrames += StartIFrames;
 		Health.OnEndIFrames += EndIFrames;
+		Health.OnDeath += HandleDeath;
+		Health.OnRevive += HandleRevive;
 
 		if (Health.IsInvincible)
 		{
@@ -29,6 +31,8 @@ public class PlayerController : MonoBehaviour
 		{
 			Health.OnStartIFrames -= StartIFrames;
 			Health.OnEndIFrames -= EndIFrames;
+			Health.OnDeath -= HandleDeath;
+			Health.OnRevive -= HandleRevive;
 		}
 	}
 
@@ -57,5 +61,15 @@ public class PlayerController : MonoBehaviour
 	private void EndIFrames()
 	{
 		BulletManager.Instance.EnablePlayerHitbox();
+	}
+
+	private void HandleDeath()
+	{
+		PlayerMovement.Stun();
+	}
+
+	private void HandleRevive(float _, float _2)
+	{
+		PlayerMovement.UnStun();
 	}
 }

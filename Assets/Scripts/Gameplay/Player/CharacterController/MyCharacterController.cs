@@ -280,7 +280,19 @@ public partial class MyCharacterController : MonoBehaviour
 
 	public void Stun(float duration)
 	{
+		TransitionState(MovementStates.Stunned);
 		_stunCounter = Mathf.Max(_stunCounter, duration);
+	}
+
+	public void Stun()
+	{
+		TransitionState(MovementStates.Stunned);
+		_stunCounter = Mathf.Infinity;
+	}
+
+	public void UnStun()
+	{
+		_stunCounter = 0f;
 	}
 
 	// Debug
