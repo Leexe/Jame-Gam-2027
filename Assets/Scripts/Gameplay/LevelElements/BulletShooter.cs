@@ -11,7 +11,10 @@ public class BulletShooter : TimeScaleBehaviour
 	private List<Transform> _shootPoints;
 
 	[SerializeField]
-	private float _fireRate;
+	private bool _loop = true;
+
+	[SerializeField]
+	private PositionUpdateMode _positionUpdateMode = PositionUpdateMode.Always;
 
 	[SerializeField]
 	[Tooltip("Multiplier for the time between attacks.")]
@@ -22,6 +25,9 @@ public class BulletShooter : TimeScaleBehaviour
 	private int _shootPointIndex;
 	private float _delayTimer;
 	private bool _isWaitingForDelay;
+
+	private Vector2 _patternOrigin;
+	private float _patternAngle;
 
 	[SerializeField]
 	private bool _enableShooting;
@@ -54,9 +60,12 @@ public class BulletShooter : TimeScaleBehaviour
 		// Fire the attack
 		if (entry.Attack != null)
 		{
-			Vector2 origin = _shootPoints[_shootPointIndex].position;
-			float rotation = _shootPoints[_shootPointIndex].rotation.eulerAngles.z;
-			BulletManager.Instance.FireAttack(entry.Attack, origin, rotation);
+			if (_positionUpdateMode == PositionUpdateMode.Always)
+			{
+				UpdateFiringPosition();
+			}
+
+			BulletManager.Instance.FireAttack(entry.Attack, _patternOrigin, _patternAngle);
 			_shootPointIndex = (_shootPointIndex + 1) % _shootPoints.Count;
 		}
 
@@ -66,6 +75,17 @@ public class BulletShooter : TimeScaleBehaviour
 		{
 			_attackIndex = 0;
 			_patternIndex = (_patternIndex + 1) % _patterns.Count;
+
+			if (!_loop && _patternIndex == 0)
+			{
+				StopShooting();
+				return;
+			}
+
+			if (_positionUpdateMode == PositionUpdateMode.PerPattern)
+			{
+				UpdateFiringPosition();
+			}
 		}
 
 		// Apply delay after this attack
@@ -74,6 +94,13 @@ public class BulletShooter : TimeScaleBehaviour
 			_delayTimer = entry.DelayAfter * _attackDelayMultiplier;
 			_isWaitingForDelay = true;
 		}
+	}
+
+	private void UpdateFiringPosition()
+	{
+		Vector2 direction = _shootPoints[_shootPointIndex].TransformDirection(Vector3.right);
+		_patternOrigin = _shootPoints[_shootPointIndex].position;
+		_patternAngle = Vector2.Angle(direction, Vector2.right);
 	}
 
 	/* Public Methods */
@@ -85,6 +112,8 @@ public class BulletShooter : TimeScaleBehaviour
 		_patternIndex = 0;
 		_attackIndex = 0;
 		_isWaitingForDelay = false;
+
+		UpdateFiringPosition();
 	}
 
 	[Button]
@@ -100,11 +129,24 @@ public class BulletShooter : TimeScaleBehaviour
     private void OnDrawGizmos()
     {
         // shoot points
-        Gizmos.color = Color.red;
-        foreach (Transform t in _shootPoints)
-        {
-            Gizmos.DrawWireSphere(t.position, 0.2f);
-            Gizmos.DrawRay(t.position, t.right);
-        }
+		if (_shootPoints != null)
+		{
+        	Gizmos.color = Color.red;
+
+			foreach (Transform t in _shootPoints)
+			{
+				Gizmos.DrawWireSphere(t.position, 0.2f);
+				Gizmos.DrawRay(t.position, t.right);
+			}
+		}
     }
+
+	//
+
+	public enum PositionUpdateMode
+	{
+		Start,
+		PerPattern,
+		Always
+	}
 }
