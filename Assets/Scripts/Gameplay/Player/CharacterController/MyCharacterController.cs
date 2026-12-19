@@ -3,98 +3,15 @@ using Player;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public partial class CharacterController : MonoBehaviour
+public partial class MyCharacterController : MonoBehaviour
 {
 	[Header("References")]
 	[SerializeField]
 	private Rigidbody2D _rb;
 
-	[Header("Horizontal Movement")]
 	[SerializeField]
-	private float _baseMoveSpeed = 5f;
-
-	[SerializeField]
-	private float _horizontalAcceleration = 5f;
-
-	[SerializeField]
-	private float _horizontalDeacceleration = 5f;
-
-	[Header("Dashing")]
-	[SerializeField]
-	private bool _allowAirDash;
-
-	[SerializeField]
-	[ShowIf("_allowAirDash")]
-	[Tooltip("Number of allowed air dashes before having to touch the ground again")]
-	private int _maxAirDash = 1;
-
-	[SerializeField]
-	[Tooltip("How much of base speed to amplify for ground dash")]
-	private float _dashPowerMult = 1.25f;
-
-	[SerializeField]
-	[Tooltip("How much of base speed to amplify for air dash")]
-	private float _airDashPowerMult = 1.25f;
-
-	[SerializeField]
-	private float _dashBuffer = 0.1f;
-
-	[SerializeField]
-	private float _dashCooldown = 1f;
-
-	[SerializeField]
-	[Tooltip("How long the dash last without any input")]
-	private float _dashActive = 0.8f;
-
-	[SerializeField]
-	[Tooltip("How long before the dash can be interrupted with an opposite input")]
-	private float _dashStun = 0.2f;
-
-	private float _numAirDash;
-	private float _dashBufferCounter;
-	private float _dashCooldownCounter;
-	private float _dashActiveCounter;
-	private float _dashStunCounter;
-	private int _dashDir;
-
-	[Header("Jumping")]
-	[SerializeField]
-	private int _maxAirJumps;
-
-	[SerializeField]
-	private float _jumpPower = 7f;
-
-	[SerializeField]
-	private float _maxFallSpeed = 15;
-
-	[SerializeField]
-	private float _coyoteTime = 0.1f;
-
-	[SerializeField]
-	[Tooltip("Time it takes before the next jump, should be longer than jump buffer")]
-	private float _jumpCooldown = 0.12f;
-
-	[SerializeField]
-	[Tooltip("Time it takes to buffer a jump input")]
-	private float _jumpBuffer = 0.1f;
-
-	private int _numAirJumps;
-	private float _jumpBufferCounter;
-	private float _jumpCooldownCounter;
-	private float _coyoteTimeCounter;
-
-	[Header("Gravity")]
-	[SerializeField]
-	private float _defaultGravityScale = 1f;
-
-	[SerializeField]
-	private float _fallingGravityMult = 1.15f;
-
-	[SerializeField]
-	private float _jumpHangGravityMult = 0.8f;
-
-	[SerializeField]
-	private float _jumpHangInterval = 0.2f;
+	[InlineEditor]
+	private PlayerSettingsSO _playerSettings;
 
 	[Header("Ground Check")]
 	[SerializeField]
@@ -106,8 +23,6 @@ public partial class CharacterController : MonoBehaviour
 	[SerializeField]
 	private LayerMask _groundCheckLayerMask;
 
-	private float _groundCheckDisplacement;
-
 	[Header("Debugging")]
 	[SerializeField]
 	private bool _enableDebugging = true;
@@ -115,6 +30,25 @@ public partial class CharacterController : MonoBehaviour
 	private float HorizontalMovement => _movementInput.x;
 	public int LookDir => _isLookingRight ? 1 : -1;
 
+	// Jumps
+	private int _numAirJumps;
+	private float _jumpBufferCounter;
+	private float _jumpCooldownCounter;
+	private float _coyoteTimeCounter;
+
+	// Stun
+	private float _stunCounter;
+	private bool _canInput;
+
+	// Dash
+	private int _numAirDash;
+	private float _dashBufferCounter;
+	private float _dashCooldownCounter;
+	private float _dashActiveCounter;
+	private float _dashStunCounter;
+	private int _dashDir;
+
+	// Misc
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
 	private bool _allowPlayerControl = true;
@@ -161,8 +95,11 @@ public partial class CharacterController : MonoBehaviour
 	{
 		if (_allowPlayerControl)
 		{
-			float speedDiff = (HorizontalMovement * _baseMoveSpeed) - _rb.linearVelocityX;
-			float accelRate = HorizontalMovement != 0f ? _horizontalAcceleration : _horizontalDeacceleration;
+			float speedDiff = (HorizontalMovement * _playerSettings.BaseMoveSpeed) - _rb.linearVelocityX;
+			float accelRate =
+				HorizontalMovement != 0f
+					? _playerSettings.HorizontalAcceleration
+					: _playerSettings.HorizontalDeacceleration;
 			float movement = Mathf.Abs(speedDiff) * accelRate * Mathf.Sign(speedDiff);
 			_rb.AddForceX(movement);
 		}
@@ -176,30 +113,33 @@ public partial class CharacterController : MonoBehaviour
 			HandleGrounded();
 		}
 		// If the player is around the apex of their jump, reduce gravity
-		else if (Mathf.Abs(_rb.linearVelocityY) < _jumpHangInterval)
+		else if (Mathf.Abs(_rb.linearVelocityY) < _playerSettings.JumpHangInterval)
 		{
-			_rb.gravityScale = _defaultGravityScale * _jumpHangGravityMult;
+			_rb.gravityScale = _playerSettings.DefaultGravityScale * _playerSettings.JumpHangGravityMult;
 		}
 		// If the player is falling, increase gravity
 		else if (_rb.linearVelocityY < 0f)
 		{
-			_rb.gravityScale = _defaultGravityScale * _fallingGravityMult;
+			_rb.gravityScale = _playerSettings.DefaultGravityScale * _playerSettings.FallingGravityMult;
 			// Imposes a max fall speed
-			_rb.linearVelocity = new Vector2(_rb.linearVelocityX, Mathf.Max(_rb.linearVelocityY, -_maxFallSpeed));
+			_rb.linearVelocity = new Vector2(
+				_rb.linearVelocityX,
+				Mathf.Max(_rb.linearVelocityY, -_playerSettings.MaxFallSpeed)
+			);
 		}
 		// Else, reset their gravity to the default
 		else
 		{
-			_rb.gravityScale = _defaultGravityScale;
+			_rb.gravityScale = _playerSettings.DefaultGravityScale;
 		}
 	}
 
 	private void HandleGrounded()
 	{
-		_numAirJumps = _maxAirJumps;
-		_numAirDash = _maxAirDash;
-		_coyoteTimeCounter = _coyoteTime;
-		_rb.gravityScale = _defaultGravityScale;
+		_numAirJumps = _playerSettings.MaxAirJumps;
+		_numAirDash = _playerSettings.MaxAirDash;
+		_coyoteTimeCounter = _playerSettings.CoyoteTime;
+		_rb.gravityScale = _playerSettings.DefaultGravityScale;
 	}
 
 	private void HandleJump(float deltaTime)
@@ -247,21 +187,42 @@ public partial class CharacterController : MonoBehaviour
 
 	private void OnVerticalMovementInput()
 	{
-		_jumpBufferCounter = _jumpBuffer;
+		if (!_canInput)
+		{
+			return;
+		}
+
+		_jumpBufferCounter = _playerSettings.JumpBuffer;
 	}
 
 	private void OnDashInput()
 	{
-		_dashBufferCounter = _dashBuffer;
+		if (!_canInput)
+		{
+			return;
+		}
+
+		_dashBufferCounter = _playerSettings.DashBuffer;
 	}
 
 	private void OnMovementInput(Vector2 movement)
 	{
+		if (!_canInput)
+		{
+			return;
+		}
+
 		_movementInput = movement;
 		if (HorizontalMovement != 0f)
 		{
 			_isLookingRight = HorizontalMovement > 0f;
 		}
+	}
+
+	private void SetBuffersZero()
+	{
+		_jumpBufferCounter = 0;
+		_dashBufferCounter = 0;
 	}
 
 	private bool IsGrounded()
@@ -288,6 +249,10 @@ public partial class CharacterController : MonoBehaviour
 	{
 		_rb.linearVelocityX = force;
 	}
+
+	public void Stun(float duration) { }
+
+	// Debug
 
 	private void OnDrawGizmos()
 	{

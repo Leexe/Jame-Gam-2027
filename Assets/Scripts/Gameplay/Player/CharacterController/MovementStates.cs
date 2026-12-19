@@ -10,5 +10,6 @@ namespace Player
 		GroundJump = 5,
 		AirJump = 6,
 		Shoot = 7,
+		Stunned = 8,
 	}
 }

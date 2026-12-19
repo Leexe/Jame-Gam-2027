@@ -1,5 +1,9 @@
 using System.Collections.Generic;
+using Febucci.Numbers;
 using UnityEngine;
+using Color = UnityEngine.Color;
+using Mathf = UnityEngine.Mathf;
+using Vector3 = UnityEngine.Vector3;
 
 public class SpriteGroup : MonoBehaviour
 {
@@ -9,6 +13,9 @@ public class SpriteGroup : MonoBehaviour
 	[SerializeField]
 	[Range(0f, 1f)]
 	private float _alpha = 1f;
+
+	[SerializeField]
+	private Color _color;
 
 	private List<float> _baseAlpha = new();
 
@@ -22,10 +29,15 @@ public class SpriteGroup : MonoBehaviour
 		}
 	}
 
-	// private void OnValidate()
-	// {
-	// 	Alpha = _alpha;
-	// }
+	public Color Color
+	{
+		get => _color;
+		set
+		{
+			_color = value;
+			ApplyColor();
+		}
+	}
 
 	private void Awake()
 	{
@@ -55,6 +67,21 @@ public class SpriteGroup : MonoBehaviour
 			Color c = spriteRenderer.color;
 			c.a = _alpha * _baseAlpha[i];
 			spriteRenderer.color = c;
+		}
+	}
+
+	private void ApplyColor()
+	{
+		for (int i = 0; i < _sprites.Count; i++)
+		{
+			SpriteRenderer spriteRenderer = _sprites[i];
+
+			if (!spriteRenderer)
+			{
+				continue;
+			}
+
+			spriteRenderer.color = _color;
 		}
 	}
 }

@@ -1,0 +1,55 @@
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "PlayerSettingsSO", menuName = "Gameplay/PlayerSettings")]
+public class PlayerSettingsSO : ScriptableObject
+{
+	[Header("Horizontal Movement")]
+	public float BaseMoveSpeed = 5f;
+	public float HorizontalAcceleration = 5f;
+	public float HorizontalDeacceleration = 5f;
+
+	[Header("Dashing")]
+	public bool AllowAirDash;
+
+	[ShowIf("AllowAirDash")]
+	[Tooltip("Number of allowed air dashes before having to touch the ground again")]
+	public int MaxAirDash = 1;
+
+	[Tooltip("How much of base speed to amplify for ground dash")]
+	public float DashPowerMult = 1.25f;
+
+	[Tooltip("How much of base speed to amplify for air dash")]
+	public float AirDashPowerMult = 1.25f;
+	public float DashBuffer = 0.1f;
+	public float DashCooldown = 1f;
+
+	[Tooltip("How long the dash last without any input")]
+	public float DashActive = 0.8f;
+
+	[Tooltip("How long before the dash can be interrupted with an opposite input")]
+	public float DashStun = 0.2f;
+
+	[Header("Jumping")]
+	public int MaxAirJumps;
+	public float JumpPower = 7f;
+	public float MaxFallSpeed = 15;
+	public float CoyoteTime = 0.1f;
+
+	[Tooltip("Time it takes before the next jump, should be longer than jump buffer")]
+	public float JumpCooldown = 0.12f;
+
+	[Tooltip("Time it takes to buffer a jump input")]
+	public float JumpBuffer = 0.1f;
+
+	[Header("Damage Stun & IFrames")]
+	[Tooltip("How long to stun the player after getting hit")]
+	public float HitStunDuration = 0.4f;
+	public float IframeDuration = 0.75f;
+
+	[Header("Gravity")]
+	public float DefaultGravityScale = 1f;
+	public float FallingGravityMult = 1.15f;
+	public float JumpHangGravityMult = 0.8f;
+	public float JumpHangInterval = 0.2f;
+}

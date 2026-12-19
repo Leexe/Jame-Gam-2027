@@ -1,7 +1,7 @@
 using Player;
 using UnityEngine;
 
-public partial class CharacterController
+public partial class MyCharacterController
 {
 	private void TransitionState(MovementStates newState)
 	{
@@ -31,21 +31,28 @@ public partial class CharacterController
 				break;
 			}
 
+			case MovementStates.Stunned:
+			{
+				_canInput = false;
+				SetBuffersZero();
+				break;
+			}
+
 			case MovementStates.GroundJump:
 			{
-				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _playerSettings.JumpPower);
 				_jumpBufferCounter = 0f;
 				_coyoteTimeCounter = 0f;
-				_jumpCooldownCounter = _jumpCooldown;
+				_jumpCooldownCounter = _playerSettings.JumpCooldown;
 				OnGroundJump?.Invoke();
 				break;
 			}
 
 			case MovementStates.AirJump:
 			{
-				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, _playerSettings.JumpPower);
 				_numAirJumps--;
-				_jumpCooldownCounter = _jumpCooldown;
+				_jumpCooldownCounter = _playerSettings.JumpCooldown;
 				OnAirJump?.Invoke();
 				break;
 			}
@@ -53,16 +60,16 @@ public partial class CharacterController
 			case MovementStates.GroundDash:
 			{
 				_allowPlayerControl = false;
-				SetHorSpeed(_dashPowerMult * _baseMoveSpeed * LookDir);
+				SetHorSpeed(_playerSettings.DashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
 					_dashDir = LookDir;
 					OnGroundDash?.Invoke();
 					OnDashStart?.Invoke();
-					_dashActiveCounter = _dashActive;
-					_dashStunCounter = _dashStun;
-					_dashCooldownCounter = _dashCooldown;
+					_dashActiveCounter = _playerSettings.DashActive;
+					_dashStunCounter = _playerSettings.DashStun;
+					_dashCooldownCounter = _playerSettings.DashCooldown;
 					_dashBufferCounter = 0f;
 				}
 				break;
@@ -71,17 +78,17 @@ public partial class CharacterController
 			case MovementStates.AirDash:
 			{
 				_allowPlayerControl = false;
-				SetHorSpeed(_airDashPowerMult * _baseMoveSpeed * LookDir);
-				_numAirDash--;
+				SetHorSpeed(_playerSettings.AirDashPowerMult * _playerSettings.BaseMoveSpeed * LookDir);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
+					_numAirDash--;
 					_dashDir = LookDir;
 					OnAirDash?.Invoke();
 					OnDashStart?.Invoke();
-					_dashActiveCounter = _dashActive;
-					_dashStunCounter = _dashStun;
-					_dashCooldownCounter = _dashCooldown;
+					_dashActiveCounter = _playerSettings.DashActive;
+					_dashStunCounter = _playerSettings.DashStun;
+					_dashCooldownCounter = _playerSettings.DashCooldown;
 					_dashBufferCounter = 0f;
 				}
 				break;
@@ -95,6 +102,12 @@ public partial class CharacterController
 		{
 			case MovementStates.Stable:
 			{
+				break;
+			}
+
+			case MovementStates.Stunned:
+			{
+				_canInput = true;
 				break;
 			}
 
@@ -176,6 +189,10 @@ public partial class CharacterController
 
 	private void HandleStates()
 	{
+		if (_stunCounter >= 0f)
+		{
+			TransitionState(MovementStates.Stunned);
+		}
 		if (IsGrounded())
 		{
 			// Ground Jump: If buffered and is grounded / coyote time
@@ -211,7 +228,12 @@ public partial class CharacterController
 				TransitionState(MovementStates.AirJump);
 			}
 			// Air Dashing
-			else if (_allowAirDash && _dashCooldownCounter <= 0f && _dashBufferCounter > 0f)
+			else if (
+				_playerSettings.AllowAirDash
+				&& _dashCooldownCounter <= 0f
+				&& _dashBufferCounter > 0f
+				&& _numAirDash > 0
+			)
 			{
 				TransitionState(MovementStates.AirDash);
 			}
