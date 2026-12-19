@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 669417088510861104}
   - component: {fileID: 3183807921053348774}
   - component: {fileID: 3138421485608791841}
+  - component: {fileID: 8606416769405753378}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -327,6 +328,47 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   _doubleJumpFadeDuration: 0.1
+--- !u!114 &8606416769405753378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 957159926869711062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a84896da3898426a82c15118f2ef41b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _maxHealth: 2
+  _enableEventChannel: 1
+  _channel: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
+  _toggleRegeneration: 0
+  _baseRegen: 1
+  _regenerationDelay: 0
+  _toggleInvincibilityFramesAfterHit: 1
+  _spawnInvincibility: 0
+  _invincibilityTimeAfterDamage: 0.65
+  _godMode: 0
+  <Health>k__BackingField: 0
+  OnRegen:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHeal:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDamage:
+    m_PersistentCalls:
+      m_Calls: []
+  OnRevive:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2638890750616704997
 GameObject:
   m_ObjectHideFlags: 0
@@ -387,8 +429,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4003582712975005130}
-  - {fileID: 6515584435114536475}
+  - {fileID: 2088176114505555625}
   - {fileID: 3038720457498548808}
   - {fileID: 4708914307212821860}
   m_Father: {fileID: 1316819521911234649}
@@ -537,7 +578,7 @@ Transform:
   m_LocalScale: {x: 3.4200003, y: 0.82500005, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2021262115133837544}
+  m_Father: {fileID: 2088176114505555625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7237417083159400547
 SpriteRenderer:
@@ -629,7 +670,7 @@ Transform:
   m_LocalScale: {x: 3, y: 5.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2021262115133837544}
+  m_Father: {fileID: 2088176114505555625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5453973760115993934
 SpriteRenderer:
@@ -720,5 +761,38 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 2021262115133837544}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8839974492256040344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2088176114505555625}
+  m_Layer: 7
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2088176114505555625
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8839974492256040344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4003582712975005130}
+  - {fileID: 6515584435114536475}
   m_Father: {fileID: 2021262115133837544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -1,6 +1,7 @@
 using System;
 using Animancer;
 using Player;
+using PrimeTween;
 using UnityEngine;
 
 public class PlayerVisualsController : MonoBehaviour
@@ -11,6 +12,12 @@ public class PlayerVisualsController : MonoBehaviour
 
 	[SerializeField]
 	private CharacterController _characterController;
+
+	[SerializeField]
+	private HealthEventChannelSO _playerHealth;
+
+	[SerializeField]
+	private SpriteGroup _spriteGroup;
 
 	[SerializeField]
 	private AnimancerComponent _animancerComponent;
@@ -28,10 +35,13 @@ public class PlayerVisualsController : MonoBehaviour
 	[SerializeField]
 	private float _doubleJumpFadeDuration;
 
+	private Tween _iframeTween;
+
 	private void OnEnable()
 	{
 		_characterController.OnDashStart += StartDashAfterimages;
 		_characterController.OnAirJump += StartDoubleJumpAfterimages;
+		_playerHealth.OnIFramesStart += FlashIFrames;
 		_characterController.OnDashEnd += StopAfterimages;
 	}
 
@@ -42,6 +52,11 @@ public class PlayerVisualsController : MonoBehaviour
 			_characterController.OnDashStart -= StartDashAfterimages;
 			_characterController.OnAirJump -= StartDoubleJumpAfterimages;
 			_characterController.OnDashEnd -= StopAfterimages;
+		}
+
+		if (_playerHealth)
+		{
+			_playerHealth.OnIFramesStart -= FlashIFrames;
 		}
 	}
 
@@ -63,6 +78,11 @@ public class PlayerVisualsController : MonoBehaviour
 			localScale.y,
 			localScale.z
 		);
+	}
+
+	private void FlashIFrames(float duration)
+	{
+		// TODO
 	}
 
 	private void StartDashAfterimages()

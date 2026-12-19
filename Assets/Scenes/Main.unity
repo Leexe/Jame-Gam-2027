@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!212 &81035521 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5453973760115993934, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+  m_PrefabInstance: {fileID: 2854696901230961602}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &175871568 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3038720457498548808, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
@@ -602,6 +607,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 4923290398552645496, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+    - target: {fileID: 8526811508703793980, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8526811508703793980, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     - target: {fileID: 8557348290655329463, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -1148,6 +1157,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1959257680 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7237417083159400547, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+  m_PrefabInstance: {fileID: 2854696901230961602}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2002839125
 GameObject:
   m_ObjectHideFlags: 0
@@ -1231,11 +1245,43 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3138421485608791841, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _spriteGroup
+      value: 
+      objectReference: {fileID: 2854696901230961606}
+    - target: {fileID: 3138421485608791841, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _playerHealth
+      value: 
+      objectReference: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2744503924895016385, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2854696901230961606}
   m_SourcePrefab: {fileID: 100100000, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+--- !u!1 &2854696901230961605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2744503924895016385, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+  m_PrefabInstance: {fileID: 2854696901230961602}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2854696901230961606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2854696901230961605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3143d62e30714ccaa099345daaaef75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _sprites:
+  - {fileID: 81035521}
+  - {fileID: 1959257680}
+  _alpha: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
