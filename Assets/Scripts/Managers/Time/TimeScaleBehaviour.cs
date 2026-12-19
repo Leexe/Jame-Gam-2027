@@ -6,18 +6,19 @@ public abstract class TimeScaleBehaviour : MonoBehaviour
 	[Tooltip("Effective timescale when time is frozen")]
 	public float SlowedScale = 0f;
 
+	public float CurrentTimeScale => TimeManager.Instance.GetTimestoppedTimeScale(SlowedScale);
+
 	//
 
 	private void Update()
 	{
 		float mult = TimeManager.Instance.GetTimestoppedTimeScale(SlowedScale);
-		OnUpdate(Time.deltaTime * mult);
+		OnUpdate(Time.deltaTime * CurrentTimeScale);
 	}
 
 	private void FixedUpdate()
 	{
-		float mult = TimeManager.Instance.GetTimestoppedTimeScale(SlowedScale);
-		OnFixedUpdate(Time.fixedDeltaTime * mult);
+		OnFixedUpdate(Time.fixedDeltaTime * CurrentTimeScale);
 	}
 
 	//

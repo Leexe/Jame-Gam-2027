@@ -15,6 +15,9 @@ public class BulletManager : MonoSingleton<BulletManager>
 	[SerializeField]
 	private LayerMask _wallLayerMask;
 
+	[SerializeField]
+	private LayerMask _enemyLayerMask;
+
 	[Header("Gameplay")]
 	[SerializeField]
 	private Transform _playerTransform;
@@ -34,6 +37,9 @@ public class BulletManager : MonoSingleton<BulletManager>
 	public event Action OnPlayerCollision;
 
 	private bool _playerIsTargetable = true;
+	private ContactFilter2D _wallContactFilter;
+	private ContactFilter2D _wallAndEnemyContactFilter;
+	private readonly Collider2D[] _queryBuffer = new Collider2D[16];
 
 	// Bullets Pool
 	private Bullet[] _bullets;
@@ -57,6 +63,15 @@ public class BulletManager : MonoSingleton<BulletManager>
 	{
 		InitializePool();
 		_propertyBlock = new MaterialPropertyBlock();
+
+		_wallContactFilter = new()
+		{
+			layerMask = _wallLayerMask,
+		};
+		_wallAndEnemyContactFilter = new()
+		{
+			layerMask = _wallLayerMask | _enemyLayerMask,
+		};
 	}
 
 	private void OnEnable()
@@ -169,17 +184,40 @@ public class BulletManager : MonoSingleton<BulletManager>
 			// Collisions System
 			if (!bullet.IsFading)
 			{
-				// environment
-				// List<Collider2D> results; // this should not be here.
-				// Physics2D.OverlapPoint(bullet.Position, _wallLayerMask, );
-				if (Physics2D.OverlapPoint(bullet.Position, _wallLayerMask))
+				bool isPlayerBullet = bullet.Team == BulletTeam.Player;
+				ContactFilter2D filter = isPlayerBullet ? _wallAndEnemyContactFilter : _wallContactFilter;
+				int hits = Physics2D.OverlapPoint(bullet.Position, filter, _queryBuffer);
+				bool hitWall = false;
+
+				for (int hit = 0; hit < hits; hit++)
+				{
+					Collider2D c = _queryBuffer[hit];
+					int cLayer = 1 << c.gameObject.layer;
+
+					if (isPlayerBullet && (cLayer & _enemyLayerMask) != 0)
+					{
+						// this is temporary; will hook up to healthcontroller later
+						if (c.TryGetComponent(out RangedEnemy re))
+						{
+							re.TakeDamage();
+						}
+						DeactivateBullet(i);
+					}
+					else if ((cLayer & _wallLayerMask) != 0)
+					{
+						hitWall = true;
+					}
+				}
+				
+
+				if (hitWall)
 				{
 					KillBullet(i);
 					continue;
 				}
 
 				// player
-				if (_playerTransform && _playerIsTargetable)
+				if (!isPlayerBullet && _playerTransform && _playerIsTargetable)
 				{
 					float combinedRadius = _playerHurtboxRadius + bullet.HitRadius;
 					float hitRadiusSqr = combinedRadius * combinedRadius;
@@ -250,11 +288,11 @@ public class BulletManager : MonoSingleton<BulletManager>
 	/// </summary>
 	[FoldoutGroup("Debug")]
 	[Button]
-	public void FireAttack(AttackSO pattern, Vector2 origin, float rotation = 0f)
+	public void FireAttack(AttackSO pattern, Vector2 origin, float rotation = 0f, BulletTeam team = BulletTeam.Enemy)
 	{
 		if (pattern != null)
 		{
-			FireAttack(pattern, origin, rotation, pattern.BaseSpeed);
+			FireAttack(pattern, origin, rotation, team, pattern.BaseSpeed);
 		}
 	}
 
@@ -262,6 +300,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 		AttackSO pattern,
 		Vector2 origin,
 		float rotation,
+		BulletTeam team,
 		float speedOverride,
 		float? directionOverride = null,
 		float? rotationOverride = null
@@ -307,6 +346,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 			_bullets[index].IsActive = true;
 			_bullets[index].SO = pattern.BulletSO;
 			_bullets[index].SlowedTimeScale = pattern.BulletSO.SlowedTimeScale;
+			_bullets[index].Team = team;
 			_bullets[index].Position = origin;
 			_bullets[index].Velocity = velocity;
 			_bullets[index].Speed = speedOverride;
@@ -412,6 +452,8 @@ public class BulletManager : MonoSingleton<BulletManager>
 			Gizmos.DrawWireSphere(_bullets[i].Position, _bullets[i].HitRadius);
 		}
 	}
+
+	//
 
 	#endregion
 }

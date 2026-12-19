@@ -9,6 +9,12 @@ public enum BulletBehavior
 	Homing = 4,
 }
 
+public enum BulletTeam
+{
+	Player = 0,
+	Enemy = 1,
+}
+
 [System.Serializable]
 public struct Bullet
 {
@@ -17,6 +23,7 @@ public struct Bullet
 
 	// TIME
 	public float SlowedTimeScale;
+	public BulletTeam Team;
 
 	// Core Physics
 	public Vector2 Position;

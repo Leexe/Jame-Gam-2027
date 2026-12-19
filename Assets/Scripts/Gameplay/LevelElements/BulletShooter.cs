@@ -11,6 +11,9 @@ public class BulletShooter : TimeScaleBehaviour
 	private List<Transform> _shootPoints;
 
 	[SerializeField]
+	private BulletTeam _team =  BulletTeam.Enemy;
+
+	[SerializeField]
 	private bool _loop = true;
 
 	[SerializeField]
@@ -65,7 +68,7 @@ public class BulletShooter : TimeScaleBehaviour
 				UpdateFiringPosition();
 			}
 
-			BulletManager.Instance.FireAttack(entry.Attack, _patternOrigin, _patternAngle);
+			BulletManager.Instance.FireAttack(entry.Attack, _patternOrigin, _patternAngle, _team);
 			_shootPointIndex = (_shootPointIndex + 1) % _shootPoints.Count;
 		}
 

@@ -3,13 +3,6 @@ using Animancer;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-// base class for enemies.
-// we are making a LOT of assumptions about shared behavior between all enemies here.
-// but its allg we can refactor later.
-
-// notes:
-// - animation + bullet pattern + audio?
-
 public partial class RangedEnemy : TimeScaleBehaviour
 {
 	// man
@@ -41,17 +34,17 @@ public partial class RangedEnemy : TimeScaleBehaviour
 
     //
 
-
-	protected State CurrentState;
-	protected bool IsAlerted = false;
-	protected float AttackTimer;
+	private State _currentState;
+	private bool _isAlerted = false;
+	private float _attackTimer;
 
     private AnimancerState _currentAnimationState;
 
 	private void Awake()
 	{
-		CurrentState = State.Idle;
-		IsAlerted = false;
+        _currentAnimationState = Animancer.Play(IdleAnim);
+		_currentState = State.Idle;
+		_isAlerted = false;
 	}
 
 	private void OnEnable()
@@ -64,47 +57,53 @@ public partial class RangedEnemy : TimeScaleBehaviour
 		_allEnemies.Remove(this);
 	}
 
-    // state machine...
 	protected override void OnFixedUpdate(float fixedDt)
 	{
-        if (CurrentState == State.Idle)
+        if (_currentAnimationState != null)
+        {
+            _currentAnimationState.Speed = CurrentTimeScale;
+        }
+
+        // state machine...
+        if (_currentState == State.Idle)
         {
             // check if player in range.
             Vector2 playerPos = GameManager.Instance.Player.Rb.position;
             if (Vector2.Distance(playerPos, Rb.position) < DetectionRadius)
             {
-                AttackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+                _attackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
                 Alert(); // changes state to State.Active
             }
         }
-        else if (CurrentState == State.Active)
+        else if (_currentState == State.Active)
         {
             FacePlayer();
-            AttackTimer -= fixedDt;
+            _attackTimer -= fixedDt;
 
-            if (AttackTimer <= 0f)
+            if (_attackTimer <= 0f)
             {
                 _currentAnimationState = Animancer.Play(AttackAnim);
                 ChangeState(State.Attacking);
             }
         }
-        else if (CurrentState == State.Attacking)
+        else if (_currentState == State.Attacking)
         {
             if (_currentAnimationState.NormalizedTime >= 1f)
             {
-                AttackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+                _attackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
                 _currentAnimationState = Animancer.Play(IdleAnim);
                 ChangeState(State.Active);
             }
         }
-        else if (CurrentState == State.Damaged)
+        else if (_currentState == State.Damaged)
         {
             if (_currentAnimationState.NormalizedTime >= 1f) {
-                AttackTimer = Mathf.Max(DamageRecoveryTime, AttackTimer);
+                _attackTimer = Mathf.Max(DamageRecoveryTime, _attackTimer);
+                _currentAnimationState = Animancer.Play(IdleAnim);
                 ChangeState(State.Active);
             }
         }
-        else if (CurrentState == State.Dead)
+        else if (_currentState == State.Dead)
         {
             // do nothing...
         }
@@ -113,23 +112,29 @@ public partial class RangedEnemy : TimeScaleBehaviour
 
 	public void TakeDamage()
 	{
+        if (_currentState is State.Damaged or State.Dead)
+        {
+            return;
+        }
+        
 		Alert();
 
+        _currentAnimationState = Animancer.Play(DamageAnim);
 		ChangeState(State.Damaged);
 	}
 
-    protected void ChangeState(State to)
+    private void ChangeState(State to)
 	{
-		CurrentState = to;
+		_currentState = to;
 	}
 
 	// alerting
 
 	public void Alert(bool alertOthers = true)
 	{
-		if (!IsAlerted)
+		if (!_isAlerted)
 		{
-			IsAlerted = true;
+			_isAlerted = true;
 			Debug.Log("YOOOOOOOO!");
 
 			// alert enemies in same group

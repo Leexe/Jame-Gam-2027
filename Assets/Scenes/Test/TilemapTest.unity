@@ -270,7 +270,7 @@ PrefabInstance:
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     - target: {fileID: 4923290398552645496, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -308,7 +308,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 324733836}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -663,7 +663,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &614682486
 Transform:
   m_ObjectHideFlags: 0
@@ -673,7 +673,7 @@ Transform:
   m_GameObject: {fileID: 614682485}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.93, y: -0.02, z: 0}
+  m_LocalPosition: {x: -1.02, y: 1.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -695,12 +695,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
   SlowedScale: 0
   _patterns:
-  - {fileID: 11400000, guid: 4a0b8022e4d944c6aae51116d79aa5b0, type: 2}
+  - {fileID: 11400000, guid: 9f89f8528c85848a794af3b9ffd7aa1c, type: 2}
   _shootPoints:
   - {fileID: 858270327}
+  _team: 1
   _loop: 1
   _positionUpdateMode: 2
-  _attackDelayMultiplier: 1
+  _attackDelayMultiplier: 5
   _enableShooting: 1
 --- !u!1 &615704203
 GameObject:
@@ -909,7 +910,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 855370502}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ActualShootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1023,7 +1024,10 @@ MonoBehaviour:
   _maxBullets: 1000
   _wallLayerMask:
     serializedVersion: 2
-    m_Bits: 5760
+    m_Bits: 5632
+  _enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
   _playerTransform: {fileID: 2019339389}
   _playerHurtboxRadius: 0.25
   _bulletBounds: 100
@@ -1042,7 +1046,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1366999855}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4911,7 +4915,7 @@ GameObject:
   - component: {fileID: 1709441839}
   - component: {fileID: 1709441838}
   - component: {fileID: 1709441843}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6435,7 +6439,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2013350796}
   - component: {fileID: 2013350797}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6564,7 +6568,7 @@ GameObject:
   - component: {fileID: 2067071340}
   - component: {fileID: 2067071339}
   - component: {fileID: 2067071342}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RangedEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6625,6 +6629,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0fe364953a36c471eaea29339acc0f89, type: 2}
   _shootPoints:
   - {fileID: 1366999855}
+  _team: 1
   _loop: 0
   _positionUpdateMode: 0
   _attackDelayMultiplier: 1
@@ -6738,13 +6743,13 @@ MonoBehaviour:
   BulletShooter: {fileID: 2067071337}
   GroupId: thing
   DetectionRadius: 10
-  InitialAttackWaitTime: {x: 0.1, y: 0.2}
-  AttackWaitTime: {x: 1, y: 1}
+  InitialAttackWaitTime: {x: 1, y: 2}
+  AttackWaitTime: {x: 1, y: 2}
   DamageRecoveryTime: 1
   IdleAnim: {fileID: 7400000, guid: 6c382e37390c54933b8d45d031ed6b26, type: 2}
   WalkingAnim: {fileID: 0}
   AttackAnim: {fileID: 7400000, guid: e85cee2667e23417e9c680b5e20b0014, type: 2}
-  DamageAnim: {fileID: 0}
+  DamageAnim: {fileID: 7400000, guid: 0c62de30c228f462586dd0bb8e919e67, type: 2}
   DeathAnim: {fileID: 0}
 --- !u!114 &2067071342
 MonoBehaviour:
@@ -6758,16 +6763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a84896da3898426a82c15118f2ef41b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
-  _maxHealth: 100
-  _enableEventChannel: 0
-  _channel: {fileID: 0}
-  _toggleRegeneration: 0
-  _baseRegen: 1
-  _regenerationDelay: 0
-  _toggleInvincibilityFramesAfterHit: 0
-  _spawnInvincibility: 0
-  _invincibilityTimeAfterDamage: 1
-  _godMode: 0
+  _healthSO: {fileID: 0}
   <Health>k__BackingField: 0
   OnRegen:
     m_PersistentCalls:
@@ -7160,6 +7156,10 @@ PrefabInstance:
       propertyPath: _playerHealth
       value: 
       objectReference: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
+    - target: {fileID: 3183807921053348774, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _groundCheckLayerMask.m_Bits
+      value: 4608
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
