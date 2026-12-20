@@ -232,8 +232,13 @@ public partial class MyCharacterController
 		}
 		else
 		{
+			// Coyote Junp
+			if (_jumpCooldownCounter <= 0f && _jumpBufferCounter > 0f && _coyoteTimeCounter > 0f)
+			{
+				TransitionState(MovementStates.GroundJump);
+			}
 			// Air Jump: If player has air jumps and in the air
-			if (_jumpCooldownCounter <= 0f && _jumpBufferCounter > 0f && _numAirJumps != 0)
+			else if (_jumpCooldownCounter <= 0f && _jumpBufferCounter > 0f && _numAirJumps != 0)
 			{
 				TransitionState(MovementStates.AirJump);
 			}
