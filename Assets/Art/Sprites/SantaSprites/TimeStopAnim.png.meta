@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 724994f8c4b14e944982a40f50ad11f5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2382052822017877264
+    second: TimeStopAnim_0
+  - first:
+      213: -958923247565471294
+    second: TimeStopAnim_1
+  - first:
+      213: 7009882222612205801
+    second: TimeStopAnim_2
+  - first:
+      213: 2769363845363903945
+    second: TimeStopAnim_3
+  - first:
+      213: -4383778402257887973
+    second: TimeStopAnim_4
+  - first:
+      213: 3365795669478878351
+    second: TimeStopAnim_5
+  - first:
+      213: -441749911996420102
+    second: TimeStopAnim_6
+  - first:
+      213: -4551392001400072342
+    second: TimeStopAnim_7
+  - first:
+      213: -7700551697960333299
+    second: TimeStopAnim_8
+  - first:
+      213: 4834965197273312297
+    second: TimeStopAnim_9
+  - first:
+      213: 4209612155211014051
+    second: TimeStopAnim_10
+  - first:
+      213: -87214645401627243
+    second: TimeStopAnim_11
+  - first:
+      213: 9162178749477341482
+    second: TimeStopAnim_12
+  - first:
+      213: -8333329548507958778
+    second: TimeStopAnim_13
+  - first:
+      213: -5488555443830350751
+    second: TimeStopAnim_14
+  - first:
+      213: 3560143431400708711
+    second: TimeStopAnim_15
+  - first:
+      213: -3248165664085990693
+    second: TimeStopAnim_16
+  - first:
+      213: -8427770251955551855
+    second: TimeStopAnim_17
+  - first:
+      213: 6422513524861333427
+    second: TimeStopAnim_18
+  - first:
+      213: 7105428609520743377
+    second: TimeStopAnim_19
+  - first:
+      213: 9140295153517893484
+    second: TimeStopAnim_20
+  - first:
+      213: -2622352323677373929
+    second: TimeStopAnim_21
+  - first:
+      213: 8414631742409021693
+    second: TimeStopAnim_22
+  - first:
+      213: 2838412747344419246
+    second: TimeStopAnim_23
+  - first:
+      213: -3207465364565496116
+    second: TimeStopAnim_24
+  - first:
+      213: -3690753263332636319
+    second: TimeStopAnim_25
+  - first:
+      213: -8478513137561873354
+    second: TimeStopAnim_26
+  - first:
+      213: 377669979625986587
+    second: TimeStopAnim_27
+  - first:
+      213: -6604945408771610797
+    second: TimeStopAnim_28
+  - first:
+      213: 8392183915221329400
+    second: TimeStopAnim_29
+  - first:
+      213: -8356738758307271735
+    second: TimeStopAnim_30
+  - first:
+      213: -8767941369460255010
+    second: TimeStopAnim_31
+  - first:
+      213: 4605386725189303481
+    second: TimeStopAnim_32
+  - first:
+      213: -7933743736613446067
+    second: TimeStopAnim_33
+  - first:
+      213: -4915138389112727110
+    second: TimeStopAnim_34
+  - first:
+      213: -3897840078971167049
+    second: TimeStopAnim_35
+  - first:
+      213: -5473116308593865766
+    second: TimeStopAnim_36
+  - first:
+      213: -7458574186952908771
+    second: TimeStopAnim_37
+  - first:
+      213: 1931974464963841147
+    second: TimeStopAnim_38
+  - first:
+      213: 8564823644488878788
+    second: TimeStopAnim_39
+  - first:
+      213: 899132497199712569
+    second: TimeStopAnim_40
+  - first:
+      213: 7514940652323283948
+    second: TimeStopAnim_41
+  - first:
+      213: 5399889817376673947
+    second: TimeStopAnim_42
+  - first:
+      213: 2071908549802232788
+    second: TimeStopAnim_43
+  - first:
+      213: 4427643157868395512
+    second: TimeStopAnim_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TimeStopAnim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015a794cb60ce0120800000000000000
+      internalID: 2382052822017877264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_1
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 200
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c10ffd036831b2f0800000000000000
+      internalID: -958923247565471294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_2
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 200
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e05024ddba184160800000000000000
+      internalID: 7009882222612205801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_3
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 200
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cda9b0aeb1ce6620800000000000000
+      internalID: 2769363845363903945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d9367f4c0b923c0800000000000000
+      internalID: -4383778402257887973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c26d12455b5be20800000000000000
+      internalID: 3365795669478878351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_6
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affa4e7abc69ed9f0800000000000000
+      internalID: -441749911996420102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimeStopAnim_7
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a679efac61536d0c0800000000000000
+      internalID: -4551392001400072342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 086f211af4765cb4c8eba8a27b310499
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":200.0,"y":200.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      TimeStopAnim_0: 2382052822017877264
+      TimeStopAnim_1: -958923247565471294
+      TimeStopAnim_2: 7009882222612205801
+      TimeStopAnim_3: 2769363845363903945
+      TimeStopAnim_4: -4383778402257887973
+      TimeStopAnim_5: 3365795669478878351
+      TimeStopAnim_6: -441749911996420102
+      TimeStopAnim_7: -4551392001400072342
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
