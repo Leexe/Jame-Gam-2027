@@ -26,6 +26,8 @@ public class MovingObject : TimeScaleBehaviour
 	[SerializeField]
 	private float _stopTime = 1f;
 
+	public Vector2 Velocity { get; private set; }
+	private Vector2 _prevPosition;
 	private Vector3 _basePosition;
 	private Vector3 _normalizedDirection;
 
@@ -36,6 +38,7 @@ public class MovingObject : TimeScaleBehaviour
 	private void Start()
 	{
 		_basePosition = transform.position;
+		_prevPosition = transform.position;
 		_normalizedDirection = _direction.normalized;
 
 		_moveTime = _length / _moveSpeed;
@@ -60,7 +63,15 @@ public class MovingObject : TimeScaleBehaviour
 			pos = _basePosition + (distance * _normalizedDirection);
 		}
 
+		Velocity = CalculateVelocity(Time.fixedDeltaTime, pos);
 		Rb.MovePosition(pos);
+	}
+
+	private Vector2 CalculateVelocity(float deltaTime, Vector2 position)
+	{
+		Vector2 vel = deltaTime > 0f ? (position - _prevPosition) / deltaTime : Vector2.zero;
+		_prevPosition = position;
+		return vel;
 	}
 
 	private void OnDrawGizmos()

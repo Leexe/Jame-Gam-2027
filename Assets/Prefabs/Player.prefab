@@ -169,7 +169,10 @@ MonoBehaviour:
   _groundCheckSize: {x: 0.94, y: 0.07}
   _groundCheckLayerMask:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 4608
+  _movingPlatformLayerMask:
+    serializedVersion: 2
+    m_Bits: 4096
   _enableDebugging: 0
 --- !u!114 &3138421485608791841
 MonoBehaviour:

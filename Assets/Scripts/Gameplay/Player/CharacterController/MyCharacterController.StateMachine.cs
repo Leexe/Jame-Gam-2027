@@ -41,7 +41,9 @@ public partial class MyCharacterController
 
 			case MovementStates.GroundJump:
 			{
-				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, PlayerSettings.JumpPower);
+				// Only add platform velocity if it's going upwards
+				float platformVelocityAdd = Mathf.Max(0, PlatformVelocity.y);
+				_rb.linearVelocity = new Vector2(_rb.linearVelocityX, PlayerSettings.JumpPower + platformVelocityAdd);
 				_jumpBufferCounter = 0f;
 				_coyoteTimeCounter = 0f;
 				_jumpCooldownCounter = PlayerSettings.JumpCooldown;
@@ -198,14 +200,16 @@ public partial class MyCharacterController
 		{
 			TransitionState(MovementStates.Stunned);
 		}
-		else if (IsGrounded())
+		else if (IsGrounded)
 		{
+			// Relative velocity accounting for moving platforms
+			Vector2 relativeVelocity = _rb.linearVelocity - PlatformVelocity;
 			// Ground Jump: If buffered and is grounded / coyote time
 			if (
 				_jumpCooldownCounter <= 0f
 				&& _jumpBufferCounter > 0f
 				&& _coyoteTimeCounter > 0f
-				&& _rb.linearVelocityY <= 0.01f
+				&& relativeVelocity.y <= 0.01f
 			)
 			{
 				TransitionState(MovementStates.GroundJump);
@@ -215,7 +219,8 @@ public partial class MyCharacterController
 			{
 				TransitionState(MovementStates.GroundDash);
 			}
-			else if (Mathf.Abs(_rb.linearVelocityX) > 0f)
+			// Running
+			else if (Mathf.Abs(relativeVelocity.x) > 0.05f)
 			{
 				TransitionState(MovementStates.Running);
 			}

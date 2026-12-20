@@ -23,6 +23,9 @@ public partial class MyCharacterController : MonoBehaviour
 	[SerializeField]
 	private LayerMask _groundCheckLayerMask;
 
+	[SerializeField]
+	private LayerMask _movingPlatformLayerMask;
+
 	[Header("Debugging")]
 	[SerializeField]
 	private bool _enableDebugging = true;
@@ -49,13 +52,16 @@ public partial class MyCharacterController : MonoBehaviour
 	private int _dashDir;
 
 	// Misc
+	private Collider2D _lastGroundCollider;
+	private MovingObject _currentPlatform;
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
 	private bool _applyHorFriction = true;
 	public MovementStates MovementState { get; private set; }
-	private bool _prevIsGrounded; // Was the player grounded in the last check
 
 	public Rigidbody2D Rb => _rb;
+	public bool IsGrounded => _lastGroundCollider != null;
+	public Vector2 PlatformVelocity => _currentPlatform == null ? Vector2.zero : _currentPlatform.Velocity;
 
 	// Events
 	public Action OnAirJump;
@@ -86,19 +92,25 @@ public partial class MyCharacterController : MonoBehaviour
 	private void FixedUpdate()
 	{
 		float deltaTime = Time.fixedDeltaTime;
+		CheckIsGrounded();
 		HandleStun(deltaTime);
 		HandleStates();
 		HandleHorizontalFriction();
 		HandleJump(deltaTime);
 		HandleDash(deltaTime);
-		HandleGravity(deltaTime);
+		HandleGravity();
 	}
 
 	private void HandleHorizontalFriction()
 	{
+		float movingPlatformHorVelocity = PlatformVelocity.x;
+
+		// Input Friction
 		if (_applyHorFriction)
 		{
-			float speedDiff = (HorizontalMovement * PlayerSettings.BaseMoveSpeed) - _rb.linearVelocityX;
+			float intendedVelocity = HorizontalMovement * PlayerSettings.BaseMoveSpeed;
+			float currentVelocity = _rb.linearVelocityX;
+			float speedDiff = intendedVelocity - currentVelocity + movingPlatformHorVelocity;
 			float accelRate =
 				HorizontalMovement != 0f
 					? PlayerSettings.HorizontalAcceleration
@@ -107,19 +119,25 @@ public partial class MyCharacterController : MonoBehaviour
 			_rb.AddForceX(movement);
 		}
 		// Adds ground drag on stun
-		else if (MovementState == MovementStates.Stunned && IsGrounded() && _rb.linearVelocityY <= 0.01f)
+		else if (MovementState == MovementStates.Stunned && IsGrounded && _rb.linearVelocityY <= 0.01f)
 		{
 			float dragForce = -_rb.linearVelocityX * PlayerSettings.StunHorDrag;
 			_rb.AddForceX(dragForce);
 		}
 	}
 
-	private void HandleGravity(float deltaTime)
+	private void HandleGravity()
 	{
 		// If the player is grounded, reset values
-		if (IsGrounded() && _rb.linearVelocityY < 0.01f)
+		if (IsGrounded && _rb.linearVelocityY - PlatformVelocity.y < 0.01f)
 		{
 			HandleGrounded();
+
+			// Move at the same speed as a downwards platform
+			if (PlatformVelocity.y < 0f)
+			{
+				_rb.linearVelocityY = PlatformVelocity.y;
+			}
 		}
 		// If the player is around the apex of their jump, reduce gravity
 		else if (Mathf.Abs(_rb.linearVelocityY) < PlayerSettings.JumpHangInterval)
@@ -154,7 +172,7 @@ public partial class MyCharacterController : MonoBehaviour
 	private void HandleJump(float deltaTime)
 	{
 		// Decreases the time coyoteTimeCounter when the player is airborne
-		if (!IsGrounded() && _coyoteTimeCounter >= 0)
+		if (!IsGrounded && _coyoteTimeCounter >= 0)
 		{
 			_coyoteTimeCounter -= deltaTime;
 		}
@@ -243,9 +261,9 @@ public partial class MyCharacterController : MonoBehaviour
 		_dashBufferCounter = 0;
 	}
 
-	private bool IsGrounded()
+	private void CheckIsGrounded()
 	{
-		bool isGrounded = Physics2D.BoxCast(
+		RaycastHit2D hit = Physics2D.BoxCast(
 			_groundCheckTransform.position,
 			_groundCheckSize,
 			0f,
@@ -254,13 +272,25 @@ public partial class MyCharacterController : MonoBehaviour
 			_groundCheckLayerMask
 		);
 
-		if (!_prevIsGrounded && isGrounded)
+		// Check if this is a new ground collider
+		if (hit && hit.collider != _lastGroundCollider)
 		{
-			OnLand?.Invoke();
+			if (_lastGroundCollider == null)
+			{
+				OnLand?.Invoke();
+			}
+			_lastGroundCollider = hit.collider;
+			_currentPlatform =
+				((1 << hit.collider.gameObject.layer) & _movingPlatformLayerMask) != 0
+					? hit.collider.gameObject.GetComponentInParent<MovingObject>()
+					: null;
 		}
-
-		_prevIsGrounded = isGrounded;
-		return isGrounded;
+		// If player in the air, clear variables
+		else if (!hit)
+		{
+			_lastGroundCollider = null;
+			_currentPlatform = null;
+		}
 	}
 
 	public void SetHorSpeed(float force)
