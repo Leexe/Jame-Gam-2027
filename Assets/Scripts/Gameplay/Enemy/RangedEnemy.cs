@@ -26,8 +26,9 @@ public partial class ElfEnemy : EnemyBase
 
 	[Header("Knockback")]
 	public float KbVelMult = 0.7f;
+	public float KbDeathVelMult = 1.5f;
 	public float KbTime = 0.5f;
-	public float KbMovementSharpness = 1f;
+	public float KbMovementSharpness = 4f;
 
 	[Tooltip("Minimum time before this enemy can attack, after being hit by the player")]
 	public float DamageRecoveryTime = 1f;
@@ -266,17 +267,18 @@ public partial class ElfEnemy : EnemyBase
 		}
 
 		// deal knockback
-		_hVel = KbVelMult * b.Velocity.x;
-		_kbTimer = KbTime;
-
 		Health.TakeDamage(b.Damage, false);
 		if (Health.IsDead)
 		{
+			_hVel = KbDeathVelMult * b.Velocity.x;
+			_kbTimer = KbTime;
 			PlayAnim(DeathAnim);
 			ChangeState(State.Dead);
 		}
 		else
 		{
+			_hVel = KbVelMult * b.Velocity.x;
+			_kbTimer = KbTime;
 			PlayAnim(DamageAnim);
 			ChangeState(State.Damaged);
 		}
