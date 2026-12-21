@@ -103,6 +103,7 @@ public class PlayerTimeStopController : MonoBehaviour
 	{
 		IsActive = true;
 		TimeManager.Instance.LerpTimeScale(1f - _playerSettings.SlowestTimeScale, _playerSettings.TimeFadeInDuration);
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timestop_Sfx);
 		OnTimeStopStart?.Invoke();
 	}
 
@@ -112,6 +113,7 @@ public class PlayerTimeStopController : MonoBehaviour
 		_cooldownTimer = _playerSettings.TimeFreezeCooldown;
 		_timeFreezeRechargeDelayTimer = _playerSettings.TimeFreezeRechargeDelay;
 		TimeManager.Instance.LerpTimeScale(0f, _playerSettings.TimeFadeOutDuration);
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timeresume_Sfx);
 		OnTimeStopEnd?.Invoke();
 	}
 }

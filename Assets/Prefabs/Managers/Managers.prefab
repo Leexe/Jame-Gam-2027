@@ -233,6 +233,55 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  <Dash_Sfx>k__BackingField:
+    Guid:
+      Data1: 266726105
+      Data2: 1320814578
+      Data3: -281157504
+      Data4: -1569676831
+    Path: event:/SFX/Player/Dash
+  <Gunshot_Sfx>k__BackingField:
+    Guid:
+      Data1: 863125961
+      Data2: 1236508507
+      Data3: 87123605
+      Data4: -1686693512
+    Path: event:/SFX/Player/Gunshot
+  <Jump_Sfx>k__BackingField:
+    Guid:
+      Data1: 1797836134
+      Data2: 1241535811
+      Data3: -1185470555
+      Data4: 1741127358
+    Path: event:/SFX/Player/Jump
+  <Prefire_Sfx>k__BackingField:
+    Guid:
+      Data1: -2051309400
+      Data2: 1244220361
+      Data3: 1977135021
+      Data4: -2088467917
+    Path: event:/SFX/Player/Prefire
+  <LowTime_Sfx>k__BackingField:
+    Guid:
+      Data1: -172406573
+      Data2: 1079273481
+      Data3: -378667104
+      Data4: 1262697395
+    Path: event:/SFX/Player/Timer
+  <Timeresume_Sfx>k__BackingField:
+    Guid:
+      Data1: -264942427
+      Data2: 1141169266
+      Data3: -113391465
+      Data4: 203290222
+    Path: event:/SFX/Player/Timeresume
+  <Timestop_Sfx>k__BackingField:
+    Guid:
+      Data1: -1770528993
+      Data2: 1285663034
+      Data3: -1216109923
+      Data4: -616794234
+    Path: event:/SFX/Player/Timestop
 --- !u!1 &6314510591222276881
 GameObject:
   m_ObjectHideFlags: 0
@@ -414,9 +463,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _playerTransform: {fileID: 0}
-  _playerHurtboxRadius: 0.25
+  _playerHurtboxRadius: 0.5
+  _playerHurtboxHalfExtent: 0.25
   _bulletBounds: 100
-  _drawHitboxes: 0
+  _drawHitboxes: 1
 --- !u!1 &8852585203629962460
 GameObject:
   m_ObjectHideFlags: 0

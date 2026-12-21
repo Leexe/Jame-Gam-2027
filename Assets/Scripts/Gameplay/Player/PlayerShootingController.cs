@@ -33,6 +33,7 @@ public class PlayerShootingController : MonoBehaviour
 	{
 		float lookAngle = _movement.LookDir == 1 ? 0f : 180f;
 
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Gunshot_Sfx);
 		BulletManager.Instance.FireAttack(
 			_playerSettings.AttackSO,
 			_shootPoint.position,

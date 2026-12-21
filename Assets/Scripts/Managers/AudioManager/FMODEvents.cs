@@ -25,9 +25,26 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 
 	#region SFX
 
-	// [field: SerializeField]
-	// [field: FoldoutGroup("SFX")]
-	// public EventReference Jump_Sfx { get; private set; }
+	[field: SerializeField]
+	public EventReference Dash_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Gunshot_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Jump_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Prefire_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference LowTime_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Timeresume_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Timestop_Sfx { get; private set; }
 
 	#endregion
 

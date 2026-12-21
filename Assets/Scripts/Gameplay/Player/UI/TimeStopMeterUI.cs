@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,6 +56,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	[SerializeField]
 	private float _inactiveOpacity = 0.2f;
 
+	private EventInstance _timeStopEvent;
 	private Tween _fadeTween;
 	private Tween _rotateTween;
 	private Quaternion _defaultRotation;
@@ -64,6 +66,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	private void Awake()
 	{
 		_defaultRotation = transform.localRotation;
+		_timeStopEvent = AudioManager.Instance.CreateInstance(FMODEvents.Instance.LowTime_Sfx);
 	}
 
 	private void OnEnable()
@@ -149,6 +152,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	{
 		Quaternion rightTilt = _defaultRotation * Quaternion.Euler(0f, 0f, _wobbleAngle);
 		Quaternion leftTilt = _defaultRotation * Quaternion.Euler(0f, 0f, -_wobbleAngle);
+		AudioManager.Instance.PlayInstance(_timeStopEvent);
 
 		_rotateTween.Stop();
 		_rotateTween = Tween
@@ -173,6 +177,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	private void StopWobble()
 	{
 		_rotateTween.Stop();
+		AudioManager.Instance.PauseInstance(_timeStopEvent);
 		transform.localRotation = _defaultRotation;
 	}
 }

@@ -48,6 +48,7 @@ public partial class MyCharacterController
 				_coyoteTimeCounter = 0f;
 				_jumpCooldownCounter = PlayerSettings.JumpCooldown;
 				OnGroundJump?.Invoke();
+				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Jump_Sfx);
 				break;
 			}
 
@@ -60,6 +61,7 @@ public partial class MyCharacterController
 				_numAirJumps--;
 				_jumpCooldownCounter = PlayerSettings.JumpCooldown;
 				OnAirJump?.Invoke();
+				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Jump_Sfx);
 				break;
 			}
 
@@ -73,6 +75,7 @@ public partial class MyCharacterController
 					_dashDir = LookDir;
 					OnGroundDash?.Invoke();
 					OnDashStart?.Invoke();
+					AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Dash_Sfx);
 					_dashActiveCounter = PlayerSettings.DashActive;
 					_dashStunCounter = PlayerSettings.DashStun;
 					_dashCooldownCounter = PlayerSettings.DashCooldown;
@@ -94,6 +97,7 @@ public partial class MyCharacterController
 					_dashDir = LookDir;
 					OnAirDash?.Invoke();
 					OnDashStart?.Invoke();
+					AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Dash_Sfx);
 					_dashActiveCounter = PlayerSettings.DashActive;
 					_dashStunCounter = PlayerSettings.DashStun;
 					_dashCooldownCounter = PlayerSettings.DashCooldown;
@@ -110,6 +114,7 @@ public partial class MyCharacterController
 				SetGravity(PlayerSettings.ShootingGravityMult * PlayerSettings.DefaultGravityScale);
 				_fireDelayCounter = PlayerSettings.FireDelay;
 				_fireBufferCounter = 0f;
+				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Prefire_Sfx);
 				break;
 			}
 
