@@ -1,5 +1,6 @@
 using System;
 using Player;
+using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -8,6 +9,9 @@ public partial class MyCharacterController : MonoBehaviour
 	[Header("References")]
 	[SerializeField]
 	private Rigidbody2D _rb;
+
+	[SerializeField]
+	private Collider2D _playerCollider;
 
 	[SerializeField]
 	[InlineEditor]
@@ -24,7 +28,7 @@ public partial class MyCharacterController : MonoBehaviour
 	private LayerMask _groundCheckLayerMask;
 
 	[SerializeField]
-	private LayerMask _movingPlatformLayerMask;
+	private LayerMask _platformLayerMask;
 
 	[Header("Debugging")]
 	[SerializeField]
@@ -289,6 +293,9 @@ public partial class MyCharacterController : MonoBehaviour
 		{
 			_isLookingRight = HorizontalMovement > 0f;
 		}
+
+		// Try to drop through platforms
+		TryDropThrough();
 	}
 
 	private void OnShootInput()
@@ -299,6 +306,33 @@ public partial class MyCharacterController : MonoBehaviour
 		}
 
 		_fireBufferCounter = PlayerSettings.FireBuffer;
+	}
+
+	private void TryDropThrough()
+	{
+		if (!IsGrounded || _movementInput.y >= 0 || !_lastGroundCollider)
+		{
+			return;
+		}
+
+		int layerBit = 1 << _lastGroundCollider.gameObject.layer;
+		if ((layerBit & _platformLayerMask) == 0)
+		{
+			return;
+		}
+
+		Collider2D platform = _lastGroundCollider;
+		Physics2D.IgnoreCollision(_playerCollider, platform, true);
+		Tween.Delay(
+			0.25f,
+			() =>
+			{
+				if (_playerCollider && platform)
+				{
+					Physics2D.IgnoreCollision(_playerCollider, platform, false);
+				}
+			}
+		);
 	}
 
 	private void SetBuffersZero()
@@ -329,7 +363,7 @@ public partial class MyCharacterController : MonoBehaviour
 			}
 			_lastGroundCollider = hit.collider;
 			_currentPlatform =
-				((1 << hit.collider.gameObject.layer) & _movingPlatformLayerMask) != 0
+				((1 << hit.collider.gameObject.layer) & _platformLayerMask) != 0
 					? hit.collider.gameObject.GetComponentInParent<MovingObject>()
 					: null;
 		}
