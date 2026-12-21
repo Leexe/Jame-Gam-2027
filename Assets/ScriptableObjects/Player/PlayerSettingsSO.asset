@@ -27,12 +27,12 @@ MonoBehaviour:
   StunHorDrag: 4
   AllowAirDash: 1
   MaxAirDash: 2
-  DashPowerMult: 1.4
-  AirDashPowerMult: 1
+  DashPowerMult: 1.55
+  AirDashPowerMult: 1.1
   AirDashVertVelocityCut: 1
   DashBuffer: 0.1
-  DashCooldown: 1
-  DashActive: 0.4
+  DashCooldown: 0.85
+  DashActive: 0.3
   DashStun: 0.15
   MaxAirJumps: 1
   JumpPower: 8
