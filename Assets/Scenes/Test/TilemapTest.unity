@@ -1671,12 +1671,13 @@ MonoBehaviour:
   DetectionRadius: 10
   Animancer: {fileID: 876424686}
   BulletShooter: {fileID: 876424688}
-  PreferredDistance: {x: 1.3, y: 1.6}
+  PreferredDistance: {x: 0, y: 1.6}
   PreferredDistanceBuffer: 0
   WanderDistance: {x: 1, y: 2}
   WanderWaitTime: {x: 1, y: 3}
   MoveSpeed: 5
   WallAvoidanceDist: 1
+  WallClipDist: 0.8
   WallLayerMask:
     serializedVersion: 2
     m_Bits: 5632
@@ -1685,14 +1686,17 @@ MonoBehaviour:
   AttackWaitTime: {x: 1, y: 2}
   Attacks:
   - Anim: {fileID: 7400000, guid: 5bd5ee5665c8c439c80480e11b91f5f4, type: 2}
-    RequiredDistance: {x: 1.3, y: 1.6}
+    RequiredDistance: {x: 0, y: 1.8}
     FacePlayer: 1
     RecoveryTime: 1
+  KbVelMult: 0.7
+  KbTime: 0.5
+  KbMovementSharpness: 1
   DamageRecoveryTime: 1
   IdleAnim: {fileID: 7400000, guid: 6c382e37390c54933b8d45d031ed6b26, type: 2}
   WalkingAnim: {fileID: 7400000, guid: 25da9847ed7754daaac19c468d21630b, type: 2}
   DamageAnim: {fileID: 7400000, guid: 0c62de30c228f462586dd0bb8e919e67, type: 2}
-  DeathAnim: {fileID: 0}
+  DeathAnim: {fileID: 7400000, guid: 88f4e22b038b5463fbbab858295239eb, type: 2}
 --- !u!4 &876424690
 Transform:
   m_ObjectHideFlags: 0
@@ -7347,7 +7351,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -0.03, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 324733836}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7625,6 +7629,7 @@ MonoBehaviour:
   WanderWaitTime: {x: 1, y: 3}
   MoveSpeed: 3
   WallAvoidanceDist: 1
+  WallClipDist: 0.8
   WallLayerMask:
     serializedVersion: 2
     m_Bits: 5632
@@ -7636,6 +7641,9 @@ MonoBehaviour:
     RequiredDistance: {x: 0, y: 1000}
     FacePlayer: 1
     RecoveryTime: 1
+  KbVelMult: 0.7
+  KbTime: 0.5
+  KbMovementSharpness: 1
   DamageRecoveryTime: 1
   IdleAnim: {fileID: 7400000, guid: 6c382e37390c54933b8d45d031ed6b26, type: 2}
   WalkingAnim: {fileID: 7400000, guid: 25da9847ed7754daaac19c468d21630b, type: 2}

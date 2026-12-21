@@ -58,9 +58,9 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 
 	}
 
-    protected virtual void OnTakeDamage()
+    protected virtual void OnTakeDamage(Bullet b)
     {
-
+		
     }
 
     protected virtual void OnAlert()
@@ -106,9 +106,9 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 
     // public methods
 
-	public void TakeDamage()
+	public void TakeDamage(Bullet b)
 	{
-        OnTakeDamage();
+        OnTakeDamage(b);
 	}
 
 	public void Alert(bool alertOthers = true)

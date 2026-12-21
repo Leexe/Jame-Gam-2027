@@ -193,10 +193,9 @@ public class BulletManager : MonoSingleton<BulletManager>
 
 					if (isPlayerBullet && (cLayer & _enemyLayerMask) != 0)
 					{
-						// this is temporary; will hook up to healthcontroller later
-						if (c.TryGetComponent(out ElfEnemy re))
+						if (c.TryGetComponent(out EnemyBase eb))
 						{
-							re.TakeDamage();
+							eb.TakeDamage(bullet);
 						}
 						DeactivateBullet(i);
 					}

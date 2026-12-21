@@ -15,6 +15,7 @@ public partial class ElfEnemy : EnemyBase
 	public Vector2 WanderWaitTime = new(1f, 3f);
 	public float MoveSpeed = 3f;
 	public float WallAvoidanceDist = 1f;
+	public float WallClipDist = 0.8f;
 	public LayerMask WallLayerMask;
 	public bool AlwaysFacePlayer = false;
 	public float MovementSharpness = 10f;
@@ -22,6 +23,11 @@ public partial class ElfEnemy : EnemyBase
 	[Header("Attacks")]
 	public Vector2 AttackWaitTime = new(3f, 5f);
 	public Attack[] Attacks;
+
+	[Header("Knockback")]
+	public float KbVelMult = 0.7f;
+	public float KbTime = 0.5f;
+	public float KbMovementSharpness = 1f;
 
 	[Tooltip("Minimum time before this enemy can attack, after being hit by the player")]
 	public float DamageRecoveryTime = 1f;
@@ -37,6 +43,7 @@ public partial class ElfEnemy : EnemyBase
 	private float _goalHVel;
 	private float _hVel;
 
+	private float _kbTimer;
 	private float _attackTimer;
 	private float _attackRecoveryTimer;
 	private bool _isRepositioning;
@@ -52,6 +59,8 @@ public partial class ElfEnemy : EnemyBase
 
 	protected override void OnFixedUpdate(float fixedDt)
 	{
+		_kbTimer -= fixedDt;
+
 		// state machine...
 		if (CurrentState == State.Idle)
 		{
@@ -106,6 +115,7 @@ public partial class ElfEnemy : EnemyBase
 							FacePlayer();
 						}
 						PlayAnim(atk.Anim);
+						_goalHVel = 0f;
 						_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
 						_attackRecoveryTimer = atk.RecoveryTime;
 						ChangeState(State.Attacking);
@@ -133,6 +143,7 @@ public partial class ElfEnemy : EnemyBase
 		else if (CurrentState == State.Dead)
 		{
 			// do nothing...
+			_goalHVel = 0f;
 		}
 
 		AdjustGoalVelForWalls();
@@ -182,27 +193,42 @@ public partial class ElfEnemy : EnemyBase
 
 		Vector2 wallCastStart = Rb.position + (Vector2.up * 0.05f);
 		Vector2 wallCastDir = Mathf.Sign(_goalHVel) * Vector2.right;
-		bool wallHit = Physics2D.Raycast(wallCastStart, wallCastDir, WallAvoidanceDist, WallLayerMask);
+		RaycastHit2D rh = Physics2D.Raycast(wallCastStart, wallCastDir, WallAvoidanceDist, WallLayerMask);
 
-		if (wallHit)
+		if (rh)
 		{
 			_goalHVel = 0f;
+
+			if (rh.distance < WallClipDist)
+			{
+				_hVel = 0f;
+			}
+
 			return;
 		}
 
 		Vector2 floorCastStart = Rb.position + (Mathf.Sign(_goalHVel) * WallAvoidanceDist * Vector2.right);
-		bool floorHit = Physics2D.Raycast(floorCastStart, Vector2.down, 0.2f, WallLayerMask);
+		Vector2 floorCastStart2 = Rb.position + (Mathf.Sign(_goalHVel) * WallClipDist * Vector2.right);
+		RaycastHit2D floorHit = Physics2D.Raycast(floorCastStart, Vector2.down, 0.2f, WallLayerMask);
+		RaycastHit2D floorHit2 = Physics2D.Raycast(floorCastStart2, Vector2.down, 0.2f, WallLayerMask);
 
 		if (!floorHit)
 		{
 			_goalHVel = 0f;
+
+			if (!floorHit2)
+			{
+				_hVel = 0f;
+			}
+
 			return;
 		}
 	}
 
 	private void Move(float fixedDt)
 	{
-		_hVel = Mathf.Lerp(_goalHVel, _hVel, Mathf.Exp(-fixedDt * MovementSharpness));
+		float sharpness = _kbTimer > 0f ? KbMovementSharpness : MovementSharpness;
+		_hVel = Mathf.Lerp(_goalHVel, _hVel, Mathf.Exp(-fixedDt * sharpness));
 		Rb.linearVelocityX = _hVel * CurrentTimeScale;
 	}
 
@@ -232,18 +258,28 @@ public partial class ElfEnemy : EnemyBase
 		return attackIdx != -1;
 	}
 
-	protected override void OnTakeDamage()
+	protected override void OnTakeDamage(Bullet b)
 	{
-		if (CurrentState is State.Damaged or State.Dead)
+		if (CurrentState is not (State.Damaged or State.Dead))
 		{
-			return;
+			Alert();
 		}
 
-		Alert();
+		// deal knockback
+		_hVel = KbVelMult * b.Velocity.x;
+		_kbTimer = KbTime;
 
-		PlayAnim(DamageAnim);
-		_currentAnimationState.Speed = CurrentTimeScale;
-		ChangeState(State.Damaged);
+		Health.TakeDamage(b.Damage, false);
+		if (Health.IsDead)
+		{
+			PlayAnim(DeathAnim);
+			ChangeState(State.Dead);
+		}
+		else
+		{
+			PlayAnim(DamageAnim);
+			ChangeState(State.Damaged);
+		}
 	}
 
 	//
