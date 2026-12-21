@@ -47,49 +47,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Reload",
+                    "name": "TimeSlow",
                     "type": "Button",
-                    "id": "cfc3cec7-842d-4f1b-b357-6adb72d7afa3",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Crouch",
-                    "type": "Button",
-                    "id": "6c93b776-2650-49c5-8717-008ab5e28b53",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "ChangeGun",
-                    "type": "Button",
-                    "id": "7bed3b99-7146-4c06-b539-cc98087c813e",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Zoom",
-                    "type": "Button",
-                    "id": "701733dc-30b8-4613-8e26-066ac3516887",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Interact",
-                    "type": "Button",
-                    "id": "f109c935-ef7d-476e-85eb-348aa0eb1c04",
+                    "id": "498bacd4-befb-49eb-8551-3ad36ac00cf1",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -199,78 +159,23 @@
                 },
                 {
                     "name": "",
-                    "id": "6653bcf6-7cc5-4d27-b3b1-108771c468d5",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Reload",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6e951cfe-7024-4b74-8a84-5729abbeee17",
-                    "path": "<Keyboard>/ctrl",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Crouch",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "626c1b65-91cb-4ecd-8a9e-67c6e0876761",
-                    "path": "<Keyboard>/c",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Crouch",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "c1212096-2da7-4de0-a47d-d01c4b5d1f32",
+                    "id": "d21f2c0f-d408-44b1-a993-ebd0c27285f6",
                     "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ChangeGun",
+                    "action": "TimeSlow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "b6f570e9-47af-4c59-9c58-4a41e449eed4",
+                    "id": "86f5d384-6ee0-473f-b06d-7edc75c8c9bb",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ChangeGun",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "88c51bf6-e70b-490b-988f-5e0e12b37105",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Zoom",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "fee0dd80-17d8-4aee-a691-d236879e5717",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Interact",
+                    "action": "TimeSlow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

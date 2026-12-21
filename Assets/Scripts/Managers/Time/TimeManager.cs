@@ -1,3 +1,4 @@
+using PrimeTween;
 using UnityEngine;
 
 public class TimeManager : MonoSingleton<TimeManager>
@@ -20,12 +21,20 @@ public class TimeManager : MonoSingleton<TimeManager>
 	public float GameplayTimeScale => GameplayTimeScale1 * GameplayTimeScale2;
 	public float GameplayDt => Time.deltaTime * GameplayTimeScale;
 	public float GameplayFixedDt => Time.fixedDeltaTime * GameplayTimeScale;
+	private Tween _timeTween;
 
 	// unity msgs
 
 	protected override void OnInitialized()
 	{
 		UpdateTimeScale();
+	}
+
+	protected void OnDisable()
+	{
+		_timeTween.Stop();
+		TimestopStrength = 0f;
+		_isPaused = false;
 	}
 
 	// timescale setters
@@ -45,6 +54,17 @@ public class TimeManager : MonoSingleton<TimeManager>
 	public float GetTimestoppedTimeScale(float slowedScale = 1f)
 	{
 		return GameplayTimeScale * Mathf.Lerp(1f, slowedScale, TimestopStrength);
+	}
+
+	public void LerpTimeScale(float targetSpeed, float duration)
+	{
+		_timeTween.Stop();
+		_timeTween = Tween.Custom(
+			TimestopStrength,
+			targetSpeed,
+			duration,
+			v => TimeManager.Instance.TimestopStrength = v
+		);
 	}
 
 	// helpers

@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 
 	private bool _isHitInvincible;
 	private bool _isDashInvincible;
+	public bool IsAlive => Health.IsAlive;
 
 	private void OnEnable()
 	{

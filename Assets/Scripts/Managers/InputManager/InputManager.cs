@@ -19,6 +19,7 @@ public class InputManager : PersistentMonoSingleton<InputManager>
 	public event Action OnZoomPerformed;
 	public event Action OnJumpPerformed;
 	public event Action OnDashPerformed;
+	public event Action OnTimeStopPerformed;
 	public event Action OnShootingPerformed;
 	public event Action OnShootingReleased;
 	public event Action OnReloadPerformed;
@@ -80,6 +81,7 @@ public class InputManager : PersistentMonoSingleton<InputManager>
 		BindAction("Zoom", performed: () => OnZoomPerformed?.Invoke());
 		BindAction("Jump", performed: () => OnJumpPerformed?.Invoke());
 		BindAction("Dash", performed: () => OnDashPerformed?.Invoke());
+		BindAction("TimeSlow", performed: () => OnTimeStopPerformed?.Invoke());
 		BindAction("Interact", performed: () => OnInteractPerformed?.Invoke());
 		BindAction(
 			"Shoot",
