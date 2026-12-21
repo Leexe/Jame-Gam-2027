@@ -1,5 +1,6 @@
 using System;
 using Animancer;
+using PrimeTween;
 using UnityEngine;
 
 public partial class ElfEnemy : EnemyBase
@@ -50,12 +51,19 @@ public partial class ElfEnemy : EnemyBase
 	private bool _isRepositioning;
 
 	private AnimancerState _currentAnimationState;
+	private Sequence _deathSequence;
 
 	protected override void OnInit()
 	{
 		_goalHVel = 0f;
 		_hVel = 0f;
 		_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+		AcceptsHits = true;
+	}
+
+	private void OnDestroy()
+	{
+		_deathSequence.Stop();
 	}
 
 	protected override void OnFixedUpdate(float fixedDt)
@@ -266,6 +274,16 @@ public partial class ElfEnemy : EnemyBase
 			Alert();
 		}
 
+		if (CurrentState == State.Dead)
+		{
+			return;
+		}
+
+		if (BulletShooter != null)
+		{
+			BulletShooter.StopShooting();
+		}
+
 		// deal knockback
 		Health.TakeDamage(b.Damage, false);
 		if (Health.IsDead)
@@ -274,6 +292,12 @@ public partial class ElfEnemy : EnemyBase
 			_kbTimer = KbTime;
 			PlayAnim(DeathAnim);
 			ChangeState(State.Dead);
+
+			// delay so the enemy gets hit by every shotgun shot, even though 
+			// only like one of them was needed to kill the guy
+			_deathSequence = Sequence.Create()
+				.ChainDelay(0.05f)
+				.ChainCallback(() => AcceptsHits = false);
 		}
 		else
 		{

@@ -193,11 +193,11 @@ public class BulletManager : MonoSingleton<BulletManager>
 
 					if (isPlayerBullet && (cLayer & _enemyLayerMask) != 0)
 					{
-						if (c.TryGetComponent(out EnemyBase eb))
+						if (c.TryGetComponent(out EnemyBase eb) && eb.CanBeHit)
 						{
 							eb.TakeDamage(bullet);
+							DeactivateBullet(i);
 						}
-						DeactivateBullet(i);
 					}
 					else if ((cLayer & _wallLayerMask) != 0)
 					{

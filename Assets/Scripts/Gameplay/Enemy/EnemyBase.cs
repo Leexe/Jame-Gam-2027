@@ -27,6 +27,9 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 
 	protected State CurrentState = State.Idle;
 	protected bool IsAlerted = false;
+	protected bool AcceptsHits = true; // to be set by inheriting script
+
+	public bool CanBeHit => AcceptsHits;
 
     // lifecycle
 
