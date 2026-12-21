@@ -59,6 +59,8 @@ public partial class ElfEnemy : EnemyBase
 		_hVel = 0f;
 		_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
 		AcceptsHits = true;
+		PlayAnim(IdleAnim);
+		ChangeState(State.Idle);
 	}
 
 	private void OnDestroy()
