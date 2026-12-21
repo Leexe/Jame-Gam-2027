@@ -53,3 +53,11 @@ MonoBehaviour:
   FireBuffer: 0.12
   FireVelocityCutMult: {x: 0.1, y: 0.1}
   ShootingGravityMult: 0.1
+  TimeFadeInDuration: 0.1
+  TimeFadeOutDuration: 0.5
+  TimeFreezeMaxDuration: 4
+  TimeFreezeRechargeRate: 25
+  TimeFreezeRechargeDelay: 0.6
+  SlowestTimeScale: 0.05
+  TimeFreezeCooldown: 0.8
+  TimeFreezeBurnOutCooldown: 1.6

@@ -2,86 +2,91 @@ using AfterImages;
 using Animancer;
 using Player;
 using PrimeTween;
+using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerVisualsController : MonoBehaviour
 {
-	[Header("References")]
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private Transform _root;
 
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private MyCharacterController _myCharacterController;
 
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private PlayerSettingsSO _playerSettings;
 
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private HealthEventChannelSO _playerHealth;
 
-	[SerializeField]
-	private PlayerTimeStopController _timeStopController;
-
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private SpriteGroup _spriteGroup;
 
-	[SerializeField]
-	private Image _timeStopBar;
-
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private AnimancerComponent _animancerComponent;
 
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private AfterImagesVfx _afterImages;
 
+	[FoldoutGroup("References")]
 	[SerializeField]
 	private CanvasGroup _hurtVfx;
 
-	[SerializeField]
-	private CanvasGroup _timeVfx;
-
-	[Header("After Image Settings")]
+	[FoldoutGroup("After Image Settings")]
 	[SerializeField]
 	private AfterimageSettings _dashAfterimageSettings;
 
+	[FoldoutGroup("After Image Settings")]
 	[SerializeField]
 	private AfterimageSettings _doubleJumpAfterimageSettings;
 
-	[Header("Hurt Vfx")]
+	[FoldoutGroup("Hurt Vfx")]
 	[SerializeField]
 	private float _hurtFadeInDuration = 0.1f;
 
+	[FoldoutGroup("Hurt Vfx")]
 	[SerializeField]
 	private float _hurtFadeOutDuration = 0.4f;
 
+	[FoldoutGroup("Hurt Vfx")]
 	[SerializeField]
 	private Vector2 _pulseRange = new(0.7f, 1f);
 
+	[FoldoutGroup("Hurt Vfx")]
 	[SerializeField]
 	private float _pulsePeriod = 0.5f;
 
-	[Header("IFrame Settings")]
+	[FoldoutGroup("IFrame Settings")]
 	[SerializeField]
 	private Color _hurtFlashColor = Color.red;
 
+	[FoldoutGroup("IFrame Settings")]
 	[SerializeField]
 	[Tooltip("How long to hold the hurtColor, before lerping back to the default color")]
 	[Range(0f, 1f)]
 	private float _hurtHold = 0.5f;
 
+	[FoldoutGroup("IFrame Settings")]
 	[SerializeField]
 	private float _startIframeAlpha = 1f;
 
+	[FoldoutGroup("IFrame Settings")]
 	[SerializeField]
 	private float _endIframeAlpha = 0.3f;
 
+	[FoldoutGroup("IFrame Settings")]
 	[SerializeField]
 	[Min(0.01f)]
 	private float _iframeBlinkInterval = 0.08f;
 
 	private Tween _hurtVfxTween;
-	private Tween _timeVfxTween;
 	private Sequence _spriteColorSequence;
 
 	private void OnEnable()
@@ -125,12 +130,6 @@ public class PlayerVisualsController : MonoBehaviour
 	private void Update()
 	{
 		SwapDirections();
-		HandleTimeStopMeter();
-	}
-
-	private void HandleTimeStopMeter()
-	{
-		_timeStopBar.fillAmount = _timeStopController.MeterNormalized;
 	}
 
 	private void SwapDirections()
