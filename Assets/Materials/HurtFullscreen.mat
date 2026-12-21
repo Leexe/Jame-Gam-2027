@@ -31,10 +31,10 @@ Material:
     m_Floats:
     - Size: 15
     - Softness: 0.25
-    - _NoiseStrength: 0.339
+    - _NoiseStrength: 0.381
     - _Size: 15
     - _Softness: 0.237
-    - _VignetteDistortion: 0.01
+    - _VignetteDistortion: 0.08
     - _WarpStrength: 1
     m_Colors:
     - _NoiseSpeed: {r: 0.05, g: 0.01, b: 0, a: 0}

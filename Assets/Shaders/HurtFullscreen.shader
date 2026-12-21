@@ -6,6 +6,7 @@ Shader "Fullscreen/HurtFullscreen"
         _NoiseStrength("Noise Strength", Range(0,1)) = 0.3
         _NoiseSpeed("Noise Speed", Vector) = (0.1, 0.05, 0, 0)
         _WarpStrength("Warp Strength", Range(0,1)) = 0.25
+        _WarpSpeed("Warp Speed", Vector) = (0.1, 0.1, 0, 0)
         _VignetteDistortion("Vignette Distortion", Range(0,1)) = 0.05
         _Softness("Softness", Range(0, 1)) = 0.25
         _Size("Size", Float) = 15
@@ -42,6 +43,7 @@ Shader "Fullscreen/HurtFullscreen"
             float _NoiseStrength;
             float _VignetteDistortion;
             float _WarpStrength;
+            float4 _WarpSpeed;
 
             struct Attributes
             {
@@ -70,8 +72,8 @@ Shader "Fullscreen/HurtFullscreen"
             {
                 // Sample Noise w/ Domain Warping
                 float2 baseUV = TRANSFORM_TEX(i.uv, _NoiseTex);
-                float warpX = SAMPLE_TEXTURE2D(_NoiseTex, sampler_NoiseTex, baseUV + _Time.y * float2(0.05, -0.07)).r - 0.5;
-                float warpY = SAMPLE_TEXTURE2D(_NoiseTex, sampler_NoiseTex, baseUV + float2(0.37, 0.19) + _Time.y * float2(-0.09, 0.03)).r - 0.5;
+                float warpX = SAMPLE_TEXTURE2D(_NoiseTex, sampler_NoiseTex, baseUV + _Time.y * _WarpSpeed.xy * float2(0.05, -0.07)).r - 0.5;
+                float warpY = SAMPLE_TEXTURE2D(_NoiseTex, sampler_NoiseTex, baseUV + float2(0.37, 0.19) + _Time.y * _WarpSpeed.xy * float2(-0.09, 0.03)).r - 0.5;
                 float2 noiseUV = baseUV + _Time.y * _NoiseSpeed.xy + float2(warpX, warpY) * _WarpStrength;
                 float noise = SAMPLE_TEXTURE2D(_NoiseTex, sampler_NoiseTex, noiseUV).r;
 

@@ -28,6 +28,12 @@ public class PlayerVisualsController : MonoBehaviour
 	[SerializeField]
 	private AfterImagesVfx _afterImages;
 
+	[SerializeField]
+	private CanvasGroup _hurtVfx;
+
+	[SerializeField]
+	private CanvasGroup _timeVfx;
+
 	[Header("After Image Settings")]
 	[SerializeField]
 	private AfterimageSettings _dashAfterimageSettings;
@@ -35,9 +41,22 @@ public class PlayerVisualsController : MonoBehaviour
 	[SerializeField]
 	private AfterimageSettings _doubleJumpAfterimageSettings;
 
+	[Header("Hurt Vfx")]
+	[SerializeField]
+	private float _hurtFadeInDuration = 0.1f;
+
+	[SerializeField]
+	private float _hurtFadeOutDuration = 0.4f;
+
+	[SerializeField]
+	private Vector2 _pulseRange = new(0.7f, 1f);
+
+	[SerializeField]
+	private float _pulsePeriod = 0.5f;
+
 	[Header("IFrame Settings")]
 	[SerializeField]
-	private Color _hurtColor = Color.red;
+	private Color _hurtFlashColor = Color.red;
 
 	[SerializeField]
 	[Tooltip("How long to hold the hurtColor, before lerping back to the default color")]
@@ -54,6 +73,8 @@ public class PlayerVisualsController : MonoBehaviour
 	[Min(0.01f)]
 	private float _iframeBlinkInterval = 0.08f;
 
+	private Tween _hurtVfxTween;
+	private Tween _timeVfxTween;
 	private Sequence _spriteColorSequence;
 
 	private void OnEnable()
@@ -63,11 +84,15 @@ public class PlayerVisualsController : MonoBehaviour
 		_myCharacterController.OnDashEnd += StopAfterimages;
 		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_playerHealth.OnDeath += PlayDeathEffect;
+		_playerHealth.OnDamage += ShowDamageVfx;
+		_playerHealth.OnRegen += HideDamageVfx;
 	}
 
 	private void OnDisable()
 	{
 		_spriteColorSequence.Stop();
+		_hurtVfxTween.Stop();
+
 		if (_spriteGroup)
 		{
 			_spriteGroup.Alpha = 1f;
@@ -85,6 +110,8 @@ public class PlayerVisualsController : MonoBehaviour
 		{
 			_playerHealth.OnIFramesStart -= PlayDamageEffect;
 			_playerHealth.OnDeath -= PlayDeathEffect;
+			_playerHealth.OnDamage -= ShowDamageVfx;
+			_playerHealth.OnRegen -= HideDamageVfx;
 		}
 	}
 
@@ -106,6 +133,37 @@ public class PlayerVisualsController : MonoBehaviour
 			localScale.y,
 			localScale.z
 		);
+	}
+
+	private void ShowDamageVfx(float _, float _2, float _3)
+	{
+		_hurtVfxTween.Stop();
+		_hurtVfxTween = Tween
+			.Alpha(_hurtVfx, 1f, _hurtFadeInDuration)
+			.OnComplete(
+				this,
+				self =>
+				{
+					self._hurtVfxTween = Tween.Alpha(
+						self._hurtVfx,
+						startValue: self._pulseRange.x,
+						endValue: self._pulseRange.y,
+						duration: self._pulsePeriod / 2,
+						ease: Ease.InOutSine,
+						cycles: -1,
+						cycleMode: CycleMode.Yoyo
+					);
+				}
+			);
+	}
+
+	private void HideDamageVfx(float deltaRegen, float currentHealth, float maxHealth)
+	{
+		if (currentHealth >= maxHealth)
+		{
+			_hurtVfxTween.Stop();
+			_hurtVfxTween = Tween.Alpha(_hurtVfx, 0f, _hurtFadeOutDuration);
+		}
 	}
 
 	private void PlayDamageEffect()
@@ -141,7 +199,7 @@ public class PlayerVisualsController : MonoBehaviour
 				Tween.Custom(
 					_spriteGroup,
 					startValue: Color.white,
-					endValue: _hurtColor,
+					endValue: _hurtFlashColor,
 					onValueChange: (sg, val) => sg.Color = val,
 					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
 				)
@@ -156,7 +214,7 @@ public class PlayerVisualsController : MonoBehaviour
 				Tween.Custom(
 					_spriteGroup,
 					startValue: Color.white,
-					endValue: _hurtColor,
+					endValue: _hurtFlashColor,
 					onValueChange: (sg, val) => sg.Color = val,
 					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
 				)
@@ -165,7 +223,7 @@ public class PlayerVisualsController : MonoBehaviour
 			.Chain(
 				Tween.Custom(
 					_spriteGroup,
-					startValue: _hurtColor,
+					startValue: _hurtFlashColor,
 					endValue: Color.white,
 					onValueChange: (sg, val) => sg.Color = val,
 					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2

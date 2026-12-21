@@ -38,5 +38,6 @@ Material:
     - _WarpStrength: 0.791
     m_Colors:
     - _NoiseSpeed: {r: 0.01, g: 0.44, b: 0, a: 0}
+    - _WarpSpeed: {r: 0.1, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
