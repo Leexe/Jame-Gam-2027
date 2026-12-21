@@ -133,6 +133,18 @@ public class AfterImagesVfx : MonoBehaviour
 			_shutdownTween = Tween.Delay(this, settings.AfterImageDuration, script => script.EndImages());
 		}
 	}
+	
+	public void EndImages(float fadeOutDuration)
+{
+    EndImages();
+    for (int i = 0; i < _pool.Count; i++)
+    {
+        for (int j = 0; j < _pool[i].Count; j++)
+        {
+            _pool[i][j].FadeOut(fadeOutDuration);
+        }
+    }
+}
 
 	public void EndImages()
 	{

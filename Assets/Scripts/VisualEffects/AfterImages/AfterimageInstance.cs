@@ -23,4 +23,15 @@ public class AfterimageInstance : MonoBehaviour
 		transform.SetPositionAndRotation(t.position, t.rotation);
 		_fadeTween = Tween.Alpha(_spriteRenderer, startOpacity, 0f, fadeDuration);
 	}
+
+	public void FadeOut(float duration)
+	{
+		if (!_fadeTween.isAlive)
+		{
+			return;
+		}
+
+		_fadeTween.Stop();
+		_fadeTween = Tween.Alpha(_spriteRenderer, _spriteRenderer.color.a, 0f, duration);
+	}
 }

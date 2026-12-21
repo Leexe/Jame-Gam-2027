@@ -100,7 +100,7 @@ public class PlayerVisualsController : MonoBehaviour
 		_playerHealth.OnDamage += ShowDamageVfx;
 		_playerHealth.OnRegen += HideDamageVfx;
 		_timeSlow.OnTimeStopStart += ShowTimeSlowAfterimages;
-		_timeSlow.OnTimeStopEnd += StopAfterimages;
+		_timeSlow.OnTimeStopEnd += StopTimeSlowAfterimages;
 	}
 
 	private void OnDisable()
@@ -130,7 +130,7 @@ public class PlayerVisualsController : MonoBehaviour
 		if (_timeSlow)
 		{
 			_timeSlow.OnTimeStopStart -= ShowTimeSlowAfterimages;
-			_timeSlow.OnTimeStopEnd -= StopAfterimages;
+			_timeSlow.OnTimeStopEnd -= StopTimeSlowAfterimages;
 		}
 	}
 
@@ -249,8 +249,8 @@ public class PlayerVisualsController : MonoBehaviour
 		_afterImages.StartImages(_timeSlowAfterimageSettings);
 	}
 
-	private void StopAfterimages()
+	private void StopTimeSlowAfterimages()
 	{
-		_afterImages.EndImages();
+		_afterImages.EndImages(0.2f);
 	}
 }

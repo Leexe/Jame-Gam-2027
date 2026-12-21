@@ -172,7 +172,6 @@ GameObject:
   - component: {fileID: 8777539214220209410}
   - component: {fileID: 4690165919753861781}
   - component: {fileID: 1971210819164012183}
-  - component: {fileID: 4847713627632097849}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -350,46 +349,11 @@ MonoBehaviour:
   _myCharacterController: {fileID: 3183807921053348774}
   _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   _playerHealth: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
+  _timeSlow: {fileID: 4690165919753861781}
   _spriteGroup: {fileID: 4759107119050069141}
   _animancerComponent: {fileID: 669417088510861104}
   _afterImages: {fileID: 6427504255401935858}
   _hurtVfx: {fileID: 570658475503264369}
-  _dashAfterimageSettings:
-    DashGradient:
-      serializedVersion: 2
-      key0: {r: 1, g: 0.6179246, b: 0.62021244, a: 1}
-      key1: {r: 0.08036668, g: 0.8113208, b: 0.38745394, a: 1}
-      key2: {r: 0.493948, g: 0.7699195, b: 0.9433962, a: 0}
-      key3: {r: 0.65882355, g: 0.85490197, b: 0.8627451, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 65535
-      ctime3: 65535
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: 0
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    StartOpacity: 0.6
-    FadeDuration: 0.2
-    AfterImageDuration: -1
-    IntervalDuration: 0.06
-    GradientSpeed: 4
   _doubleJumpAfterimageSettings:
     DashGradient:
       serializedVersion: 2
@@ -426,6 +390,42 @@ MonoBehaviour:
     AfterImageDuration: 0.2
     IntervalDuration: 0.04
     GradientSpeed: 1
+  _timeSlowAfterimageSettings:
+    DashGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.6179246, b: 0.62021244, a: 1}
+      key1: {r: 0.08036668, g: 0.8113208, b: 0.38745394, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    StartOpacity: 0.6
+    FadeDuration: 2.5
+    AfterImageDuration: -1
+    IntervalDuration: 0.1
+    GradientSpeed: 4
   _hurtFadeInDuration: 0.25
   _hurtFadeOutDuration: 0.5
   _pulseRange: {x: 0.7, y: 1}
@@ -492,22 +492,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTimeStopController
   _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
 --- !u!114 &1971210819164012183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 957159926869711062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 913ae5a7cf7f747f2b3e3432214e4bef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMeleeAttackHandler
-  Player: {fileID: 712701856273809098}
-  MeleeLayerMask:
-    serializedVersion: 2
-    m_Bits: 8192
---- !u!114 &4847713627632097849
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -837,7 +821,7 @@ MonoBehaviour:
   _spriteToCopy:
   - {fileID: 5453973760115993934}
   - {fileID: 5378166052542500089}
-  _maxPoolCount: 15
+  _maxPoolCount: 50
 --- !u!212 &3196336179550709597
 SpriteRenderer:
   serializedVersion: 3
