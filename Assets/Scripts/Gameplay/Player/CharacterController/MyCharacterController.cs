@@ -30,14 +30,14 @@ public partial class MyCharacterController : MonoBehaviour
 	[SerializeField]
 	private bool _enableDebugging = true;
 
-	private float HorizontalMovement => _movementInput.x;
-	public int LookDir => _isLookingRight ? 1 : -1;
-
 	// Jumps
 	private int _numAirJumps;
 	private float _jumpBufferCounter;
 	private float _jumpCooldownCounter;
 	private float _coyoteTimeCounter;
+
+	// Gravity
+	private float _gravity;
 
 	// Stun
 	private float _stunCounter;
@@ -51,6 +51,11 @@ public partial class MyCharacterController : MonoBehaviour
 	private float _dashStunCounter;
 	private int _dashDir;
 
+	// Shooting
+	private float _fireDelayCounter = Mathf.Infinity;
+	private float _fireRateCounter;
+	private float _fireBufferCounter;
+
 	// Misc
 	private Collider2D _lastGroundCollider;
 	private MovingObject _currentPlatform;
@@ -59,9 +64,15 @@ public partial class MyCharacterController : MonoBehaviour
 	private bool _applyHorFriction = true;
 	public MovementStates MovementState { get; private set; }
 
+	private float HorizontalMovement => _movementInput.x;
+	public int LookDir => _isLookingRight ? 1 : -1;
 	public Rigidbody2D Rb => _rb;
 	public bool IsGrounded => _lastGroundCollider != null;
 	public Vector2 PlatformVelocity => _currentPlatform == null ? Vector2.zero : _currentPlatform.Velocity;
+	public bool CanPrepareToShoot =>
+		_fireRateCounter <= 0
+		&& _fireBufferCounter > 0
+		&& MovementState is not (MovementStates.Stunned or MovementStates.ShootPrep);
 
 	// Events
 	public Action OnAirJump;
@@ -71,12 +82,16 @@ public partial class MyCharacterController : MonoBehaviour
 	public Action OnGroundDash;
 	public Action OnAirDash;
 	public Action OnLand;
+	public Action OnShoot;
 
 	private void OnEnable()
 	{
 		InputManager.Instance.OnMovement += OnMovementInput;
 		InputManager.Instance.OnJumpPerformed += OnVerticalMovementInput;
 		InputManager.Instance.OnDashPerformed += OnDashInput;
+		InputManager.Instance.OnShootingPerformed += OnShootInput;
+
+		_gravity = PlayerSettings.DefaultGravityScale;
 	}
 
 	private void OnDisable()
@@ -86,6 +101,7 @@ public partial class MyCharacterController : MonoBehaviour
 			InputManager.Instance.OnMovement -= OnMovementInput;
 			InputManager.Instance.OnJumpPerformed -= OnVerticalMovementInput;
 			InputManager.Instance.OnDashPerformed -= OnDashInput;
+			InputManager.Instance.OnShootingPerformed -= OnShootInput;
 		}
 	}
 
@@ -99,6 +115,7 @@ public partial class MyCharacterController : MonoBehaviour
 		HandleJump(deltaTime);
 		HandleDash(deltaTime);
 		HandleGravity();
+		HandleShooting(deltaTime);
 	}
 
 	private void HandleHorizontalFriction()
@@ -139,15 +156,16 @@ public partial class MyCharacterController : MonoBehaviour
 				_rb.linearVelocityY = PlatformVelocity.y;
 			}
 		}
+		// If the player is in a dash, reduce gravity
 		// If the player is around the apex of their jump, reduce gravity
 		else if (Mathf.Abs(_rb.linearVelocityY) < PlayerSettings.JumpHangInterval)
 		{
-			_rb.gravityScale = PlayerSettings.DefaultGravityScale * PlayerSettings.JumpHangGravityMult;
+			_rb.gravityScale = _gravity * PlayerSettings.JumpHangGravityMult;
 		}
 		// If the player is falling, increase gravity
 		else if (_rb.linearVelocityY < 0f)
 		{
-			_rb.gravityScale = PlayerSettings.DefaultGravityScale * PlayerSettings.FallingGravityMult;
+			_rb.gravityScale = _gravity * PlayerSettings.FallingGravityMult;
 			// Imposes a max fall speed
 			_rb.linearVelocity = new Vector2(
 				_rb.linearVelocityX,
@@ -157,7 +175,7 @@ public partial class MyCharacterController : MonoBehaviour
 		// Else, reset their gravity to the default
 		else
 		{
-			_rb.gravityScale = PlayerSettings.DefaultGravityScale;
+			_rb.gravityScale = _gravity;
 		}
 	}
 
@@ -166,7 +184,7 @@ public partial class MyCharacterController : MonoBehaviour
 		_numAirJumps = PlayerSettings.MaxAirJumps;
 		_numAirDash = PlayerSettings.MaxAirDash;
 		_coyoteTimeCounter = PlayerSettings.CoyoteTime;
-		_rb.gravityScale = PlayerSettings.DefaultGravityScale;
+		_rb.gravityScale = _gravity;
 	}
 
 	private void HandleJump(float deltaTime)
@@ -220,6 +238,24 @@ public partial class MyCharacterController : MonoBehaviour
 		}
 	}
 
+	private void HandleShooting(float deltaTime)
+	{
+		if (_fireDelayCounter >= 0f)
+		{
+			_fireDelayCounter -= deltaTime;
+		}
+
+		if (_fireRateCounter >= 0f)
+		{
+			_fireRateCounter -= deltaTime;
+		}
+
+		if (_fireBufferCounter >= 0f)
+		{
+			_fireBufferCounter -= deltaTime;
+		}
+	}
+
 	private void OnVerticalMovementInput()
 	{
 		if (!_canInput)
@@ -255,10 +291,22 @@ public partial class MyCharacterController : MonoBehaviour
 		}
 	}
 
+	private void OnShootInput()
+	{
+		if (!_canInput)
+		{
+			return;
+		}
+
+		_fireBufferCounter = PlayerSettings.FireBuffer;
+	}
+
 	private void SetBuffersZero()
 	{
 		_jumpBufferCounter = 0;
 		_dashBufferCounter = 0;
+		_fireBufferCounter = 0;
+		_fireDelayCounter = Mathf.Infinity;
 	}
 
 	private void CheckIsGrounded()
@@ -275,7 +323,7 @@ public partial class MyCharacterController : MonoBehaviour
 		// Check if this is a new ground collider
 		if (hit && hit.collider != _lastGroundCollider)
 		{
-			if (_lastGroundCollider == null)
+			if (!_lastGroundCollider)
 			{
 				OnLand?.Invoke();
 			}
@@ -293,9 +341,24 @@ public partial class MyCharacterController : MonoBehaviour
 		}
 	}
 
-	public void SetHorSpeed(float force)
+	public void SetHorSpeed(float speed)
 	{
-		_rb.linearVelocityX = force;
+		_rb.linearVelocityX = speed;
+	}
+
+	public void SetVertSpeed(float speed)
+	{
+		_rb.linearVelocityY = speed;
+	}
+
+	public void SetGravity(float gravity)
+	{
+		_gravity = gravity;
+	}
+
+	public void ResetGravity()
+	{
+		_gravity = PlayerSettings.DefaultGravityScale;
 	}
 
 	public void TakeKnockback(Vector2 knockbackVelocity)

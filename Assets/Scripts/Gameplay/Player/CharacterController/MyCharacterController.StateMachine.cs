@@ -85,6 +85,8 @@ public partial class MyCharacterController
 			{
 				_applyHorFriction = false;
 				SetHorSpeed(PlayerSettings.AirDashPowerMult * PlayerSettings.BaseMoveSpeed * LookDir);
+				SetVertSpeed(PlatformVelocity.y + (Rb.linearVelocityY * PlayerSettings.AirDashVertVelocityCut));
+				SetGravity(PlayerSettings.AirDashGravityMult * PlayerSettings.DefaultGravityScale);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
@@ -97,6 +99,24 @@ public partial class MyCharacterController
 					_dashCooldownCounter = PlayerSettings.DashCooldown;
 					_dashBufferCounter = 0f;
 				}
+				break;
+			}
+
+			case MovementStates.ShootPrep:
+			{
+				SetHorSpeed(PlatformVelocity.x + (Rb.linearVelocityX * PlayerSettings.FireVelocityCutMult.x));
+				SetVertSpeed(PlatformVelocity.y + (Rb.linearVelocityY * PlayerSettings.FireVelocityCutMult.y));
+				_applyHorFriction = false;
+				SetGravity(PlayerSettings.ShootingGravityMult * PlayerSettings.DefaultGravityScale);
+				_fireDelayCounter = PlayerSettings.FireDelay;
+				_fireBufferCounter = 0f;
+				break;
+			}
+
+			case MovementStates.Shoot:
+			{
+				OnShoot?.Invoke();
+				_fireRateCounter = 1f / PlayerSettings.FireRate;
 				break;
 			}
 		}
@@ -161,6 +181,7 @@ public partial class MyCharacterController
 					// Enter the ground dash state but don't reset dash counters
 					if (newState == MovementStates.GroundDash)
 					{
+						ResetGravity();
 						return true;
 					}
 					// If the player doesn't input opposite, then continue the air dash
@@ -183,10 +204,27 @@ public partial class MyCharacterController
 						return false;
 					}
 				}
+				ResetGravity();
 				_applyHorFriction = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
 				OnDashEnd?.Invoke();
+				break;
+			}
+
+			case MovementStates.ShootPrep:
+			{
+				if (
+					_fireDelayCounter > 0f
+					&& newState is MovementStates.Stable or MovementStates.Running or MovementStates.InAir
+				)
+				{
+					return false;
+				}
+
+				_applyHorFriction = true;
+				_fireDelayCounter = Mathf.Infinity;
+				ResetGravity();
 				break;
 			}
 		}
@@ -196,9 +234,20 @@ public partial class MyCharacterController
 
 	private void HandleStates()
 	{
+		// Stunned
 		if (_stunCounter > 0f)
 		{
 			TransitionState(MovementStates.Stunned);
+		}
+		// Shoot Prep
+		else if (CanPrepareToShoot)
+		{
+			TransitionState(MovementStates.ShootPrep);
+		}
+		// Shoot
+		else if (_fireDelayCounter <= 0f)
+		{
+			TransitionState(MovementStates.Shoot);
 		}
 		else if (IsGrounded)
 		{

@@ -14,43 +14,24 @@ public class PlayerShootingController : MonoBehaviour
 	[SerializeField]
 	private PlayerSettingsSO _playerSettings;
 
-	private float _fireCooldown;
-
 	// Events
 	public Action OnShoot;
 
 	private void OnEnable()
 	{
-		InputManager.Instance.OnShootingPerformed += Shoot;
+		_movement.OnShoot += Shoot;
 	}
 
 	private void OnDisable()
 	{
-		if (InputManager.Instance)
+		if (_movement)
 		{
-			InputManager.Instance.OnShootingPerformed -= Shoot;
+			_movement.OnShoot -= Shoot;
 		}
-	}
-
-	private void Update()
-	{
-		_fireCooldown -= Time.deltaTime;
 	}
 
 	private void Shoot()
 	{
-		if (
-			_fireCooldown >= 0
-			&& (
-				_movement.MovementState != MovementStates.Stunned
-				|| _movement.MovementState != MovementStates.AirDash
-				|| _movement.MovementState != MovementStates.GroundDash
-			)
-		)
-		{
-			return;
-		}
-
 		float lookAngle = _movement.LookDir == 1 ? 0f : 180f;
 
 		BulletManager.Instance.FireAttack(
@@ -62,7 +43,5 @@ public class PlayerShootingController : MonoBehaviour
 			directionOverride: lookAngle
 		);
 		OnShoot?.Invoke();
-
-		_fireCooldown = _playerSettings.FireRate;
 	}
 }

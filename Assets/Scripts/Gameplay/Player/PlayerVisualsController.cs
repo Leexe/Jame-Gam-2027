@@ -122,11 +122,6 @@ public class PlayerVisualsController : MonoBehaviour
 
 	private void SwapDirections()
 	{
-		if (_myCharacterController.MovementState == MovementStates.Shoot)
-		{
-			return;
-		}
-
 		Vector3 localScale = _root.localScale;
 		_root.localScale = new Vector3(
 			(_myCharacterController.LookDir == 1 ? 1 : -1) * Mathf.Abs(localScale.x),

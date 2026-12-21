@@ -22,6 +22,9 @@ public class PlayerSettingsSO : HealthSO
 
 	[Tooltip("How much of base speed to amplify for air dash")]
 	public float AirDashPowerMult = 1.25f;
+
+	[Tooltip("What vertical velocity gets multiplied by when air dashing")]
+	public float AirDashVertVelocityCut = 0.05f;
 	public float DashBuffer = 0.1f;
 	public float DashCooldown = 1f;
 
@@ -52,11 +55,23 @@ public class PlayerSettingsSO : HealthSO
 	public float DefaultGravityScale = 1f;
 	public float FallingGravityMult = 1.15f;
 	public float JumpHangGravityMult = 0.8f;
+	public float AirDashGravityMult = 0.1f;
 	public float JumpHangInterval = 0.2f;
 
 	[Header("Shooting")]
 	public AttackSO AttackSO;
 
 	[Tooltip("How fast player shoots per second")]
-	public float FireRate;
+	[Min(0.01f)]
+	public float FireRate = 1;
+
+	[Tooltip("How long it takes before actually shooting")]
+	public float FireDelay = 0.4f;
+
+	[Tooltip("How long to buffer the shots")]
+	public float FireBuffer = 0.12f;
+
+	[Tooltip("How much velocity is cut when player shoot preps")]
+	public Vector2 FireVelocityCutMult = new(0.1f, 0.1f);
+	public float ShootingGravityMult = 0.1f;
 }

@@ -7378,7 +7378,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 570658475503264369, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
       propertyPath: m_Alpha
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 957159926869711062, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
       propertyPath: m_Name
