@@ -114,4 +114,39 @@ public class PlayerSettingsSO : HealthSO
 
 	[FoldoutGroup("Shooting")]
 	public float ShootingGravityMult = 0.1f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Min(0)]
+	public float TimeFadeInDuration = 0.1f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Min(0)]
+	public float TimeFadeOutDuration = 0.5f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Tooltip("How long a player can time freeze at once")]
+	public float TimeFreezeMaxDuration = 3f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Tooltip("How much percent of meter is recharged every second")]
+	[SuffixLabel("%")]
+	[Range(0f, 100f)]
+	public float TimeFreezeRechargeRate = 33f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Tooltip("Delay after cancelling time freeze before build up")]
+	[Min(0f)]
+	public float TimeFreezeRechargeDelay = 0.3f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Range(0f, 1f)]
+	public float SlowestTimeScale = 0.1f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Tooltip("How long after a cancellation before being able to time freeze again")]
+	public float TimeFreezeCooldown = 0.8f;
+
+	[FoldoutGroup("Time Freeze")]
+	[Tooltip("How long after meter reaches zero before being able to time freeze again")]
+	public float TimeFreezeBurnOutCooldown = 1.6f;
 }

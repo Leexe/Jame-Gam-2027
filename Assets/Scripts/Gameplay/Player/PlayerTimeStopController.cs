@@ -1,46 +1,10 @@
 using System;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class PlayerTimeStopController : MonoBehaviour
 {
 	[SerializeField]
 	private PlayerSettingsSO _playerSettings;
-
-	[SerializeField]
-	[Min(0)]
-	private float _timeFadeInDuration = 0.1f;
-
-	[SerializeField]
-	[Min(0)]
-	private float _timeFadeOutDuration = 0.5f;
-
-	[SerializeField]
-	[Tooltip("How long a player can time freeze at once")]
-	private float _timeFreezeMaxDuration = 3f;
-
-	[SerializeField]
-	[Tooltip("How much percent of meter is recharged every second")]
-	[SuffixLabel("%")]
-	[Range(0f, 100f)]
-	private float _timeFreezeRechargeRate = 33f;
-
-	[SerializeField]
-	[Tooltip("Delay after cancelling time freeze before build up")]
-	[Min(0f)]
-	private float _timeFreezeRechargeDelay = 0.3f;
-
-	[SerializeField]
-	[Range(0f, 1f)]
-	private float _slowestTimeScale = 0.1f;
-
-	[SerializeField]
-	[Tooltip("How long after a cancellation before being able to time freeze again")]
-	private float _timeFreezeCooldown = 0.8f;
-
-	[SerializeField]
-	[Tooltip("How long after meter reaches zero before being able to time freeze again")]
-	private float _timeFreezeBurnOutCooldown = 1.6f;
 
 	public bool IsActive { get; private set; }
 	public event Action OnTimeStopStart;
@@ -53,7 +17,7 @@ public class PlayerTimeStopController : MonoBehaviour
 	private void OnEnable()
 	{
 		InputManager.Instance.OnTimeStopPerformed += ToggleTimeStop;
-		_meter = _timeFreezeMaxDuration;
+		_meter = _playerSettings.TimeFreezeMaxDuration;
 	}
 
 	private void OnDisable()
@@ -93,11 +57,12 @@ public class PlayerTimeStopController : MonoBehaviour
 	private void HandleMeter(float deltaTime)
 	{
 		// Meter Build Up
-		if (!IsActive && _meter < _timeFreezeMaxDuration && _timeFreezeRechargeDelayTimer <= 0f)
+		if (!IsActive && _meter < _playerSettings.TimeFreezeMaxDuration && _timeFreezeRechargeDelayTimer <= 0f)
 		{
 			_meter = Mathf.Min(
-				_meter + deltaTime * (_timeFreezeRechargeRate / 100f) * _timeFreezeMaxDuration,
-				_timeFreezeMaxDuration
+				_meter
+					+ deltaTime * (_playerSettings.TimeFreezeRechargeRate / 100f) * _playerSettings.TimeFreezeMaxDuration,
+				_playerSettings.TimeFreezeMaxDuration
 			);
 		}
 
@@ -105,7 +70,7 @@ public class PlayerTimeStopController : MonoBehaviour
 		if (IsActive && _meter <= 0)
 		{
 			Deactivate();
-			_cooldownTimer = _timeFreezeBurnOutCooldown;
+			_cooldownTimer = _playerSettings.TimeFreezeBurnOutCooldown;
 		}
 		// Meter Drain
 		else if (IsActive)
@@ -129,16 +94,16 @@ public class PlayerTimeStopController : MonoBehaviour
 	private void Activate()
 	{
 		IsActive = true;
-		TimeManager.Instance.LerpTimeScale(1f - _slowestTimeScale, _timeFadeInDuration);
+		TimeManager.Instance.LerpTimeScale(1f - _playerSettings.SlowestTimeScale, _playerSettings.TimeFadeInDuration);
 		OnTimeStopStart?.Invoke();
 	}
 
 	private void Deactivate()
 	{
 		IsActive = false;
-		_cooldownTimer = _timeFreezeCooldown;
-		_timeFreezeRechargeDelayTimer = _timeFreezeRechargeDelay;
-		TimeManager.Instance.LerpTimeScale(0f, _timeFadeOutDuration);
+		_cooldownTimer = _playerSettings.TimeFreezeCooldown;
+		_timeFreezeRechargeDelayTimer = _playerSettings.TimeFreezeRechargeDelay;
+		TimeManager.Instance.LerpTimeScale(0f, _playerSettings.TimeFadeOutDuration);
 		OnTimeStopEnd?.Invoke();
 	}
 }
