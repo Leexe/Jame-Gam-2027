@@ -219,7 +219,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 					float hitRadiusSqr = combinedRadius * combinedRadius;
 
 					Vector2 offset = bullet.Position - playerPos;
-					offset.y = Mathf.Max(Mathf.Abs(offset.y) - _playerHurtboxHalfExtent);
+					offset.y = Mathf.Max(Mathf.Abs(offset.y) - _playerHurtboxHalfExtent, 0f);
 
 					if (offset.sqrMagnitude < hitRadiusSqr)
 					{
