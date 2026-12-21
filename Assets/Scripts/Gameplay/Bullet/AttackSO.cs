@@ -24,6 +24,10 @@ public class AttackSO : ScriptableObject
 	[Range(0, 360)]
 	private float _spreadAngle = 360f;
 
+	[Tooltip("The distance from the center that bullets start at")]
+	[SerializeField]
+	private float _startDistance = 0f;
+
 	[Tooltip("Toggle to aim towards the player's direction")]
 	[SerializeField]
 	private bool _towardsPlayer = true;
@@ -82,6 +86,7 @@ public class AttackSO : ScriptableObject
 	public BulletBehavior Behavior => _behavior;
 	public int BulletCount => _bulletCount;
 	public float SpreadAngle => _spreadAngle;
+	public float StartDistance => _startDistance;
 	public bool TowardsPlayer => _towardsPlayer;
 	public float Direction => _direction;
 	public float BaseSpeed => _baseSpeed;
