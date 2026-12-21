@@ -48,10 +48,10 @@ MonoBehaviour:
   AirDashGravityMult: 0.75
   JumpHangInterval: 0.4
   AttackSO: {fileID: 11400000, guid: 9494dc8bc0b8948e4a9acb399edb99fb, type: 2}
-  FireRate: 1.5
-  FireDelay: 0.4
-  FireBuffer: 0.12
-  FireVelocityCutMult: {x: 0.1, y: 0.1}
+  FireRate: 1
+  FireDelay: 0.1
+  FireBuffer: 0.1
+  FireVelocityCutMult: {x: 0.5, y: 1}
   ShootingGravityMult: 0.1
   TimeFadeInDuration: 0.1
   TimeFadeOutDuration: 0.5
