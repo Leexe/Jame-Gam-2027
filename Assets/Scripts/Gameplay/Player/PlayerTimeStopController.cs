@@ -7,6 +7,7 @@ public class PlayerTimeStopController : MonoBehaviour
 	private PlayerSettingsSO _playerSettings;
 
 	public bool IsActive { get; private set; }
+	public float MeterNormalized => Mathf.Clamp01(_meter / _playerSettings.TimeFreezeMaxDuration);
 	public event Action OnTimeStopStart;
 	public event Action OnTimeStopEnd;
 
@@ -61,7 +62,11 @@ public class PlayerTimeStopController : MonoBehaviour
 		{
 			_meter = Mathf.Min(
 				_meter
-					+ deltaTime * (_playerSettings.TimeFreezeRechargeRate / 100f) * _playerSettings.TimeFreezeMaxDuration,
+					+ (
+						deltaTime
+						* (_playerSettings.TimeFreezeRechargeRate / 100f)
+						* _playerSettings.TimeFreezeMaxDuration
+					),
 				_playerSettings.TimeFreezeMaxDuration
 			);
 		}

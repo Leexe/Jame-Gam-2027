@@ -3,6 +3,7 @@ using Animancer;
 using Player;
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerVisualsController : MonoBehaviour
 {
@@ -20,7 +21,13 @@ public class PlayerVisualsController : MonoBehaviour
 	private HealthEventChannelSO _playerHealth;
 
 	[SerializeField]
+	private PlayerTimeStopController _timeStopController;
+
+	[SerializeField]
 	private SpriteGroup _spriteGroup;
+
+	[SerializeField]
+	private Image _timeStopBar;
 
 	[SerializeField]
 	private AnimancerComponent _animancerComponent;
@@ -118,6 +125,12 @@ public class PlayerVisualsController : MonoBehaviour
 	private void Update()
 	{
 		SwapDirections();
+		HandleTimeStopMeter();
+	}
+
+	private void HandleTimeStopMeter()
+	{
+		_timeStopBar.fillAmount = _timeStopController.MeterNormalized;
 	}
 
 	private void SwapDirections()
