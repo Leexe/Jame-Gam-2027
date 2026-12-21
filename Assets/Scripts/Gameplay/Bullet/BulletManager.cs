@@ -26,6 +26,9 @@ public class BulletManager : MonoSingleton<BulletManager>
 	private float _playerHurtboxRadius = 0.25f;
 
 	[SerializeField]
+	private float _playerHurtboxHalfExtent = 0.25f;
+
+	[SerializeField]
 	[Tooltip("Size of square around origin to delete bullets")]
 	private float _bulletBounds = 30f;
 
@@ -214,7 +217,11 @@ public class BulletManager : MonoSingleton<BulletManager>
 				{
 					float combinedRadius = _playerHurtboxRadius + bullet.HitRadius;
 					float hitRadiusSqr = combinedRadius * combinedRadius;
-					if ((bullet.Position - playerPos).sqrMagnitude < hitRadiusSqr)
+
+					Vector2 offset = bullet.Position - playerPos;
+					offset.y = Mathf.Max(Mathf.Abs(offset.y) - _playerHurtboxHalfExtent);
+
+					if (offset.sqrMagnitude < hitRadiusSqr)
 					{
 						DeactivateBullet(i);
 						OnPlayerCollision?.Invoke(bullet);
@@ -432,7 +439,15 @@ public class BulletManager : MonoSingleton<BulletManager>
 		if (_playerTransform)
 		{
 			Gizmos.color = Color.green;
-			Gizmos.DrawWireSphere(_playerTransform.position, _playerHurtboxRadius);
+
+			// (draws a 2d capsule)
+			Vector3 playerPos = _playerTransform.position;
+			Vector3 dy = Vector3.up * _playerHurtboxHalfExtent;
+			Vector3 dx = Vector3.right * _playerHurtboxRadius;
+			Gizmos.DrawWireSphere(playerPos + dy, _playerHurtboxRadius);
+			Gizmos.DrawWireSphere(playerPos - dy, _playerHurtboxRadius);
+			Gizmos.DrawLine(playerPos + dx + dy, playerPos + dx - dy);
+			Gizmos.DrawLine(playerPos - dx + dy, playerPos - dx - dy);
 		}
 
 		// Draw bullet hitboxes
