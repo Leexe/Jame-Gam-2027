@@ -62,6 +62,8 @@ public partial class MyCharacterController : MonoBehaviour
 
 	// Misc
 	private Collider2D _lastGroundCollider;
+	private Collider2D _droppingPlatform;
+	private Tween _dropThroughTween;
 	private MovingObject _currentPlatform;
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
@@ -107,6 +109,9 @@ public partial class MyCharacterController : MonoBehaviour
 			InputManager.Instance.OnDashPerformed -= OnDashInput;
 			InputManager.Instance.OnShootingPerformed -= OnShootInput;
 		}
+
+		_dropThroughTween.Stop();
+		EndDropThrough();
 	}
 
 	private void FixedUpdate()
@@ -310,7 +315,7 @@ public partial class MyCharacterController : MonoBehaviour
 
 	private void TryDropThrough()
 	{
-		if (!IsGrounded || _movementInput.y >= 0 || !_lastGroundCollider)
+		if (_droppingPlatform || !IsGrounded || _movementInput.y >= 0 || !_lastGroundCollider)
 		{
 			return;
 		}
@@ -321,18 +326,19 @@ public partial class MyCharacterController : MonoBehaviour
 			return;
 		}
 
-		Collider2D platform = _lastGroundCollider;
-		Physics2D.IgnoreCollision(_playerCollider, platform, true);
-		Tween.Delay(
-			0.25f,
-			() =>
-			{
-				if (_playerCollider && platform)
-				{
-					Physics2D.IgnoreCollision(_playerCollider, platform, false);
-				}
-			}
-		);
+		_droppingPlatform = _lastGroundCollider;
+		Physics2D.IgnoreCollision(_playerCollider, _droppingPlatform, true);
+		_dropThroughTween.Stop();
+		_dropThroughTween = Tween.Delay(this, 0.25f, self => self.EndDropThrough());
+	}
+
+	private void EndDropThrough()
+	{
+		if (_playerCollider && _droppingPlatform)
+		{
+			Physics2D.IgnoreCollision(_playerCollider, _droppingPlatform, false);
+		}
+		_droppingPlatform = null;
 	}
 
 	private void SetBuffersZero()
