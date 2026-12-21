@@ -1,165 +1,250 @@
-using System.Collections.Generic;
+using System;
 using Animancer;
-using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-public partial class RangedEnemy : TimeScaleBehaviour
+public partial class ElfEnemy : EnemyBase
 {
-	// man
-	[AutoStaticsCleanup]
-	private static List<RangedEnemy> _allEnemies = new();
-
 	[Header("References")]
-	public Rigidbody2D Rb;
-	public Transform Root;
 	public AnimancerComponent Animancer;
-	public HealthController Health;
 	public BulletShooter BulletShooter;
 
-	[Header("Params")]
-	[Tooltip("Enemies with the same group id will all become alerted when one of them is alerted")]
-	public string GroupId;
-	public float DetectionRadius = 10f;
-    public Vector2 InitialAttackWaitTime = new(1f, 3f);
-    public Vector2 AttackWaitTime = new(3f, 5f);
+	[Header("Movement")]
+	public Vector2 PreferredDistance = new(0f, 10000f); // enemy will move so horz distance is within this range
+	public float PreferredDistanceBuffer = 2f; // enemy won't start moving until this distance outside of preferredDistance
+	public Vector2 WanderDistance = new(1f, 2f); // random movement dist even while in range
+	public Vector2 WanderWaitTime = new(1f, 3f);
+	public float MoveSpeed = 3f;
+	public float WallAvoidanceDist = 1f;
+	public LayerMask WallLayerMask;
+	public bool AlwaysFacePlayer = false;
+	public float MovementSharpness = 10f;
+
+	[Header("Attacks")]
+	public Vector2 AttackWaitTime = new(3f, 5f);
+	public Attack[] Attacks;
+
 	[Tooltip("Minimum time before this enemy can attack, after being hit by the player")]
-    public float DamageRecoveryTime = 1f;
+	public float DamageRecoveryTime = 1f;
 
 	[Header("Animations")]
 	public AnimationClip IdleAnim;
 	public AnimationClip WalkingAnim;
-	public AnimationClip AttackAnim;
 	public AnimationClip DamageAnim;
-    public AnimationClip DeathAnim;
+	public AnimationClip DeathAnim;
 
-    //
+	//
 
-	private State _currentState;
-	private bool _isAlerted = false;
+	private float _goalHVel;
+	private float _hVel;
+
 	private float _attackTimer;
+	private float _attackRecoveryTimer;
+	private bool _isRepositioning;
 
-    private AnimancerState _currentAnimationState;
+	private AnimancerState _currentAnimationState;
 
-	private void Awake()
+	protected override void OnInit()
 	{
-        _currentAnimationState = Animancer.Play(IdleAnim);
-		_currentState = State.Idle;
-		_isAlerted = false;
-	}
-
-	private void OnEnable()
-	{
-		_allEnemies.Add(this);
-	}
-
-	private void OnDisable()
-	{
-		_allEnemies.Remove(this);
+		_goalHVel = 0f;
+		_hVel = 0f;
+		_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
 	}
 
 	protected override void OnFixedUpdate(float fixedDt)
 	{
-        if (_currentAnimationState != null)
-        {
-            _currentAnimationState.Speed = CurrentTimeScale;
-        }
-
-        // state machine...
-        if (_currentState == State.Idle)
-        {
-            // check if player in range.
-            Vector2 playerPos = GameManager.Instance.Player.Rb.position;
-            if (Vector2.Distance(playerPos, Rb.position) < DetectionRadius)
-            {
-                _attackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
-                Alert(); // changes state to State.Active
-            }
-        }
-        else if (_currentState == State.Active)
-        {
-            FacePlayer();
-            _attackTimer -= fixedDt;
-
-            if (_attackTimer <= 0f)
-            {
-                _currentAnimationState = Animancer.Play(AttackAnim);
-                ChangeState(State.Attacking);
-            }
-        }
-        else if (_currentState == State.Attacking)
-        {
-            if (_currentAnimationState.NormalizedTime >= 1f)
-            {
-                _attackTimer = Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
-                _currentAnimationState = Animancer.Play(IdleAnim);
-                ChangeState(State.Active);
-            }
-        }
-        else if (_currentState == State.Damaged)
-        {
-            if (_currentAnimationState.NormalizedTime >= 1f) {
-                _attackTimer = Mathf.Max(DamageRecoveryTime, _attackTimer);
-                _currentAnimationState = Animancer.Play(IdleAnim);
-                ChangeState(State.Active);
-            }
-        }
-        else if (_currentState == State.Dead)
-        {
-            // do nothing...
-        }
-	}
-
-
-	public void TakeDamage()
-	{
-        if (_currentState is State.Damaged or State.Dead)
-        {
-            return;
-        }
-        
-		Alert();
-
-        _currentAnimationState = Animancer.Play(DamageAnim);
-		ChangeState(State.Damaged);
-	}
-
-    private void ChangeState(State to)
-	{
-		_currentState = to;
-	}
-
-	// alerting
-
-	public void Alert(bool alertOthers = true)
-	{
-		if (!_isAlerted)
+		// state machine...
+		if (CurrentState == State.Idle)
 		{
-			_isAlerted = true;
-			Debug.Log("YOOOOOOOO!");
-
-			// alert enemies in same group
-			if (alertOthers && !string.IsNullOrWhiteSpace(GroupId))
+			_goalHVel = 0f;
+			if (PlayerInDetectionRange())
 			{
-				foreach (RangedEnemy enemy in _allEnemies)
+				_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+				Alert(); // changes state to State.Active
+			}
+		}
+		else if (CurrentState == State.Active)
+		{
+			if (AlwaysFacePlayer)
+			{
+				FacePlayer();
+			}
+
+			_attackRecoveryTimer -= fixedDt;
+
+			// move toward player
+			if (_attackRecoveryTimer > 0f)
+			{
+				_isRepositioning = false;
+			}
+			else
+			{
+				if (!WithinHorzRange(PreferredDistance, PreferredDistanceBuffer))
 				{
-					if (enemy.GroupId == GroupId)
-					{
-						enemy.Alert(false);
-					}
+					_isRepositioning = true;
+				}
+				else if (WithinHorzRange(PreferredDistance))
+				{
+					_isRepositioning = false;
 				}
 			}
 
-            ChangeState(State.Active);
+			_goalHVel = _isRepositioning
+				? TowardPlayer() * (HorzDistFromPlayer() > PreferredDistance[1] ? MoveSpeed : -MoveSpeed)
+				: 0f;
+			// animations handled at bottom...
+
+			// attack
+			if (_attackRecoveryTimer < 0f)
+			{
+				_attackTimer -= fixedDt;
+				if (_attackTimer <= 0f)
+				{
+					if (PickRandomAttack(out Attack atk))
+					{
+						if (atk.FacePlayer)
+						{
+							FacePlayer();
+						}
+						PlayAnim(atk.Anim);
+						_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+						_attackRecoveryTimer = atk.RecoveryTime;
+						ChangeState(State.Attacking);
+					}
+				}
+			}
+		}
+		else if (CurrentState == State.Attacking)
+		{
+			if (_currentAnimationState.NormalizedTime >= 1f)
+			{
+				PlayAnim(IdleAnim);
+				ChangeState(State.Active);
+			}
+		}
+		else if (CurrentState == State.Damaged)
+		{
+			if (_currentAnimationState.NormalizedTime >= 1f)
+			{
+				_attackTimer = Mathf.Max(DamageRecoveryTime, _attackTimer);
+				PlayAnim(IdleAnim);
+				ChangeState(State.Active);
+			}
+		}
+		else if (CurrentState == State.Dead)
+		{
+			// do nothing...
+		}
+
+		AdjustGoalVelForWalls();
+
+		// handle active state animation after goalvel adjustment
+		if (CurrentState == State.Active)
+		{
+			AnimationClip targetClip = _goalHVel != 0f ? WalkingAnim : IdleAnim;
+			if (_currentAnimationState == null || _currentAnimationState.Clip != targetClip)
+			{
+				PlayAnim(targetClip);
+			}
+			if (!AlwaysFacePlayer && _goalHVel != 0f)
+			{
+				Face(Mathf.Sign(_goalHVel));
+			}
+		}
+
+		if (_currentAnimationState != null)
+		{
+			_currentAnimationState.Speed = CurrentTimeScale;
+		}
+
+		Move(fixedDt);
+	}
+
+	protected override void OnAlert()
+	{
+		ChangeState(State.Active);
+	}
+
+	//
+
+	private void PlayAnim(AnimationClip clip)
+	{
+		_currentAnimationState?.Stop();
+		_currentAnimationState = Animancer.Play(clip);
+	}
+
+	private void AdjustGoalVelForWalls()
+	{
+		if (Mathf.Abs(_goalHVel) < 0.001f)
+		{
+			_goalHVel = 0f;
+			return;
+		}
+
+		Vector2 wallCastStart = Rb.position + (Vector2.up * 0.05f);
+		Vector2 wallCastDir = Mathf.Sign(_goalHVel) * Vector2.right;
+		bool wallHit = Physics2D.Raycast(wallCastStart, wallCastDir, WallAvoidanceDist, WallLayerMask);
+
+		if (wallHit)
+		{
+			_goalHVel = 0f;
+			return;
+		}
+
+		Vector2 floorCastStart = Rb.position + (Mathf.Sign(_goalHVel) * WallAvoidanceDist * Vector2.right);
+		bool floorHit = Physics2D.Raycast(floorCastStart, Vector2.down, 0.2f, WallLayerMask);
+
+		if (!floorHit)
+		{
+			_goalHVel = 0f;
+			return;
 		}
 	}
 
+	private void Move(float fixedDt)
+	{
+		_hVel = Mathf.Lerp(_goalHVel, _hVel, Mathf.Exp(-fixedDt * MovementSharpness));
+		Rb.linearVelocityX = _hVel * CurrentTimeScale;
+	}
 
-    public void FacePlayer()
-    {
-        Vector2 playerPos = GameManager.Instance.Player.Rb.position;
-        float dir = playerPos.x > Rb.position.x ? 1f : -1f;
-        Root.localScale = new(dir, Root.localScale.y, Root.localScale.z);
-    }
+	private bool PickRandomAttack(out Attack attack)
+	{
+		attack = default;
+		int attackIdx = -1;
+		int numValidAttacks = 0;
+
+		for (int i = 0; i < Attacks.Length; i++)
+		{
+			if (WithinHorzRange(Attacks[i].RequiredDistance))
+			{
+				numValidAttacks += 1;
+				if (UnityEngine.Random.value * numValidAttacks <= 1f)
+				{
+					attackIdx = i;
+				}
+			}
+		}
+
+		if (attackIdx != -1)
+		{
+			attack = Attacks[attackIdx];
+		}
+
+		return attackIdx != -1;
+	}
+
+	protected override void OnTakeDamage()
+	{
+		if (CurrentState is State.Damaged or State.Dead)
+		{
+			return;
+		}
+
+		Alert();
+
+		PlayAnim(DamageAnim);
+		_currentAnimationState.Speed = CurrentTimeScale;
+		ChangeState(State.Damaged);
+	}
 
 	//
 
@@ -169,14 +254,12 @@ public partial class RangedEnemy : TimeScaleBehaviour
 		Gizmos.DrawWireSphere(Rb.position, DetectionRadius);
 	}
 
-	//
-
-	public enum State
+	[Serializable]
+	public struct Attack
 	{
-		Idle,
-		Damaged,
-		Active,
-		Attacking,
-		Dead,
+		public AnimationClip Anim;
+		public Vector2 RequiredDistance;
+		public bool FacePlayer;
+		public float RecoveryTime;
 	}
 }

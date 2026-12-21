@@ -16,6 +16,7 @@ MonoBehaviour:
   _behavior: 0
   _bulletCount: 7
   _spreadAngle: 180
+  _startDistance: 0.1
   _towardsPlayer: 1
   _direction: 270
   _baseSpeed: 2.5

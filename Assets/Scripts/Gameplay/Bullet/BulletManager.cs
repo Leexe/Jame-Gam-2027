@@ -194,7 +194,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 					if (isPlayerBullet && (cLayer & _enemyLayerMask) != 0)
 					{
 						// this is temporary; will hook up to healthcontroller later
-						if (c.TryGetComponent(out RangedEnemy re))
+						if (c.TryGetComponent(out ElfEnemy re))
 						{
 							re.TakeDamage();
 						}
@@ -349,7 +349,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 			_bullets[index].Knockback = pattern.BulletSO.Knockback;
 			_bullets[index].SlowedTimeScale = pattern.BulletSO.SlowedTimeScale;
 			_bullets[index].Team = team;
-			_bullets[index].Position = origin;
+			_bullets[index].Position = origin + (pattern.StartDistance * velocity.normalized);
 			_bullets[index].Velocity = velocity;
 			_bullets[index].Speed = speedOverride;
 			_bullets[index].RotateTowardsDirection = pattern.RotateTowardsDirection;
