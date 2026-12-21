@@ -1,4 +1,5 @@
 using System;
+using Player;
 using UnityEngine;
 
 public class PlayerShootingController : MonoBehaviour
@@ -38,7 +39,14 @@ public class PlayerShootingController : MonoBehaviour
 
 	private void Shoot()
 	{
-		if (_fireCooldown >= 0)
+		if (
+			_fireCooldown >= 0
+			&& (
+				_movement.MovementState != MovementStates.Stunned
+				|| _movement.MovementState != MovementStates.AirDash
+				|| _movement.MovementState != MovementStates.GroundDash
+			)
+		)
 		{
 			return;
 		}
@@ -51,8 +59,7 @@ public class PlayerShootingController : MonoBehaviour
 			rotation: 0f,
 			team: BulletTeam.Player,
 			speedOverride: _playerSettings.AttackSO.BaseSpeed,
-			directionOverride: lookAngle,
-			rotationOverride: lookAngle
+			directionOverride: lookAngle
 		);
 		OnShoot?.Invoke();
 
