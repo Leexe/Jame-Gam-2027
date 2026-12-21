@@ -87,7 +87,7 @@ public class PlayerSettingsSO : HealthSO
 	public float JumpHangGravityMult = 0.8f;
 
 	[FoldoutGroup("Gravity")]
-	public float AirDashGravityMult = 0.1f;
+	public float DashGravityMult = 0.1f;
 
 	[FoldoutGroup("Gravity")]
 	public float JumpHangInterval = 0.2f;

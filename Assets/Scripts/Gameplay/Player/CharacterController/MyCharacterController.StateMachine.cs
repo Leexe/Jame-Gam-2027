@@ -69,6 +69,7 @@ public partial class MyCharacterController
 			{
 				_applyHorFriction = false;
 				SetHorSpeed(PlayerSettings.DashPowerMult * PlayerSettings.BaseMoveSpeed * LookDir);
+				SetGravity(PlayerSettings.DashGravityMult * PlayerSettings.DefaultGravityScale);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
@@ -89,7 +90,7 @@ public partial class MyCharacterController
 				_applyHorFriction = false;
 				SetHorSpeed(PlayerSettings.AirDashPowerMult * PlayerSettings.BaseMoveSpeed * LookDir);
 				SetVertSpeed(PlatformVelocity.y + (Rb.linearVelocityY * PlayerSettings.AirDashVertVelocityCut));
-				SetGravity(PlayerSettings.AirDashGravityMult * PlayerSettings.DefaultGravityScale);
+				SetGravity(PlayerSettings.DashGravityMult * PlayerSettings.DefaultGravityScale);
 				// Reset dash only if not already in a dash state
 				if (_dashActiveCounter <= 0f)
 				{
@@ -172,6 +173,7 @@ public partial class MyCharacterController
 						return false;
 					}
 				}
+				ResetGravity();
 				_applyHorFriction = true;
 				_dashActiveCounter = 0f;
 				_dashStunCounter = 0f;
@@ -186,7 +188,6 @@ public partial class MyCharacterController
 					// Enter the ground dash state but don't reset dash counters
 					if (newState == MovementStates.GroundDash)
 					{
-						ResetGravity();
 						return true;
 					}
 					// If the player doesn't input opposite, then continue the air dash
