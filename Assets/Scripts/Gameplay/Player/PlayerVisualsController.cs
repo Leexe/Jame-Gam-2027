@@ -24,6 +24,10 @@ public class PlayerVisualsController : MonoBehaviour
 
 	[FoldoutGroup("References")]
 	[SerializeField]
+	private PlayerTimeStopController _timeSlow;
+
+	[FoldoutGroup("References")]
+	[SerializeField]
 	private SpriteGroup _spriteGroup;
 
 	[FoldoutGroup("References")]
@@ -40,11 +44,11 @@ public class PlayerVisualsController : MonoBehaviour
 
 	[FoldoutGroup("After Image Settings")]
 	[SerializeField]
-	private AfterimageSettings _dashAfterimageSettings;
+	private AfterimageSettings _doubleJumpAfterimageSettings;
 
 	[FoldoutGroup("After Image Settings")]
 	[SerializeField]
-	private AfterimageSettings _doubleJumpAfterimageSettings;
+	private AfterimageSettings _timeSlowAfterimageSettings;
 
 	[FoldoutGroup("Hurt Vfx")]
 	[SerializeField]
@@ -90,13 +94,13 @@ public class PlayerVisualsController : MonoBehaviour
 
 	private void OnEnable()
 	{
-		_myCharacterController.OnDashStart += StartDashAfterimages;
 		_myCharacterController.OnAirJump += StartDoubleJumpAfterimages;
-		_myCharacterController.OnDashEnd += StopAfterimages;
 		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_playerHealth.OnDeath += PlayDeathEffect;
 		_playerHealth.OnDamage += ShowDamageVfx;
 		_playerHealth.OnRegen += HideDamageVfx;
+		_timeSlow.OnTimeStopStart += ShowTimeSlowAfterimages;
+		_timeSlow.OnTimeStopEnd += StopAfterimages;
 	}
 
 	private void OnDisable()
@@ -112,9 +116,7 @@ public class PlayerVisualsController : MonoBehaviour
 
 		if (_myCharacterController)
 		{
-			_myCharacterController.OnDashStart -= StartDashAfterimages;
 			_myCharacterController.OnAirJump -= StartDoubleJumpAfterimages;
-			_myCharacterController.OnDashEnd -= StopAfterimages;
 		}
 
 		if (_playerHealth)
@@ -123,6 +125,12 @@ public class PlayerVisualsController : MonoBehaviour
 			_playerHealth.OnDeath -= PlayDeathEffect;
 			_playerHealth.OnDamage -= ShowDamageVfx;
 			_playerHealth.OnRegen -= HideDamageVfx;
+		}
+
+		if (_timeSlow)
+		{
+			_timeSlow.OnTimeStopStart -= ShowTimeSlowAfterimages;
+			_timeSlow.OnTimeStopEnd -= StopAfterimages;
 		}
 	}
 
@@ -226,19 +234,19 @@ public class PlayerVisualsController : MonoBehaviour
 			);
 	}
 
-	private void SetSpriteGroupColor(Color color)
-	{
-		_spriteGroup.Color = color;
-	}
-
-	private void StartDashAfterimages()
-	{
-		_afterImages.StartImages(_dashAfterimageSettings);
-	}
-
 	private void StartDoubleJumpAfterimages()
 	{
+		if (_timeSlow.IsActive)
+		{
+			return;
+		}
+
 		_afterImages.StartImages(_doubleJumpAfterimageSettings);
+	}
+
+	private void ShowTimeSlowAfterimages()
+	{
+		_afterImages.StartImages(_timeSlowAfterimageSettings);
 	}
 
 	private void StopAfterimages()
