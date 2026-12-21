@@ -874,11 +874,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4, y: 5}
   m_EdgeRadius: 0
---- !u!212 &727335922 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 5378166052542500089, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-  m_PrefabInstance: {fileID: 5498808215155692448}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &766064707
 GameObject:
   m_ObjectHideFlags: 0
@@ -23722,22 +23717,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1757279208}
-    - target: {fileID: 1874219261945023641, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 615c02baeacc34a14be36ade9f59cf9d, type: 2}
-    - target: {fileID: 4759107119050069141, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: '_sprites.Array.data[1]'
-      value: 
-      objectReference: {fileID: 727335922}
-    - target: {fileID: 5378166052542500089, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+    - target: {fileID: 5453973760115993934, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -3590062855143645365, guid: 40eac6c32fd77e54792ba2954eed80fc, type: 3}
-    - target: {fileID: 5378166052542500089, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: m_SortingOrder
-      value: -1
-      objectReference: {fileID: 0}
+      objectReference: {fileID: -3026642406624530413, guid: 99b163116c3bb6043b2352eb14fb9a03, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

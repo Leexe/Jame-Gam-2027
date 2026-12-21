@@ -1,6 +1,5 @@
 using AfterImages;
 using Animancer;
-using Player;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
