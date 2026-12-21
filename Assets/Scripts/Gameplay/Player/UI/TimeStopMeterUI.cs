@@ -40,6 +40,7 @@ public class TimeStopMeterUI : MonoBehaviour
 
 	[Header("Low Time Wobble")]
 	[SerializeField]
+	[Range(0f, 1f)]
 	private float _lowThreshold = 0.3f;
 
 	[SerializeField]
@@ -99,7 +100,6 @@ public class TimeStopMeterUI : MonoBehaviour
 	{
 		_timeStopBar.fillAmount = _timeStopController.MeterNormalized;
 		_timeStopBar.color = _meterGradient.Evaluate(_timeStopController.MeterNormalized);
-		_timeMeterCanvasGroup.alpha = _timeStopController.CanEnable ? 1f : _inactiveOpacity;
 
 		if (_timeStopController.IsActive && _timeStopController.MeterNormalized <= _lowThreshold)
 		{
@@ -177,7 +177,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	private void StopWobble()
 	{
 		_rotateTween.Stop();
-		AudioManager.Instance.PauseInstance(_timeStopEvent);
+		AudioManager.Instance.StopInstance(_timeStopEvent);
 		transform.localRotation = _defaultRotation;
 	}
 }

@@ -198,18 +198,7 @@ public class PlayerVisualsController : MonoBehaviour
 	private void PlayDeathEffect()
 	{
 		_spriteColorSequence.Stop();
-		// _spriteColorSequence = HurtSequence(); // Uncomment when we have a death sprite, for now just paint it red
-		_spriteColorSequence = Sequence
-			.Create()
-			.Chain(
-				Tween.Custom(
-					_spriteGroup,
-					startValue: Color.white,
-					endValue: _hurtFlashColor,
-					onValueChange: (sg, val) => sg.Color = val,
-					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
-				)
-			);
+		_spriteColorSequence = HurtSequence();
 	}
 
 	private Sequence HurtSequence()

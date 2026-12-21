@@ -23717,10 +23717,14 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1757279208}
-    - target: {fileID: 5453973760115993934, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -3026642406624530413, guid: 99b163116c3bb6043b2352eb14fb9a03, type: 3}
+    - target: {fileID: 2762789399524500915, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7872107657537527234, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _lowThreshold
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

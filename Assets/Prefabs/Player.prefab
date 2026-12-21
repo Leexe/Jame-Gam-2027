@@ -261,7 +261,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.02951336, y: 0.73376006}
+  m_Offset: {x: 0.02951336, y: 0.7517503}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -271,7 +271,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.69703484, y: 1.4675201}
+  m_Size: {x: 0.69703484, y: 1.4315397}
   m_EdgeRadius: 0
 --- !u!95 &1874219261945023641
 Animator:
@@ -431,7 +431,7 @@ MonoBehaviour:
   _pulseRange: {x: 0.7, y: 1}
   _pulsePeriod: 0.5
   _hurtFlashColor: {r: 1, g: 0, b: 0, a: 1}
-  _hurtHold: 0.5
+  _hurtHold: 0.25
   _startIframeAlpha: 1
   _endIframeAlpha: 0.4
   _iframeBlinkInterval: 0.1
@@ -1116,12 +1116,12 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1640051250221504232, guid: 99b163116c3bb6043b2352eb14fb9a03, type: 3}
+  m_Sprite: {fileID: -3026642406624530413, guid: 99b163116c3bb6043b2352eb14fb9a03, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.32, y: 0.32}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1184,7 +1184,7 @@ Transform:
   m_GameObject: {fileID: 7371729941176401263}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.123000026, z: 0}
+  m_LocalPosition: {x: 0, y: 0.154, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0.33333334}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1244,7 +1244,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.32, y: 0.32}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1628,6 +1628,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2088176114505555625}
+  - component: {fileID: 3265543271450059395}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -1644,7 +1645,7 @@ Transform:
   m_GameObject: {fileID: 8839974492256040344}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.018, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1652,3 +1653,32 @@ Transform:
   - {fileID: 549288696496478160}
   m_Father: {fileID: 2021262115133837544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3265543271450059395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8839974492256040344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a743d88f05f134a9091eeded2308e8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _animancerComponent: {fileID: 669417088510861104}
+  _characterController: {fileID: 3183807921053348774}
+  _healthController: {fileID: 8606416769405753378}
+  _lowerIdle: {fileID: 7400000, guid: 4d7b401d99daa45b48843385f59d7b56, type: 2}
+  _lowerRun: {fileID: 7400000, guid: 5fc1ea57ad6a94fde92b8624a0353f9c, type: 2}
+  _lowerJump: {fileID: 7400000, guid: 1be5a05ca888c42da9f1b4bdf4efa709, type: 2}
+  _lowerDash: {fileID: 7400000, guid: 829f804f35222485d9553a81ea4af425, type: 2}
+  _lowerHurt: {fileID: 7400000, guid: 4a4378884c7904aefa75a48bda9884ce, type: 2}
+  _lowerDeath: {fileID: 7400000, guid: 578fbb12ad06f41739e71e4ec0c4c887, type: 2}
+  _upperIdle: {fileID: 7400000, guid: d0aecdb0ef3324c7dbeae5233184f93b, type: 2}
+  _upperRun: {fileID: 7400000, guid: abbb8094e7baa46d2a2e0242740bc10f, type: 2}
+  _upperJump: {fileID: 7400000, guid: b69ba554f018042b28625cd35c3f7903, type: 2}
+  _upperDash: {fileID: 7400000, guid: caf282629bcc5480da0d44efba111083, type: 2}
+  _upperHurt: {fileID: 7400000, guid: 6449d12ed98874a5ab6d784417784236, type: 2}
+  _upperShoot: {fileID: 7400000, guid: ee02d9b4c5e0b41d29917aaf6cf26a42, type: 2}
+  _upperDeath: {fileID: 7400000, guid: 4ae844efb23cc4f9597cb7f46a62542d, type: 2}
+  _deathHurtDuration: 0.7

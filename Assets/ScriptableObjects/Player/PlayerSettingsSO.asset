@@ -28,8 +28,8 @@ MonoBehaviour:
   AllowAirDash: 1
   MaxAirDash: 2
   DashPowerMult: 1.55
-  AirDashPowerMult: 1.1
-  AirDashVertVelocityCut: 1
+  AirDashPowerMult: 1.35
+  AirDashVertVelocityCut: 0.35
   DashBuffer: 0.1
   DashCooldown: 0.85
   DashActive: 0.3
@@ -49,7 +49,7 @@ MonoBehaviour:
   JumpHangInterval: 0.4
   AttackSO: {fileID: 11400000, guid: 9494dc8bc0b8948e4a9acb399edb99fb, type: 2}
   FireRate: 1
-  FireDelay: 0.1
+  FireDelay: 0.075
   FireBuffer: 0.1
   FireVelocityCutMult: {x: 0.5, y: 1}
   ShootingGravityMult: 0.1
