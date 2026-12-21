@@ -43,12 +43,16 @@ public class PlayerShootingController : MonoBehaviour
 			return;
 		}
 
+		float lookAngle = _movement.LookDir == 1 ? 0f : 180f;
+
 		BulletManager.Instance.FireAttack(
 			_playerSettings.AttackSO,
 			_shootPoint.position,
 			rotation: 0f,
 			team: BulletTeam.Player,
-			speedOverride: _playerSettings.AttackSO.BaseSpeed
+			speedOverride: _playerSettings.AttackSO.BaseSpeed,
+			directionOverride: lookAngle,
+			rotationOverride: lookAngle
 		);
 		OnShoot?.Invoke();
 

@@ -97,11 +97,6 @@ public class PlayerController : MonoBehaviour
 
 	private void UpdatePlayerHitbox()
 	{
-		if (BulletManager.Instance == null)
-		{
-			return;
-		}
-
 		if (_isHitInvincible || _isDashInvincible)
 		{
 			BulletManager.Instance.DisablePlayerHitbox();
