@@ -1,11 +1,12 @@
 using FMOD.Studio;
 using PrimeTween;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TimeStopMeterUI : MonoBehaviour
 {
-	[Header("References")]
+	[Title("References")]
 	[SerializeField]
 	private PlayerTimeStopController _timeStopController;
 
@@ -18,7 +19,7 @@ public class TimeStopMeterUI : MonoBehaviour
 	[SerializeField]
 	private Image _timeStopBar;
 
-	[Header("Fade Settings")]
+	[Title("Fade Settings")]
 	[SerializeField]
 	[Tooltip("Duration of inaction before fading out UI")]
 	[Min(0f)]
@@ -34,11 +35,11 @@ public class TimeStopMeterUI : MonoBehaviour
 	[Min(0f)]
 	private float _fadeOutDuration = 0.4f;
 
-	[Header("Misc Settings")]
+	[Title("Misc Settings")]
 	[SerializeField]
 	private Gradient _meterGradient;
 
-	[Header("Low Time Wobble")]
+	[Title("Low Time Wobble")]
 	[SerializeField]
 	[Range(0f, 1f)]
 	private float _lowThreshold = 0.3f;
@@ -99,7 +100,12 @@ public class TimeStopMeterUI : MonoBehaviour
 	private void HandleTimeStopMeter()
 	{
 		_timeStopBar.fillAmount = _timeStopController.MeterNormalized;
-		_timeStopBar.color = _meterGradient.Evaluate(_timeStopController.MeterNormalized);
+		Color barColor = _meterGradient.Evaluate(_timeStopController.MeterNormalized);
+		if (!_timeStopController.CanEnable)
+		{
+			barColor.a *= _inactiveOpacity;
+		}
+		_timeStopBar.color = barColor;
 
 		if (_timeStopController.IsActive && _timeStopController.MeterNormalized <= _lowThreshold)
 		{
