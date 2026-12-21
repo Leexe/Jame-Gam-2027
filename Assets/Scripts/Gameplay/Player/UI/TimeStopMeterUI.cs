@@ -9,6 +9,9 @@ public class TimeStopMeterUI : MonoBehaviour
 	private PlayerTimeStopController _timeStopController;
 
 	[SerializeField]
+	private HealthController _healthController;
+
+	[SerializeField]
 	private CanvasGroup _timeMeterCanvasGroup;
 
 	[SerializeField]
@@ -34,12 +37,38 @@ public class TimeStopMeterUI : MonoBehaviour
 	[SerializeField]
 	private Gradient _meterGradient;
 
+	[Header("Low Time Wobble")]
+	[SerializeField]
+	private float _lowThreshold = 0.3f;
+
+	[SerializeField]
+	[Min(0f)]
+	private float _wobbleAngle = 8f;
+
+	[SerializeField]
+	[Min(0.01f)]
+	private float _wobbleDuration = 0.1f;
+
+	[SerializeField]
+	private Ease _wobbleEase = Ease.InOutSine;
+
+	[SerializeField]
+	private float _inactiveOpacity = 0.2f;
+
 	private Tween _fadeTween;
+	private Tween _rotateTween;
+	private Quaternion _defaultRotation;
 	private float _idleTimer;
 	private bool _isVisible;
 
+	private void Awake()
+	{
+		_defaultRotation = transform.localRotation;
+	}
+
 	private void OnEnable()
 	{
+		_healthController.OnDeath += FadeOut;
 		_timeMeterCanvasGroup.alpha = 0f;
 		_isVisible = false;
 		_idleTimer = _hideDelay;
@@ -48,6 +77,12 @@ public class TimeStopMeterUI : MonoBehaviour
 	private void OnDisable()
 	{
 		_fadeTween.Stop();
+		StopWobble();
+
+		if (_healthController != null)
+		{
+			_healthController.OnDeath += FadeOut;
+		}
 	}
 
 	private void Update()
@@ -61,6 +96,19 @@ public class TimeStopMeterUI : MonoBehaviour
 	{
 		_timeStopBar.fillAmount = _timeStopController.MeterNormalized;
 		_timeStopBar.color = _meterGradient.Evaluate(_timeStopController.MeterNormalized);
+		_timeMeterCanvasGroup.alpha = _timeStopController.CanEnable ? 1f : _inactiveOpacity;
+
+		if (_timeStopController.IsActive && _timeStopController.MeterNormalized <= _lowThreshold)
+		{
+			if (!_rotateTween.isAlive)
+			{
+				StartWobble();
+			}
+		}
+		else if (_rotateTween.isAlive)
+		{
+			StopWobble();
+		}
 	}
 
 	private void HandleVisibility(float deltaTime)
@@ -85,10 +133,46 @@ public class TimeStopMeterUI : MonoBehaviour
 		}
 	}
 
+	private void FadeOut()
+	{
+		FadeTo(0f, _fadeOutDuration);
+	}
+
 	private void FadeTo(float targetAlpha, float duration)
 	{
 		_isVisible = targetAlpha > 0f;
 		_fadeTween.Stop();
 		_fadeTween = Tween.Alpha(_timeMeterCanvasGroup, targetAlpha, duration);
+	}
+
+	private void StartWobble()
+	{
+		Quaternion rightTilt = _defaultRotation * Quaternion.Euler(0f, 0f, _wobbleAngle);
+		Quaternion leftTilt = _defaultRotation * Quaternion.Euler(0f, 0f, -_wobbleAngle);
+
+		_rotateTween.Stop();
+		_rotateTween = Tween
+			.LocalRotation(transform, rightTilt, _wobbleDuration * 0.5f, _wobbleEase)
+			.OnComplete(
+				this,
+				self =>
+				{
+					self._rotateTween = Tween.LocalRotation(
+						self.transform,
+						startValue: rightTilt,
+						endValue: leftTilt,
+						duration: self._wobbleDuration,
+						ease: self._wobbleEase,
+						cycles: -1,
+						cycleMode: CycleMode.Yoyo
+					);
+				}
+			);
+	}
+
+	private void StopWobble()
+	{
+		_rotateTween.Stop();
+		transform.localRotation = _defaultRotation;
 	}
 }

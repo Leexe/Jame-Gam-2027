@@ -15,9 +15,36 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639326943104863468
+  lastModified: 639334080753483535
   FileSizes: []
   Exists: 1
+--- !u!114 &-5094448172649294522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Jump
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Player/Jump
+  Guid:
+    Data1: 1797836134
+    Data2: 1241535811
+    Data3: -1185470555
+    Data4: 1741127358
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-4207714771634582165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33,10 +60,10 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639326943104871684
+  lastModified: 639334080753487114
   FileSizes:
   - Name: 
-    Value: 1132
+    Value: 1236
   Exists: 1
 --- !u!114 &-2737606389058945325
 MonoBehaviour:
@@ -53,9 +80,36 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/AMB.bank
   Name: AMB
   StudioPath: bank:/AMB
-  lastModified: 639326943104841327
+  lastModified: 639334022045163209
   FileSizes: []
   Exists: 1
+--- !u!114 &-2288456988084573862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Timestop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Player/Timestop
+  Guid:
+    Data1: -1770528993
+    Data2: 1285663034
+    Data3: -1216109923
+    Data4: -616794234
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,15 +128,21 @@ MonoBehaviour:
   - {fileID: -2737606389058945325}
   - {fileID: 7747682886370472349}
   - {fileID: 6728408073003996708}
-  EditorEvents: []
+  EditorEvents:
+  - {fileID: -2288456988084573862}
+  - {fileID: -5094448172649294522}
   EditorParameters: []
   MasterBanks:
   - {fileID: -8943133245046094570}
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639326943104885543
-  SerializableEventsDict: []
+  cacheTime: 639334080753496185
+  SerializableEventsDict:
+  - key: event:/SFX/Player/Timestop
+    index: 0
+  - key: event:/SFX/Player/Jump
+    index: 1
 --- !u!114 &6728408073003996708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98,7 +158,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639326943104885543
+  lastModified: 639334080753496185
   FileSizes: []
   Exists: 1
 --- !u!114 &7747682886370472349
@@ -116,6 +176,6 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639326943104880331
+  lastModified: 639334022045227937
   FileSizes: []
   Exists: 1

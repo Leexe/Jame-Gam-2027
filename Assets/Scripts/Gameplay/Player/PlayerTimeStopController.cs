@@ -10,6 +10,7 @@ public class PlayerTimeStopController : MonoBehaviour
 	public bool IsRecharging =>
 		!IsActive && _meter < _playerSettings.TimeFreezeMaxDuration && _playerSettings.TimeFreezeRechargeRate > 0f;
 	public float MeterNormalized => Mathf.Clamp01(_meter / _playerSettings.TimeFreezeMaxDuration);
+	public bool CanEnable => _cooldownTimer <= 0f && _meter > 0f;
 	public event Action OnTimeStopStart;
 	public event Action OnTimeStopEnd;
 
@@ -92,7 +93,7 @@ public class PlayerTimeStopController : MonoBehaviour
 		{
 			Deactivate();
 		}
-		else if (_cooldownTimer <= 0f && _meter > 0f)
+		else if (CanEnable)
 		{
 			Activate();
 		}
