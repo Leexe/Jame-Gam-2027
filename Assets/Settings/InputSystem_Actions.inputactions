@@ -188,6 +188,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9a834624-a9a1-47ed-a9a2-c3c2b52083af",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "6653bcf6-7cc5-4d27-b3b1-108771c468d5",
                     "path": "<Keyboard>/r",
                     "interactions": "",

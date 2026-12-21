@@ -32,12 +32,12 @@ Material:
     - Size: 15
     - Softness: 0.25
     - _NoiseStrength: 1
-    - _Size: 35.3
-    - _Softness: 0.05
-    - _VignetteDistortion: 0.05
-    - _WarpStrength: 0.791
+    - _Size: 71.4
+    - _Softness: 0.021
+    - _VignetteDistortion: 0.1
+    - _WarpStrength: 1
     m_Colors:
-    - _NoiseSpeed: {r: 0.01, g: 0.44, b: 0, a: 0}
-    - _WarpSpeed: {r: 0.1, g: 0.1, b: 0, a: 0}
+    - _NoiseSpeed: {r: 0.01, g: 0.05, b: 0, a: 0}
+    - _WarpSpeed: {r: -0.02, g: 0.05, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

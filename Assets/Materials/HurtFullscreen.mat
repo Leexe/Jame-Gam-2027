@@ -31,12 +31,13 @@ Material:
     m_Floats:
     - Size: 15
     - Softness: 0.25
-    - _NoiseStrength: 0.381
-    - _Size: 15
-    - _Softness: 0.237
-    - _VignetteDistortion: 0.08
+    - _NoiseStrength: 0.108
+    - _Size: 33.7
+    - _Softness: 0.05
+    - _VignetteDistortion: 0.295
     - _WarpStrength: 1
     m_Colors:
     - _NoiseSpeed: {r: 0.05, g: 0.01, b: 0, a: 0}
+    - _WarpSpeed: {r: 0.1, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

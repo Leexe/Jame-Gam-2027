@@ -53,4 +53,10 @@ public class PlayerSettingsSO : HealthSO
 	public float FallingGravityMult = 1.15f;
 	public float JumpHangGravityMult = 0.8f;
 	public float JumpHangInterval = 0.2f;
+
+	[Header("Shooting")]
+	public AttackSO AttackSO;
+
+	[Tooltip("How fast player shoots per second")]
+	public float FireRate;
 }

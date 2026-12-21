@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
 	public HealthController Health;
 	public MyCharacterController PlayerMovement;
 
+	private bool _isHitInvincible;
+	private bool _isDashInvincible;
+
 	private void OnEnable()
 	{
 		BulletManager.Instance.OnPlayerCollision += HandleBulletHit;
@@ -14,11 +17,12 @@ public class PlayerController : MonoBehaviour
 		Health.OnEndIFrames += EndIFrames;
 		Health.OnDeath += HandleDeath;
 		Health.OnRevive += HandleRevive;
+		PlayerMovement.OnDashStart += StartDashIFrames;
+		PlayerMovement.OnDashEnd += EndDashIFrames;
 
-		if (Health.IsInvincible)
-		{
-			StartIFrames();
-		}
+		_isHitInvincible = Health.IsInvincible;
+		_isDashInvincible = false;
+		UpdatePlayerHitbox();
 	}
 
 	private void OnDisable()
@@ -35,6 +39,14 @@ public class PlayerController : MonoBehaviour
 			Health.OnDeath -= HandleDeath;
 			Health.OnRevive -= HandleRevive;
 		}
+
+		if (PlayerMovement)
+		{
+			PlayerMovement.OnDashStart -= StartDashIFrames;
+			PlayerMovement.OnDashEnd -= EndDashIFrames;
+		}
+
+		_isDashInvincible = false;
 	}
 
 	private void HandleBulletHit(Bullet bullet)
@@ -45,6 +57,11 @@ public class PlayerController : MonoBehaviour
 	// Makes the player take damage and knocks them back 45 degrees in the direction of the attack
 	public void TakeHit(Vector2 attackVelocity, float knockbackForce, bool activateIframes = true)
 	{
+		if (_isDashInvincible)
+		{
+			return;
+		}
+
 		if (Health.TakeDamage(1f, activateIframes))
 		{
 			Vector2 knockback = new Vector2(1f * Mathf.Sign(attackVelocity.x), 1f).normalized * knockbackForce;
@@ -56,12 +73,43 @@ public class PlayerController : MonoBehaviour
 
 	private void StartIFrames()
 	{
-		BulletManager.Instance.DisablePlayerHitbox();
+		_isHitInvincible = true;
+		UpdatePlayerHitbox();
 	}
 
 	private void EndIFrames()
 	{
-		BulletManager.Instance.EnablePlayerHitbox();
+		_isHitInvincible = false;
+		UpdatePlayerHitbox();
+	}
+
+	private void StartDashIFrames()
+	{
+		_isDashInvincible = true;
+		UpdatePlayerHitbox();
+	}
+
+	private void EndDashIFrames()
+	{
+		_isDashInvincible = false;
+		UpdatePlayerHitbox();
+	}
+
+	private void UpdatePlayerHitbox()
+	{
+		if (BulletManager.Instance == null)
+		{
+			return;
+		}
+
+		if (_isHitInvincible || _isDashInvincible)
+		{
+			BulletManager.Instance.DisablePlayerHitbox();
+		}
+		else
+		{
+			BulletManager.Instance.EnablePlayerHitbox();
+		}
 	}
 
 	private void HandleDeath()

@@ -45,3 +45,5 @@ MonoBehaviour:
   FallingGravityMult: 1.45
   JumpHangGravityMult: 0.8
   JumpHangInterval: 0.4
+  AttackSO: {fileID: 11400000, guid: 9494dc8bc0b8948e4a9acb399edb99fb, type: 2}
+  FireRate: 1.5
