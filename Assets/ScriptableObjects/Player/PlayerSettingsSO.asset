@@ -47,7 +47,7 @@ MonoBehaviour:
   JumpHangGravityMult: 0.8
   DashGravityMult: 0.1
   JumpHangInterval: 0.4
-  AttackSO: {fileID: 11400000, guid: 9494dc8bc0b8948e4a9acb399edb99fb, type: 2}
+  AttackSO: {fileID: 11400000, guid: 3a957027c41714cdb9b3b07c56c546a5, type: 2}
   FireRate: 1
   FireDelay: 0.01
   FireBuffer: 0.1

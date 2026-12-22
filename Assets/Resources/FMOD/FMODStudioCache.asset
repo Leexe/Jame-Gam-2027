@@ -163,7 +163,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 500
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,7 +196,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639334091679356815
+  cacheTime: 639334838945027849
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -281,7 +281,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639334091679356815
+  lastModified: 639334838945027849
   FileSizes: []
   Exists: 1
 --- !u!114 &7559438256019049950

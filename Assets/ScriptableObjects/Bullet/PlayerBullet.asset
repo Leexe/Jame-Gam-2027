@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a90041985684543cdb7748c6e5e5385a, type: 3}
-  m_Name: RedBullet
+  m_Name: PlayerBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletSO
   _mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
-  _material: {fileID: 2100000, guid: 51f1df172738e49739efc97d3d330715, type: 2}
+  _material: {fileID: 2100000, guid: f29a3f5dde1754a7c8bb584e9952200e, type: 2}
   _hitboxRadius: 0.2
   _damage: 1
   _knockback: 10
