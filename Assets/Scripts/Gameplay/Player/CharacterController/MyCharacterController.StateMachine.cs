@@ -109,8 +109,6 @@ public partial class MyCharacterController
 
 			case MovementStates.ShootPrep:
 			{
-				SetHorSpeed(PlatformVelocity.x + (Rb.linearVelocityX * PlayerSettings.FireVelocityCutMult.x));
-				SetVertSpeed(PlatformVelocity.y + (Rb.linearVelocityY * PlayerSettings.FireVelocityCutMult.y));
 				_applyHorFriction = false;
 				SetGravity(PlayerSettings.ShootingGravityMult * PlayerSettings.DefaultGravityScale);
 				_fireDelayCounter = PlayerSettings.FireDelay;
@@ -122,6 +120,11 @@ public partial class MyCharacterController
 			case MovementStates.Shoot:
 			{
 				OnShoot?.Invoke();
+				Vector2 relVel = _rb.linearVelocity - PlatformVelocity;
+				SetHorSpeed(
+					PlatformVelocity.x + (relVel.x * PlayerSettings.FireVelocityMult.x) + (-LookDir * PlayerSettings.FireKnockback)
+				);
+				SetVertSpeed(PlatformVelocity.y + (relVel.y * PlayerSettings.FireVelocityMult.y));
 				_fireRateCounter = 1f / PlayerSettings.FireRate;
 				break;
 			}

@@ -109,8 +109,12 @@ public class PlayerSettingsSO : HealthSO
 	public float FireBuffer = 0.12f;
 
 	[FoldoutGroup("Shooting")]
-	[Tooltip("How much velocity is cut when player shoot preps")]
-	public Vector2 FireVelocityCutMult = new(0.1f, 0.1f);
+	[Tooltip("Horizontal speed applied opposite the shot direction when firing")]
+	public float FireKnockback = 8f;
+
+	[FoldoutGroup("Shooting")]
+	[Tooltip("Multiplies the player's X and Y velocity (relative to platform) when firing")]
+	public Vector2 FireVelocityMult = Vector2.one;
 
 	[FoldoutGroup("Shooting")]
 	public float ShootingGravityMult = 0.1f;
