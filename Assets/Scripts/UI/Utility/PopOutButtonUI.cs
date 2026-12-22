@@ -22,7 +22,7 @@ public class PopOutButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 	[Tooltip("If enabled, the button will pulse between two sizes after scaling up")]
 	[Title("Oscillation Settings")]
 	[SerializeField]
-	private bool _enableOscillation = false;
+	private bool _enableOscillation;
 
 	[Tooltip("Minimum scale during oscillation, should be less than max size")]
 	[SerializeField]

@@ -24308,14 +24308,6 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1757279208}
-    - target: {fileID: 2760903645136618685, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: m_Size.y
-      value: 1.4114072
-      objectReference: {fileID: 0}
-    - target: {fileID: 2760903645136618685, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.76181185
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

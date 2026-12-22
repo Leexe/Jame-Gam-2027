@@ -79,6 +79,7 @@ public partial class MyCharacterController : MonoBehaviour
 		_fireRateCounter <= 0
 		&& _fireBufferCounter > 0
 		&& MovementState is not (MovementStates.Stunned or MovementStates.ShootPrep);
+	public Vector2 AimDirection => _movementInput.y > 0f ? _movementInput.normalized : new Vector2(LookDir, 0f);
 
 	// Events
 	public Action OnAirJump;

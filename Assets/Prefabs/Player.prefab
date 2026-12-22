@@ -2698,7 +2698,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.02951336, y: 0.7517503}
+  m_Offset: {x: 0.02951336, y: 0.76181185}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2708,7 +2708,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.69703484, y: 1.4315397}
+  m_Size: {x: 0.69703484, y: 1.4114072}
   m_EdgeRadius: 0
 --- !u!95 &1874219261945023641
 Animator:
@@ -2915,7 +2915,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShootingController
   _movement: {fileID: 3183807921053348774}
-  _shootPoint: {fileID: 3016211090513806341}
+  _horizontalShootPoint: {fileID: 3016211090513806341}
+  _diagonalShootPoint: {fileID: 5730742370400489414}
+  _verticalShootPoint: {fileID: 2323570777006669553}
   _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
 --- !u!114 &4690165919753861781
 MonoBehaviour:
@@ -3032,7 +3034,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3016211090513806341}
   m_Layer: 7
-  m_Name: Shoot Point
+  m_Name: Shoot Point Horizontal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5741,6 +5743,8 @@ Transform:
   - {fileID: 2088176114505555625}
   - {fileID: 3038720457498548808}
   - {fileID: 3016211090513806341}
+  - {fileID: 5730742370400489414}
+  - {fileID: 2323570777006669553}
   - {fileID: 4708914307212821860}
   - {fileID: 791510284527636573}
   m_Father: {fileID: 1316819521911234649}
@@ -6007,6 +6011,37 @@ MonoBehaviour:
   _canvasGroup: {fileID: 2060919836091506724}
   _fadeInDuration: 0.33
   _fadeOutDuration: 0.6
+--- !u!1 &5739431471948834788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2323570777006669553}
+  m_Layer: 7
+  m_Name: Shoot Point Vertical
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2323570777006669553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5739431471948834788}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.12, y: 0.827, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2021262115133837544}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6340196535703283323
 GameObject:
   m_ObjectHideFlags: 0
@@ -6125,6 +6160,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.03, y: -0.849, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2021262115133837544}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7175194822129178285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5730742370400489414}
+  m_Layer: 7
+  m_Name: Shoot Point Diagonal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5730742370400489414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7175194822129178285}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.465, y: 0.394, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
