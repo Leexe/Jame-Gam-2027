@@ -17,9 +17,14 @@ public class PlayerCameraShakeController : MonoBehaviour
 	[SerializeField]
 	private CinemachineImpulseSource _hurtImpulse;
 
+	private Vector3 _rightHorizontal = new(1, 0, 0);
+
 	[Header("Settings")]
 	[SerializeField]
-	private float _shootShakeStrength = 0.15f;
+	private float _shootShakeStrength = 0.08f;
+
+	[SerializeField]
+	private float _hurtShakeStrength = 0.15f;
 
 	[Title("Debugging")]
 	private void OnEnable()
@@ -38,6 +43,6 @@ public class PlayerCameraShakeController : MonoBehaviour
 	[Button]
 	private void HurtShake()
 	{
-		// _hurtImpulse.GenerateImpulseWithVelocity(_movement.knockback.normalized * 0.15f);
+		_hurtImpulse.GenerateImpulseWithVelocity(_rightHorizontal * _hurtShakeStrength);
 	}
 }

@@ -1350,6 +1350,7 @@ MonoBehaviour:
   _shootImpulse: {fileID: 209028451}
   _hurtImpulse: {fileID: 1608692045}
   _shootShakeStrength: 0.08
+  _hurtShakeStrength: 0.15
 --- !u!1 &1170497968
 GameObject:
   m_ObjectHideFlags: 0
@@ -1642,6 +1643,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c5b50683761451687142f7f9374c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1417042560 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8606416769405753378, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+  m_PrefabInstance: {fileID: 5498808215155692448}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a84896da3898426a82c15118f2ef41b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &1417042562 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8777539214220209410, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
@@ -1804,9 +1816,7 @@ GameObject:
   - component: {fileID: 1561816115}
   - component: {fileID: 1561816117}
   - component: {fileID: 1561816116}
-  - component: {fileID: 1561816119}
-  - component: {fileID: 1561816118}
-  m_Layer: 13
+  m_Layer: 11
   m_Name: Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2035,58 +2045,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!114 &1561816118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561816114}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a27ffeebe4e5744e3a1c2376cba18d33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MeleeAttackData
-  KbStrength: 6
-  UsePlayerDirection: 1
---- !u!19719996 &1561816119
-TilemapCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561816114}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_MaximumTileChangeCount: 1000
-  m_ExtrusionFactor: 0
-  m_UseDelaunayMesh: 0
 --- !u!1 &1607998893
 GameObject:
   m_ObjectHideFlags: 0
@@ -11934,7 +11892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
   ImpulseDefinition:
     ImpulseChannel: 1
-    ImpulseShape: 1
+    ImpulseShape: 3
     CustomImpulseShape:
       serializedVersion: 2
       m_Curve: []
@@ -24602,6 +24560,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1757279208}
+    - target: {fileID: 4690165919753861781, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _health
+      value: 
+      objectReference: {fileID: 1417042560}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
