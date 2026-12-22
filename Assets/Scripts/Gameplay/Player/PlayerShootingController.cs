@@ -21,7 +21,7 @@ public class PlayerShootingController : MonoBehaviour
 	[SerializeField]
 	private Transform _verticalShootPoint;
 
-	public event Action<Vector3, float> OnShoot;
+	public event Action<Vector3, float> OnShoot; // Origin, Look Angle
 
 	private void OnEnable()
 	{
