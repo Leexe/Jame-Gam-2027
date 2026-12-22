@@ -354,6 +354,7 @@ MonoBehaviour:
   _animancerComponent: {fileID: 669417088510861104}
   _afterImages: {fileID: 6427504255401935858}
   _hurtVfx: {fileID: 570658475503264369}
+  _dashTint: {r: 0.5, g: 0.85, b: 1, a: 1}
   _doubleJumpAfterimageSettings:
     DashGradient:
       serializedVersion: 2

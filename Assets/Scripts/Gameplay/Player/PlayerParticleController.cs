@@ -47,7 +47,7 @@ public class PlayerParticleController : MonoBehaviour
 
 	private void Awake()
 	{
-		var systems = GetComponentsInChildren<ParticleSystem>(true);
+		ParticleSystem[] systems = GetComponentsInChildren<ParticleSystem>(true);
 		_mainModules = System.Array.ConvertAll(systems, system => system.main);
 	}
 
@@ -75,7 +75,7 @@ public class PlayerParticleController : MonoBehaviour
 	private void Update()
 	{
 		float simulationSpeed = TimeManager.Instance.GetTimestoppedTimeScale(0f);
-		if (simulationSpeed != _lastSimulationSpeed)
+		if (!Mathf.Approximately(simulationSpeed, _lastSimulationSpeed))
 		{
 			for (int i = 0; i < _mainModules.Length; i++)
 			{
@@ -116,8 +116,6 @@ public class PlayerParticleController : MonoBehaviour
 	private void HandleShoot()
 	{
 		_shotgunBurst.transform.localRotation = Quaternion.Euler(0f, _characterController.LookDir > 0 ? 0f : 180f, 0f);
-
-		// Restart the burst during slow motion without clearing particles from the previous shot.
 		_shotgunBurst.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 		_shotgunBurst.Play(true);
 	}

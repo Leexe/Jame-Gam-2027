@@ -42,6 +42,11 @@ public class PlayerVisualsController : MonoBehaviour
 	[SerializeField]
 	private CanvasGroup _hurtVfx;
 
+	[FoldoutGroup("Dash Settings")]
+	[SerializeField]
+	[ColorUsage(false)]
+	private Color _dashTint = new(0.5f, 0.85f, 1f);
+
 	[FoldoutGroup("After Image Settings")]
 	[SerializeField]
 	private AfterimageSettings _doubleJumpAfterimageSettings;
@@ -95,6 +100,8 @@ public class PlayerVisualsController : MonoBehaviour
 	private void OnEnable()
 	{
 		_myCharacterController.OnAirJump += StartDoubleJumpAfterimages;
+		_myCharacterController.OnDashStart += StartDashTint;
+		_myCharacterController.OnDashEnd += EndDashTint;
 		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_playerHealth.OnDeath += PlayDeathEffect;
 		_playerHealth.OnDamage += ShowDamageVfx;
@@ -117,6 +124,8 @@ public class PlayerVisualsController : MonoBehaviour
 		if (_myCharacterController)
 		{
 			_myCharacterController.OnAirJump -= StartDoubleJumpAfterimages;
+			_myCharacterController.OnDashStart -= StartDashTint;
+			_myCharacterController.OnDashEnd -= EndDashTint;
 		}
 
 		if (_playerHealth)
@@ -148,6 +157,10 @@ public class PlayerVisualsController : MonoBehaviour
 			localScale.z
 		);
 	}
+
+	private void StartDashTint() => _spriteGroup.Color = _dashTint;
+
+	private void EndDashTint() => _spriteGroup.Color = Color.white;
 
 	private void ShowDamageVfx(float _, float _2, float _3)
 	{
@@ -211,27 +224,12 @@ public class PlayerVisualsController : MonoBehaviour
 
 	private Sequence HurtSequence()
 	{
+		float fadeDuration = _playerSettings.HitStunDuration * (1 - _hurtHold) / 2;
 		return Sequence
 			.Create()
-			.Chain(
-				Tween.Custom(
-					_spriteGroup,
-					startValue: Color.white,
-					endValue: _hurtFlashColor,
-					onValueChange: (sg, val) => sg.Color = val,
-					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
-				)
-			)
+			.Chain(Tween.Custom(_spriteGroup, Color.white, _hurtFlashColor, fadeDuration, (sg, color) => sg.Color = color))
 			.ChainDelay(_playerSettings.HitStunDuration * _hurtHold)
-			.Chain(
-				Tween.Custom(
-					_spriteGroup,
-					startValue: _hurtFlashColor,
-					endValue: Color.white,
-					onValueChange: (sg, val) => sg.Color = val,
-					duration: _playerSettings.HitStunDuration * (1 - _hurtHold) / 2
-				)
-			);
+			.Chain(Tween.Custom(_spriteGroup, _hurtFlashColor, Color.white, fadeDuration, (sg, color) => sg.Color = color));
 	}
 
 	private void StartDoubleJumpAfterimages()

@@ -19,7 +19,7 @@ public class SpriteGroup : MonoBehaviour
 		set
 		{
 			_alpha = Mathf.Clamp01(value);
-			ApplyAlpha();
+			ApplyColor();
 		}
 	}
 
@@ -39,28 +39,14 @@ public class SpriteGroup : MonoBehaviour
 		{
 			_baseColor.Add(!t ? Color.white : t.color);
 		}
-		ApplyAlpha();
-	}
-
-	private void ApplyAlpha()
-	{
-		for (int i = 0; i < _sprites.Count; i++)
-		{
-			SpriteRenderer spriteRenderer = _sprites[i];
-
-			if (!spriteRenderer)
-			{
-				continue;
-			}
-
-			Color c = spriteRenderer.color;
-			c.a = _alpha * _baseColor[i].a;
-			spriteRenderer.color = c;
-		}
+		ApplyColor();
 	}
 
 	private void ApplyColor()
 	{
+		Color tint = _color;
+		tint.a *= _alpha;
+
 		for (int i = 0; i < _sprites.Count; i++)
 		{
 			SpriteRenderer spriteRenderer = _sprites[i];
@@ -70,8 +56,7 @@ public class SpriteGroup : MonoBehaviour
 				continue;
 			}
 
-			Color c = _color;
-			spriteRenderer.color = _color * _baseColor[i];
+			spriteRenderer.color = tint * _baseColor[i];
 		}
 	}
 }
