@@ -116,7 +116,7 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 		// Fetch audio preferences
 		_masterVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
 		_musicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.7f);
-		_ambientVolume = PlayerPrefs.GetFloat("AmbientVolume", 1f);
+		_ambientVolume = PlayerPrefs.GetFloat("AmbientVolume", 0.7f);
 		_gameVolume = PlayerPrefs.GetFloat("GameVolume", 0.7f);
 
 		// Apply audio preferences
