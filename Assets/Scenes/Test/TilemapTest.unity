@@ -1506,6 +1506,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c5b50683761451687142f7f9374c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1417042560 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8606416769405753378, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+  m_PrefabInstance: {fileID: 5498808215155692448}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a84896da3898426a82c15118f2ef41b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1460837435
 GameObject:
   m_ObjectHideFlags: 0
@@ -24268,22 +24279,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2699615612757076177}
     m_Modifications:
-    - target: {fileID: 910703271856014109, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: _snowPerUnit
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 910703271856014109, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: _snowBurstCount
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 910703271856014109, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: _dashLinesPerUnit
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 910703271856014109, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
-      propertyPath: _dashLineBurstCount
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 957159926869711062, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
       propertyPath: m_Name
       value: Player
@@ -24332,6 +24327,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1757279208}
+    - target: {fileID: 9112250063949843547, guid: 32f969ddd996545e8b7e0b92a32b81db, type: 3}
+      propertyPath: _health
+      value: 
+      objectReference: {fileID: 1417042560}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

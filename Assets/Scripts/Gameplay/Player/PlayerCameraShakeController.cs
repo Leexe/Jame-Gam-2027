@@ -9,6 +9,9 @@ public class PlayerCameraShakeController : MonoBehaviour
 	private MyCharacterController _movement;
 
 	[SerializeField]
+	private HealthController _health;
+
+	[SerializeField]
 	private PlayerShootingController _playerShootingController;
 
 	[SerializeField]
@@ -30,9 +33,8 @@ public class PlayerCameraShakeController : MonoBehaviour
 	private void OnEnable()
 	{
 		_playerShootingController.OnShoot += ShootShake;
+		_health.OnDamage += HurtShake;
 	}
-
-	private void OnDisable() { }
 
 	[Button]
 	private void ShootShake(Vector3 origin, float lookAngle)
@@ -41,7 +43,7 @@ public class PlayerCameraShakeController : MonoBehaviour
 	}
 
 	[Button]
-	private void HurtShake()
+	private void HurtShake(float _, float _1, float _2)
 	{
 		_hurtImpulse.GenerateImpulseWithVelocity(_rightHorizontal * _hurtShakeStrength);
 	}

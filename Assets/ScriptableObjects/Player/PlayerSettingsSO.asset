@@ -17,7 +17,7 @@ MonoBehaviour:
   _channel: {fileID: 11400000, guid: 94fab2fb22c9f401eaa683954e7fe2ce, type: 2}
   <ToggleRegeneration>k__BackingField: 1
   <BaseRegen>k__BackingField: 100
-  <RegenerationDelay>k__BackingField: 6
+  <RegenerationDelay>k__BackingField: 5
   <SpawnInvincibility>k__BackingField: 0
   <HitInvincibility>k__BackingField: 2
   <GodMode>k__BackingField: 0

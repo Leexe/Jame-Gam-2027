@@ -9454,6 +9454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _movement: {fileID: 3183807921053348774}
+  _health: {fileID: 8606416769405753378}
   _playerShootingController: {fileID: 8777539214220209410}
   _shootImpulse: {fileID: 8314074853239578749}
   _hurtImpulse: {fileID: 4983466170085585648}
