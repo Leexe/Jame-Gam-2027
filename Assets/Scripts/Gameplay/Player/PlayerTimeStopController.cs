@@ -105,19 +105,28 @@ public class PlayerTimeStopController : MonoBehaviour
 
 	private void Activate()
 	{
-		IsActive = true;
-		TimeManager.Instance.LerpTimeScale(1f - _playerSettings.SlowestTimeScale, _playerSettings.TimeFadeInDuration);
-		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timestop_Sfx);
-		OnTimeStopStart?.Invoke();
+		if (!IsActive)
+		{
+			IsActive = true;
+			TimeManager.Instance.LerpTimeScale(
+				1f - _playerSettings.SlowestTimeScale,
+				_playerSettings.TimeFadeInDuration
+			);
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timestop_Sfx);
+			OnTimeStopStart?.Invoke();
+		}
 	}
 
 	private void Deactivate()
 	{
-		IsActive = false;
-		_cooldownTimer = _playerSettings.TimeFreezeCooldown;
-		_timeFreezeRechargeDelayTimer = _playerSettings.TimeFreezeRechargeDelay;
-		TimeManager.Instance.LerpTimeScale(0f, _playerSettings.TimeFadeOutDuration);
-		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timeresume_Sfx);
-		OnTimeStopEnd?.Invoke();
+		if (IsActive)
+		{
+			IsActive = false;
+			_cooldownTimer = _playerSettings.TimeFreezeCooldown;
+			_timeFreezeRechargeDelayTimer = _playerSettings.TimeFreezeRechargeDelay;
+			TimeManager.Instance.LerpTimeScale(0f, _playerSettings.TimeFadeOutDuration);
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Timeresume_Sfx);
+			OnTimeStopEnd?.Invoke();
+		}
 	}
 }
