@@ -67,6 +67,7 @@ public class PlayerParticleController : MonoBehaviour
 		_shootingController.OnShoot += HandleShoot;
 		_playerHealth.OnDamage += ShowDamageVfx;
 		_playerHealth.OnRegen += HideDamageVfx;
+		_playerHealth.OnDeath += HideDamageVfx;
 
 		_dashVelocity = _dashLineParticles.velocityOverLifetime;
 		_lastSimulationSpeed = -1f;
@@ -82,6 +83,12 @@ public class PlayerParticleController : MonoBehaviour
 		if (_shootingController)
 		{
 			_shootingController.OnShoot -= HandleShoot;
+		}
+		if (_playerHealth)
+		{
+			_playerHealth.OnDamage -= ShowDamageVfx;
+			_playerHealth.OnRegen -= HideDamageVfx;
+			_playerHealth.OnDeath -= HideDamageVfx;
 		}
 
 		_isDashing = false;
@@ -163,11 +170,16 @@ public class PlayerParticleController : MonoBehaviour
 
 	private void ShowDamageVfx(float _, float _2, float _3)
 	{
-		_bleedParticles.Play();
+		_bleedParticles.Play(true);
 	}
 
 	private void HideDamageVfx(float _, float _2, float _3)
 	{
-		_bleedParticles.Stop();
+		HideDamageVfx();
+	}
+
+	private void HideDamageVfx()
+	{
+		_bleedParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 	}
 }
