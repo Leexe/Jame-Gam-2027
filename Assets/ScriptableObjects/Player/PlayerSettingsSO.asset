@@ -51,7 +51,7 @@ MonoBehaviour:
   FireRate: 1
   FireDelay: 0.01
   FireBuffer: 0.1
-  FireKnockback: 8
+  FireKnockback: 20
   FireVelocityMult: {x: 1, y: 1}
   ShootingGravityMult: 0.1
   TimeFadeInDuration: 0.1

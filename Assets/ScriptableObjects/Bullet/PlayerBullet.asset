@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletSO
   _mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
   _material: {fileID: 2100000, guid: f29a3f5dde1754a7c8bb584e9952200e, type: 2}
-  _hitboxRadius: 0.2
+  _hitboxRadius: 0.1
   _damage: 1
   _knockback: 10
   _slowedTimeScale: 0
-  _visualScale: 0.7
+  _visualScale: 0.35

@@ -12,6 +12,9 @@ public class PlayerParticleController : MonoBehaviour
 	[SerializeField]
 	private ParticleSystem _dashLineParticles;
 
+	[SerializeField]
+	private ParticleSystem _shotgunBurst;
+
 	[Header("Emission")]
 	[SerializeField]
 	[Tooltip("Initial burst count on dash start")]
@@ -33,8 +36,7 @@ public class PlayerParticleController : MonoBehaviour
 	[SerializeField]
 	private Vector2 _dashLineSpeedRange = new(4f, 8f);
 
-	private ParticleSystem.MainModule _snowMain;
-	private ParticleSystem.MainModule _dashMain;
+	private ParticleSystem.MainModule[] _mainModules;
 	private ParticleSystem.VelocityOverLifetimeModule _dashVelocity;
 	private float _lastSimulationSpeed;
 
@@ -43,13 +45,18 @@ public class PlayerParticleController : MonoBehaviour
 	private float _snowDistanceAccum;
 	private float _dashLineDistanceAccum;
 
+	private void Awake()
+	{
+		var systems = GetComponentsInChildren<ParticleSystem>(true);
+		_mainModules = System.Array.ConvertAll(systems, system => system.main);
+	}
+
 	private void OnEnable()
 	{
 		_characterController.OnDashStart += HandleDashStart;
 		_characterController.OnDashEnd += HandleDashEnd;
+		_characterController.OnShoot += HandleShoot;
 
-		_snowMain = _snowParticles.main;
-		_dashMain = _dashLineParticles.main;
 		_dashVelocity = _dashLineParticles.velocityOverLifetime;
 		_lastSimulationSpeed = -1f;
 	}
@@ -60,6 +67,7 @@ public class PlayerParticleController : MonoBehaviour
 		{
 			_characterController.OnDashStart -= HandleDashStart;
 			_characterController.OnDashEnd -= HandleDashEnd;
+			_characterController.OnShoot -= HandleShoot;
 		}
 		_isDashing = false;
 	}
@@ -69,8 +77,10 @@ public class PlayerParticleController : MonoBehaviour
 		float simulationSpeed = TimeManager.Instance.GetTimestoppedTimeScale(0f);
 		if (simulationSpeed != _lastSimulationSpeed)
 		{
-			_snowMain.simulationSpeed = simulationSpeed;
-			_dashMain.simulationSpeed = simulationSpeed;
+			for (int i = 0; i < _mainModules.Length; i++)
+			{
+				_mainModules[i].simulationSpeed = simulationSpeed;
+			}
 			_lastSimulationSpeed = simulationSpeed;
 		}
 
@@ -101,6 +111,15 @@ public class PlayerParticleController : MonoBehaviour
 			ps.Emit(count);
 			accumulator -= count;
 		}
+	}
+
+	private void HandleShoot()
+	{
+		_shotgunBurst.transform.localRotation = Quaternion.Euler(0f, _characterController.LookDir > 0 ? 0f : 180f, 0f);
+
+		// Restart the burst during slow motion without clearing particles from the previous shot.
+		_shotgunBurst.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+		_shotgunBurst.Play(true);
 	}
 
 	private void HandleDashStart()
