@@ -149,8 +149,14 @@ public class TimeStopMeterUI : MonoBehaviour
 
 	private void FadeTo(float targetAlpha, float duration)
 	{
-		_isVisible = targetAlpha > 0f;
 		_fadeTween.Stop();
+		_isVisible = targetAlpha > 0f;
+
+		if (Mathf.Approximately(targetAlpha, _timeMeterCanvasGroup.alpha))
+		{
+			return;
+		}
+
 		_fadeTween = Tween.Alpha(_timeMeterCanvasGroup, targetAlpha, duration);
 	}
 
