@@ -5688,8 +5688,8 @@ MonoBehaviour:
   _shotgunBurst: {fileID: 970991992}
   _snowBurstCount: 8
   _dashLineBurstCount: 8
-  _snowPerUnit: 4
-  _dashLinesPerUnit: 4
+  _snowPerUnit: 2
+  _dashLinesPerUnit: 2
   _dashLineSpeedRange: {x: 4, y: 8}
 --- !u!1 &2638890750616704997
 GameObject:
