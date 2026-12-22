@@ -10,6 +10,9 @@ public class PlayerParticleController : MonoBehaviour
 	private PlayerShootingController _shootingController;
 
 	[SerializeField]
+	private HealthController _playerHealth;
+
+	[SerializeField]
 	private ParticleSystem _snowParticles;
 
 	[SerializeField]
@@ -17,6 +20,9 @@ public class PlayerParticleController : MonoBehaviour
 
 	[SerializeField]
 	private ParticleSystem _shotgunBurst;
+
+	[SerializeField]
+	private ParticleSystem _bleedParticles;
 
 	[Header("Emission")]
 	[SerializeField]
@@ -59,6 +65,8 @@ public class PlayerParticleController : MonoBehaviour
 		_characterController.OnDashStart += HandleDashStart;
 		_characterController.OnDashEnd += HandleDashEnd;
 		_shootingController.OnShoot += HandleShoot;
+		_playerHealth.OnDamage += ShowDamageVfx;
+		_playerHealth.OnRegen += HideDamageVfx;
 
 		_dashVelocity = _dashLineParticles.velocityOverLifetime;
 		_lastSimulationSpeed = -1f;
@@ -151,5 +159,15 @@ public class PlayerParticleController : MonoBehaviour
 	private void HandleDashEnd()
 	{
 		_isDashing = false;
+	}
+
+	private void ShowDamageVfx(float _, float _2, float _3)
+	{
+		_bleedParticles.Play();
+	}
+
+	private void HideDamageVfx(float _, float _2, float _3)
+	{
+		_bleedParticles.Stop();
 	}
 }
