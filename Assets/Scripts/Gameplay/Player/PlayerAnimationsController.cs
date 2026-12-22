@@ -1,3 +1,4 @@
+using System;
 using Animancer;
 using Player;
 using Sirenix.OdinInspector;
@@ -96,6 +97,8 @@ public class PlayerAnimationsController : MonoBehaviour
 	private bool _hasDied;
 	private float _deathHurtTimer;
 
+	public event Action OnDeathExplosion;
+
 	private void Awake()
 	{
 		_lowerLayer = _animancerComponent.Layers[0];
@@ -141,8 +144,13 @@ public class PlayerAnimationsController : MonoBehaviour
 				return;
 			}
 
-			_lowerLayer.Play(_lowerDeath);
-			_upperLayer.Play(_upperDeath);
+			if (_upperLayer.CurrentState?.Clip != _upperDeath)
+			{
+				_lowerLayer.Play(_lowerDeath);
+				_upperLayer.Play(_upperDeath);
+				OnDeathExplosion?.Invoke();
+			}
+
 			return;
 		}
 

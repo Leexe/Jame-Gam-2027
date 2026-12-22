@@ -15,12 +15,13 @@ public class PlayerCameraShakeController : MonoBehaviour
 	private PlayerShootingController _playerShootingController;
 
 	[SerializeField]
+	private PlayerAnimationsController _playerAnimationsController;
+
+	[SerializeField]
 	private CinemachineImpulseSource _shootImpulse;
 
 	[SerializeField]
 	private CinemachineImpulseSource _hurtImpulse;
-
-	private Vector3 _rightHorizontal = new(1, 0, 0);
 
 	[Header("Settings")]
 	[SerializeField]
@@ -29,13 +30,32 @@ public class PlayerCameraShakeController : MonoBehaviour
 	[SerializeField]
 	private float _hurtShakeStrength = 0.15f;
 
-	[Title("Debugging")]
 	private void OnEnable()
 	{
 		_playerShootingController.OnShoot += ShootShake;
-		_health.OnDamage += HurtShake;
+		_health.OnDamage += HandleDamage;
+		_playerAnimationsController.OnDeathExplosion += HurtShake;
 	}
 
+	private void OnDisable()
+	{
+		if (_playerShootingController)
+		{
+			_playerShootingController.OnShoot -= ShootShake;
+		}
+		if (_health)
+		{
+			_health.OnDamage -= HandleDamage;
+		}
+		if (_playerAnimationsController)
+		{
+			_playerAnimationsController.OnDeathExplosion -= HurtShake;
+		}
+	}
+
+	private void HandleDamage(float _, float _1, float _2) => HurtShake();
+
+	[Title("Debugging")]
 	[Button]
 	private void ShootShake(Vector3 origin, float lookAngle)
 	{
@@ -43,8 +63,8 @@ public class PlayerCameraShakeController : MonoBehaviour
 	}
 
 	[Button]
-	private void HurtShake(float _, float _1, float _2)
+	private void HurtShake()
 	{
-		_hurtImpulse.GenerateImpulseWithVelocity(_rightHorizontal * _hurtShakeStrength);
+		_hurtImpulse.GenerateImpulseWithVelocity(Vector3.right * _hurtShakeStrength);
 	}
 }
