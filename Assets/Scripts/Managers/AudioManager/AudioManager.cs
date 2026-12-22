@@ -352,7 +352,10 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 	/// <param name="sound">The FMOD event reference of the sound</param>
 	public void PlayOneShot(EventReference sound)
 	{
-		RuntimeManager.PlayOneShot(sound);
+		if (!sound.IsNull)
+		{
+			RuntimeManager.PlayOneShot(sound);
+		}
 	}
 
 	/// <summary>
@@ -609,6 +612,7 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 		PlayerPrefs.SetFloat("MusicVolume", _musicVolume);
 		PlayerPrefs.SetFloat("AmbientVolume", _ambientVolume);
 		PlayerPrefs.SetFloat("GameVolume", _gameVolume);
+		PlayerPrefs.Save();
 	}
 
 	public float GetVolume(AudioBusType type)
@@ -625,43 +629,34 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 
 	public void SetVolume(AudioBusType type, float volume)
 	{
-		float clampedVolume = Mathf.Clamp(volume, 0f, 1f);
-		clampedVolume = _startedVisualization ? Mathf.Max(Mathf.Clamp(volume, 0f, 1f), MinVcaVolume) : clampedVolume;
-
+		float clampedVolume = Mathf.Clamp01(volume);
+		VCA vca;
 		switch (type)
 		{
 			case AudioBusType.Master:
 				_masterVolume = clampedVolume;
-				if (_masterVca.isValid())
-				{
-					_masterVca.setVolume(clampedVolume);
-				}
-
+				vca = _masterVca;
 				break;
 			case AudioBusType.Music:
 				_musicVolume = clampedVolume;
-				if (_musicVca.isValid())
-				{
-					_musicVca.setVolume(clampedVolume);
-				}
-
+				vca = _musicVca;
 				break;
 			case AudioBusType.Ambience:
 				_ambientVolume = clampedVolume;
-				if (_ambientVca.isValid())
-				{
-					_ambientVca.setVolume(clampedVolume);
-				}
-
+				vca = _ambientVca;
 				break;
 			case AudioBusType.Game:
 				_gameVolume = clampedVolume;
-				if (_gameVca.isValid())
-				{
-					_gameVca.setVolume(clampedVolume);
-				}
-
+				vca = _gameVca;
 				break;
+			default:
+				return;
+		}
+
+		// Keep the visualizer's minimum gain out of the saved slider value.
+		if (vca.isValid())
+		{
+			vca.setVolume(_startedVisualization ? Mathf.Max(clampedVolume, MinVcaVolume) : clampedVolume);
 		}
 	}
 
@@ -685,6 +680,7 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 		}
 
 		_fftWindowSize = windowSize;
+		_startedVisualization = true;
 
 		// Set each volume level to be non-zero to prevent FMOD from optimizing the bus out
 		foreach (AudioBusType busType in Enum.GetValues(typeof(AudioBusType)))
@@ -694,7 +690,6 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 		}
 
 		_spectrumData = new float[windowSize];
-		_startedVisualization = true;
 	}
 
 	private IEnumerator InitializeDSPForBus(AudioBusType busType)

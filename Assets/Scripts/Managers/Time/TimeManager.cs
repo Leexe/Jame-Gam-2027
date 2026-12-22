@@ -6,7 +6,7 @@ public class TimeManager : MonoSingleton<TimeManager>
 	// Time.timeScale should not be modified by gameplay elements.
 	// it is affected by pausing and debugTimeScale ONLY.
 
-	private bool _isPaused = false;
+	public bool IsPaused { get; private set; }
 	private float _debugTimeScale = 1f;
 
 	[HideInInspector]
@@ -34,14 +34,14 @@ public class TimeManager : MonoSingleton<TimeManager>
 	{
 		_timeTween.Stop();
 		TimestopStrength = 0f;
-		_isPaused = false;
+		IsPaused = false;
 	}
 
 	// timescale setters
 
-	public void SetPaused(bool v)
+	public void SetPaused(bool paused)
 	{
-		_isPaused = v;
+		IsPaused = paused;
 		UpdateTimeScale();
 	}
 
@@ -71,6 +71,6 @@ public class TimeManager : MonoSingleton<TimeManager>
 
 	private void UpdateTimeScale()
 	{
-		Time.timeScale = _isPaused ? 0f : _debugTimeScale;
+		Time.timeScale = IsPaused ? 0f : _debugTimeScale;
 	}
 }

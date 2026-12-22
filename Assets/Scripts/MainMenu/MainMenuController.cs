@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField]
+	[SerializeField]
 	private string _startLevelSceneName;
 
 	[SerializeField]
@@ -14,7 +15,7 @@ public class MainMenuController : MonoBehaviour
 		_startButton.onClick.AddListener(StartGame);
 	}
 
-    private void OnDisable()
+	private void OnDisable()
 	{
 		_startButton.onClick.RemoveListener(StartGame);
 	}
