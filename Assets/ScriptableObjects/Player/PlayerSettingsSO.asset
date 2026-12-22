@@ -36,7 +36,7 @@ MonoBehaviour:
   DashStun: 0.05
   MaxAirJumps: 1
   JumpPower: 8
-  AirJumpPowerMult: 1.3
+  AirJumpPowerMult: 1.45
   MaxFallSpeed: 15
   CoyoteTime: 0.2
   JumpCooldown: 0.12
