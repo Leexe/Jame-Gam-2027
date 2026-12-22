@@ -12,7 +12,11 @@ public class PlayerMeleeAttackHandler : MonoBehaviour
 		{
 			if (c.TryGetComponent(out MeleeAttackData d))
 			{
-				Player.TakeHit(d.KbDirection, d.KbStrength);
+				Vector2 kbDirection = d.UsePlayerDirection
+					? Vector2.right * -Mathf.Sign(Player.PlayerMovement.Rb.linearVelocityX)
+					: d.KbDirection;
+
+				Player.TakeHit(kbDirection, d.KbStrength);
 			}
 		}
 	}
