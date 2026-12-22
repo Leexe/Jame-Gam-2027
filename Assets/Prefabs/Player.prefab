@@ -2953,7 +2953,7 @@ MonoBehaviour:
     GradientSpeed: 4
   _hurtFadeInDuration: 0.25
   _hurtFadeOutDuration: 0.5
-  _pulseRange: {x: 0.7, y: 1}
+  _pulseRange: {x: 0.6, y: 0.85}
   _pulsePeriod: 0.5
   _hurtFlashColor: {r: 1, g: 0, b: 0, a: 1}
   _hurtHold: 0.25
