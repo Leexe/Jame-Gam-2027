@@ -122,7 +122,7 @@ public partial class MyCharacterController
 				OnShoot?.Invoke();
 				Vector2 relVel = _rb.linearVelocity - PlatformVelocity;
 				SetHorSpeed(
-					PlatformVelocity.x + (relVel.x * PlayerSettings.FireVelocityMult.x) + (-LookDir * PlayerSettings.FireKnockback)
+					PlatformVelocity.x + (relVel.x * PlayerSettings.FireVelocityMult.x) - (AimDirection.x * PlayerSettings.FireKnockback)
 				);
 				SetVertSpeed(PlatformVelocity.y + (relVel.y * PlayerSettings.FireVelocityMult.y));
 				_fireRateCounter = 1f / PlayerSettings.FireRate;

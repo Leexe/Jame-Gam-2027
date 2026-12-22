@@ -63,7 +63,23 @@ public class PlayerAnimationsController : MonoBehaviour
 
 	[FoldoutGroup("Upper Body Animations")]
 	[SerializeField]
+	private AnimationClip _upperAimDiagonal;
+
+	[FoldoutGroup("Upper Body Animations")]
+	[SerializeField]
+	private AnimationClip _upperAimUp;
+
+	[FoldoutGroup("Upper Body Animations")]
+	[SerializeField]
 	private AnimationClip _upperShoot;
+
+	[FoldoutGroup("Upper Body Animations")]
+	[SerializeField]
+	private AnimationClip _upperShootDiagonal;
+
+	[FoldoutGroup("Upper Body Animations")]
+	[SerializeField]
+	private AnimationClip _upperShootUp;
 
 	[FoldoutGroup("Upper Body Animations")]
 	[SerializeField]
@@ -76,6 +92,7 @@ public class PlayerAnimationsController : MonoBehaviour
 
 	private AnimancerLayer _lowerLayer;
 	private AnimancerLayer _upperLayer;
+	private AnimancerState _shootState;
 	private bool _hasDied;
 	private float _deathHurtTimer;
 
@@ -83,6 +100,20 @@ public class PlayerAnimationsController : MonoBehaviour
 	{
 		_lowerLayer = _animancerComponent.Layers[0];
 		_upperLayer = _animancerComponent.Layers[1];
+	}
+
+	private void OnEnable()
+	{
+		_characterController.OnShoot += PlayShot;
+	}
+
+	private void OnDisable()
+	{
+		if (_characterController)
+		{
+			_characterController.OnShoot -= PlayShot;
+		}
+		_shootState = null;
 	}
 
 	private void Update()
@@ -131,17 +162,45 @@ public class PlayerAnimationsController : MonoBehaviour
 			_ => _lowerIdle,
 		};
 
-		AnimationClip upperClip = state switch
+		_lowerLayer.Play(lowerClip);
+
+		if (state is MovementStates.GroundDash or MovementStates.AirDash)
 		{
-			MovementStates.Running => _upperRun,
-			MovementStates.InAir or MovementStates.GroundJump or MovementStates.AirJump => _upperJump,
-			MovementStates.GroundDash or MovementStates.AirDash => _upperDash,
-			MovementStates.Stunned => _upperHurt,
-			MovementStates.ShootPrep or MovementStates.Shoot => _upperShoot,
+			_upperLayer.Play(_upperDash);
+			return;
+		}
+
+		if (state == MovementStates.Stunned)
+		{
+			_upperLayer.Play(_upperHurt);
+			return;
+		}
+
+		if (_shootState != null && _upperLayer.CurrentState == _shootState && _shootState.NormalizedTime < 1f)
+		{
+			return;
+		}
+
+		AnimationClip upperClip = _characterController.CurrentAim switch
+		{
+			AimPose.Vertical => _upperAimUp,
+			AimPose.Diagonal => _upperAimDiagonal,
+			_ when state == MovementStates.Running => _upperRun,
+			_ when state is MovementStates.InAir or MovementStates.GroundJump or MovementStates.AirJump => _upperJump,
 			_ => _upperIdle,
 		};
-
-		_lowerLayer.Play(lowerClip);
 		_upperLayer.Play(upperClip);
+	}
+
+	private void PlayShot()
+	{
+		AnimationClip clip = _characterController.CurrentAim switch
+		{
+			AimPose.Vertical => _upperShootUp,
+			AimPose.Diagonal => _upperShootDiagonal,
+			_ => _upperShoot,
+		};
+		_shootState = _upperLayer.Play(clip);
+		_shootState.Time = 0f;
 	}
 }

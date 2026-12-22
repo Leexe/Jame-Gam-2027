@@ -79,7 +79,15 @@ public partial class MyCharacterController : MonoBehaviour
 		_fireRateCounter <= 0
 		&& _fireBufferCounter > 0
 		&& MovementState is not (MovementStates.Stunned or MovementStates.ShootPrep);
-	public Vector2 AimDirection => _movementInput.y > 0f ? _movementInput.normalized : new Vector2(LookDir, 0f);
+
+	public AimPose CurrentAim { get; private set; }
+	public Vector2 AimDirection =>
+		CurrentAim switch
+		{
+			AimPose.Vertical => Vector2.up,
+			AimPose.Diagonal => new Vector2(LookDir, 1f).normalized,
+			_ => new Vector2(LookDir, 0f),
+		};
 
 	// Events
 	public Action OnAirJump;
@@ -295,9 +303,20 @@ public partial class MyCharacterController : MonoBehaviour
 			return;
 		}
 
-		if (HorizontalMovement != 0f)
+		// Handle Shooting Direction
+		if (MovementState is not (MovementStates.ShootPrep or MovementStates.Shoot))
 		{
-			_isLookingRight = HorizontalMovement > 0f;
+			if (movement.x != 0f)
+			{
+				_isLookingRight = movement.x > 0f;
+			}
+
+			CurrentAim = movement switch
+			{
+				{ y: <= 0f } => AimPose.Horizontal,
+				{ x: 0f } => AimPose.Vertical,
+				_ => AimPose.Diagonal,
+			};
 		}
 
 		// Try to drop through platforms

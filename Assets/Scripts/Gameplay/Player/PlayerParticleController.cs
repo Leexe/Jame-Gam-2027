@@ -7,6 +7,9 @@ public class PlayerParticleController : MonoBehaviour
 	private MyCharacterController _characterController;
 
 	[SerializeField]
+	private PlayerShootingController _shootingController;
+
+	[SerializeField]
 	private ParticleSystem _snowParticles;
 
 	[SerializeField]
@@ -55,7 +58,7 @@ public class PlayerParticleController : MonoBehaviour
 	{
 		_characterController.OnDashStart += HandleDashStart;
 		_characterController.OnDashEnd += HandleDashEnd;
-		_characterController.OnShoot += HandleShoot;
+		_shootingController.OnShoot += HandleShoot;
 
 		_dashVelocity = _dashLineParticles.velocityOverLifetime;
 		_lastSimulationSpeed = -1f;
@@ -67,8 +70,12 @@ public class PlayerParticleController : MonoBehaviour
 		{
 			_characterController.OnDashStart -= HandleDashStart;
 			_characterController.OnDashEnd -= HandleDashEnd;
-			_characterController.OnShoot -= HandleShoot;
 		}
+		if (_shootingController)
+		{
+			_shootingController.OnShoot -= HandleShoot;
+		}
+
 		_isDashing = false;
 	}
 
@@ -113,10 +120,10 @@ public class PlayerParticleController : MonoBehaviour
 		}
 	}
 
-	private void HandleShoot()
+	private void HandleShoot(Vector3 origin, float angle)
 	{
-		_shotgunBurst.transform.localRotation = Quaternion.Euler(0f, _characterController.LookDir > 0 ? 0f : 180f, 0f);
 		_shotgunBurst.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+		_shotgunBurst.transform.SetPositionAndRotation(origin, Quaternion.Euler(0f, 0f, angle));
 		_shotgunBurst.Play(true);
 	}
 

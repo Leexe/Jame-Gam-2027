@@ -1,4 +1,5 @@
 using System;
+using Player;
 using UnityEngine;
 
 public class PlayerShootingController : MonoBehaviour
@@ -6,6 +7,9 @@ public class PlayerShootingController : MonoBehaviour
 	[Header("References")]
 	[SerializeField]
 	private MyCharacterController _movement;
+
+	[SerializeField]
+	private PlayerSettingsSO _playerSettings;
 
 	[Header("Shoot Points")]
 	[SerializeField]
@@ -17,11 +21,7 @@ public class PlayerShootingController : MonoBehaviour
 	[SerializeField]
 	private Transform _verticalShootPoint;
 
-	[SerializeField]
-	private PlayerSettingsSO _playerSettings;
-
-	// Events
-	public Action OnShoot;
+	public event Action<Vector3, float> OnShoot;
 
 	private void OnEnable()
 	{
@@ -38,32 +38,25 @@ public class PlayerShootingController : MonoBehaviour
 
 	private void Shoot()
 	{
+		Transform shootPoint = _movement.CurrentAim switch
+		{
+			AimPose.Vertical => _verticalShootPoint,
+			AimPose.Diagonal => _diagonalShootPoint,
+			_ => _horizontalShootPoint,
+		};
+		Vector3 origin = shootPoint.position;
 		Vector2 aim = _movement.AimDirection;
 		float lookAngle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
-		Transform fireAngle;
-
-		if (aim.y <= 0f)
-		{
-			fireAngle = _horizontalShootPoint;
-		}
-		else if (Mathf.Abs(aim.x) > 0f)
-		{
-			fireAngle = _diagonalShootPoint;
-		}
-		else
-		{
-			fireAngle = _verticalShootPoint;
-		}
 
 		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Gunshot_Sfx);
 		BulletManager.Instance.FireAttack(
 			_playerSettings.AttackSO,
-			fireAngle.position,
+			origin,
 			rotation: 0f,
 			team: BulletTeam.Player,
 			speedOverride: _playerSettings.AttackSO.BaseSpeed,
 			directionOverride: lookAngle
 		);
-		OnShoot?.Invoke();
+		OnShoot?.Invoke(origin, lookAngle);
 	}
 }

@@ -2915,10 +2915,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShootingController
   _movement: {fileID: 3183807921053348774}
+  _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   _horizontalShootPoint: {fileID: 3016211090513806341}
   _diagonalShootPoint: {fileID: 5730742370400489414}
   _verticalShootPoint: {fileID: 2323570777006669553}
-  _playerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
 --- !u!114 &4690165919753861781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5595,6 +5595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _characterController: {fileID: 3183807921053348774}
+  _shootingController: {fileID: 8777539214220209410}
   _snowParticles: {fileID: 8768557312231633224}
   _dashLineParticles: {fileID: 5968166779176793872}
   _shotgunBurst: {fileID: 970991992}
@@ -9227,6 +9228,10 @@ MonoBehaviour:
   _upperJump: {fileID: 7400000, guid: b69ba554f018042b28625cd35c3f7903, type: 2}
   _upperDash: {fileID: 7400000, guid: caf282629bcc5480da0d44efba111083, type: 2}
   _upperHurt: {fileID: 7400000, guid: 6449d12ed98874a5ab6d784417784236, type: 2}
+  _upperAimDiagonal: {fileID: 7400000, guid: 01bf134b1d29b47aea316b007b3b9e56, type: 2}
+  _upperAimUp: {fileID: 7400000, guid: 7e63ceac8224c4c14b42fd2aa0ee0d73, type: 2}
   _upperShoot: {fileID: 7400000, guid: ee02d9b4c5e0b41d29917aaf6cf26a42, type: 2}
+  _upperShootDiagonal: {fileID: 7400000, guid: fff1999b0d3724f30b865a899e6aa640, type: 2}
+  _upperShootUp: {fileID: 7400000, guid: f7dd6f6ee11784f72980e927a700c033, type: 2}
   _upperDeath: {fileID: 7400000, guid: 4ae844efb23cc4f9597cb7f46a62542d, type: 2}
   _deathHurtDuration: 0.7
