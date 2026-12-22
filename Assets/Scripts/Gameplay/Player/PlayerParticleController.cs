@@ -35,7 +35,8 @@ public class PlayerParticleController : MonoBehaviour
 
 	private ParticleSystem.MainModule _snowMain;
 	private ParticleSystem.MainModule _dashMain;
-	private ParticleSystem.VelocityOverLifetimeModule _dashVel;
+	private ParticleSystem.VelocityOverLifetimeModule _dashVelocity;
+	private float _lastSimulationSpeed;
 
 	private bool _isDashing;
 	private Vector2 _lastPosition;
@@ -46,14 +47,11 @@ public class PlayerParticleController : MonoBehaviour
 	{
 		_characterController.OnDashStart += HandleDashStart;
 		_characterController.OnDashEnd += HandleDashEnd;
+
 		_snowMain = _snowParticles.main;
 		_dashMain = _dashLineParticles.main;
-		_dashVel = _dashLineParticles.velocityOverLifetime;
-
-		var snowEmission = _snowParticles.emission;
-		snowEmission.enabled = false;
-		var dashEmission = _dashLineParticles.emission;
-		dashEmission.enabled = false;
+		_dashVelocity = _dashLineParticles.velocityOverLifetime;
+		_lastSimulationSpeed = -1f;
 	}
 
 	private void OnDisable()
@@ -68,10 +66,13 @@ public class PlayerParticleController : MonoBehaviour
 
 	private void Update()
 	{
-		float simSpeed = TimeManager.Instance.GetTimestoppedTimeScale(0f);
-
-		_snowMain.simulationSpeed = simSpeed;
-		_dashMain.simulationSpeed = simSpeed;
+		float simulationSpeed = TimeManager.Instance.GetTimestoppedTimeScale(0f);
+		if (simulationSpeed != _lastSimulationSpeed)
+		{
+			_snowMain.simulationSpeed = simulationSpeed;
+			_dashMain.simulationSpeed = simulationSpeed;
+			_lastSimulationSpeed = simulationSpeed;
+		}
 
 		if (!_isDashing)
 		{
@@ -104,13 +105,8 @@ public class PlayerParticleController : MonoBehaviour
 
 	private void HandleDashStart()
 	{
-		_dashVel.enabled = true;
-		_dashVel.space = ParticleSystemSimulationSpace.World;
-
 		float dir = -_characterController.LookDir;
-		_dashVel.x = new ParticleSystem.MinMaxCurve(dir * _dashLineSpeedRange.x, dir * _dashLineSpeedRange.y);
-		_dashVel.y = new ParticleSystem.MinMaxCurve(0f, 0f);
-		_dashVel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+		_dashVelocity.x = new ParticleSystem.MinMaxCurve(dir * _dashLineSpeedRange.x, dir * _dashLineSpeedRange.y);
 
 		_isDashing = true;
 		_lastPosition = _characterController.transform.position;
