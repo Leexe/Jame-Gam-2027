@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Animancer;
 using PrimeTween;
 using UnityEngine;
@@ -7,11 +8,9 @@ public partial class BossEnemy : EnemyBase
 {
 	[Header("References")]
 	public AnimancerComponent Animancer;
-	public BulletShooter BulletShooter;
+	public BulletShooter[] BulletShooters = new BulletShooter[0];
 
 	[Header("Movement")]
-	public Vector2 PreferredDistance = new(0f, 10000f); // enemy will move so horz distance is within this range
-	public float PreferredDistanceBuffer = 2f; // enemy won't start moving until this distance outside of preferredDistance
 	public float MoveSpeed = 3f;
 	public LayerMask WallLayerMask;
 	public bool AlwaysFacePlayer = false;
@@ -30,6 +29,7 @@ public partial class BossEnemy : EnemyBase
 	//
 
 	private float _attackTimer;
+	private readonly List<Attack> _previousAttacks = new();
 
 	private AnimancerState _currentAnimationState;
 	private Sequence _deathSequence;
@@ -92,28 +92,10 @@ public partial class BossEnemy : EnemyBase
 			// do nothing...
 		}
 
-		AdjustGoalVelForWalls();
-
-		// handle active state animation after goalvel adjustment
-		// if (CurrentState == State.Active)
-		// {
-		// 	AnimationClip targetClip = _goalHVel != 0f ? WalkingAnim : IdleAnim;
-		// 	if (_currentAnimationState == null || _currentAnimationState.Clip != targetClip)
-		// 	{
-		// 		PlayAnim(targetClip);
-		// 	}
-		// 	if (!AlwaysFacePlayer && _goalHVel != 0f)
-		// 	{
-		// 		Face(Mathf.Sign(_goalHVel));
-		// 	}
-		// }
-
 		if (_currentAnimationState != null)
 		{
 			_currentAnimationState.Speed = CurrentTimeScale;
 		}
-
-		Move(fixedDt);
 	}
 
 	protected override void OnAlert()
@@ -129,10 +111,6 @@ public partial class BossEnemy : EnemyBase
 		_currentAnimationState = Animancer.Play(clip);
 	}
 
-	private void AdjustGoalVelForWalls() { }
-
-	private void Move(float fixedDt) { }
-
 	private bool PickRandomAttack(out Attack attack)
 	{
 		attack = default;
@@ -143,19 +121,30 @@ public partial class BossEnemy : EnemyBase
 
 		for (int i = 0; i < attacks.Length; i++)
 		{
-			if (WithinHorzRange(attacks[i].RequiredDistance))
+			int lastUsedAt = _previousAttacks.IndexOf(attacks[i]);
+			Debug.Log(lastUsedAt);
+			if (lastUsedAt == -1 || lastUsedAt >= attacks[i].RepeatAfter)
 			{
-				numValidAttacks += 1;
-				if (UnityEngine.Random.value * numValidAttacks <= 1f)
-				{
-					attackIdx = i;
-				}
+				// if (WithinHorzRange(attacks[i].RequiredDistance))
+				// {
+					numValidAttacks += 1;
+					if (UnityEngine.Random.value * numValidAttacks <= 1f)
+					{
+						attackIdx = i;
+					}
+				// }
 			}
 		}
 
 		if (attackIdx != -1)
 		{
 			attack = attacks[attackIdx];
+
+			_previousAttacks.Insert(0, attack);
+			if (_previousAttacks.Count > 20)
+			{
+				_previousAttacks.RemoveAt(_previousAttacks.Count - 1);
+			}
 		}
 
 		return attackIdx != -1;
@@ -173,17 +162,18 @@ public partial class BossEnemy : EnemyBase
 			return;
 		}
 
-		if (BulletShooter != null)
-		{
-			BulletShooter.StopShooting();
-		}
-
 		// deal knockback
 		Health.TakeDamage(b.Damage, false);
 		if (Health.IsDead)
 		{
 			PlayAnim(DeathAnim);
 			ChangeState(State.Dead);
+
+			// stop bullets
+			foreach (BulletShooter bs in BulletShooters)
+			{
+				bs.StopShooting();
+			}
 
 			// delay so the enemy gets hit by every shotgun shot, even though
 			// only like one of them was needed to kill the guy
@@ -205,11 +195,12 @@ public partial class BossEnemy : EnemyBase
 	}
 
 	[Serializable]
-	public struct Attack
+	public class Attack
 	{
 		public AnimationClip Anim;
-		public Vector2 RequiredDistance;
 		public bool FacePlayer;
+		[Tooltip("How many other attacks must happen before this attack can appear again")]
+		public int RepeatAfter = 1;
 		public float RecoveryTime;
 	}
 }

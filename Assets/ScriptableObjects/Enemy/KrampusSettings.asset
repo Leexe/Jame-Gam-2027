@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd4087461044278c9277c149f57be3, type: 3}
+  m_Name: KrampusSettings
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemySettingsSO
+  <MaxHealth>k__BackingField: 150
+  <EnableEventChannel>k__BackingField: 0
+  _channel: {fileID: 0}
+  <ToggleRegeneration>k__BackingField: 0
+  <BaseRegen>k__BackingField: 1
+  <RegenerationDelay>k__BackingField: 0
+  <SpawnInvincibility>k__BackingField: 0
+  <HitInvincibility>k__BackingField: 0
+  <GodMode>k__BackingField: 0

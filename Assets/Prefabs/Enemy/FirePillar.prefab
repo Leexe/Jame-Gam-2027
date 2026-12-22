@@ -178,6 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60843130b31294de59c319d5c5ccee0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirePillar
+  SlowedScale: 0
   SpriteRenderer: {fileID: 4418752780906746321}
   Animancer: {fileID: 277806544632281467}
   PillarClip: {fileID: 7400000, guid: f5daee56c82204786abc37a7aa2aad44, type: 2}
@@ -240,3 +241,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttackData
   KbStrength: 3
+  UsePlayerDirection: 1

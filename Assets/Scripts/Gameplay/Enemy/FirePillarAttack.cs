@@ -27,8 +27,9 @@ public class FirePillarAttack : MonoBehaviour
         int actualPillarCount = PillarCount;
 
         // forward raycast
+        Vector2 castStart = (Vector2)transform.position + (Vector2.up * GroundCastOffset);
         float castDist = (PillarSpacing * (PillarCount - 1)) + StartDistance;
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, castDist, TerrainLayerMask);
+        RaycastHit2D hit = Physics2D.Raycast(castStart, dir, castDist, TerrainLayerMask);
         if (hit)
         {
             actualPillarCount = Mathf.Max(0, 1 + Mathf.FloorToInt((hit.distance - StartDistance) / PillarSpacing));
@@ -42,14 +43,16 @@ public class FirePillarAttack : MonoBehaviour
 
             if (groundHit)
             {
-                FirePillar go = Instantiate(FirePillarPrefab, transform);
+                FirePillar go = Instantiate(FirePillarPrefab, null);
+                // set afterwards so attack gameobject's transform doesn't apply
+                go.transform.SetParent(transform);
                 
                 // fancy editor shenanigans
                 go.hideFlags = Application.isEditor ? HideFlags.DontSaveInEditor | HideFlags.NotEditable : HideFlags.None;
 
                 go.transform.position = groundHit.point;
                 go.transform.localScale = new(PillarScale.x, PillarScale.y, 1f);
-                go.Trigger(PillarDuration, isRight ? 1f : 0f, PillarTimeSpacing * i);
+                go.Trigger(PillarDuration, isRight ? 1f : -1f, PillarTimeSpacing * i);
             }
 
         }

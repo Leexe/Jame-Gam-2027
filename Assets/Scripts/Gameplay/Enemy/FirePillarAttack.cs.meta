@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 0831ad1fe9cdc4f7bb815aaf9aad5a8b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - FirePillarPrefab: {fileID: 4847400670727483239, guid: e63260897008849b0879bd5f27a7f3a9, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
