@@ -33,9 +33,8 @@ public partial class MyCharacterController
 
 			case MovementStates.Stunned:
 			{
-				_canInput = false;
 				_applyHorFriction = false;
-				SetBuffersZero();
+				ClearInputBuffers();
 				break;
 			}
 
@@ -144,7 +143,6 @@ public partial class MyCharacterController
 
 			case MovementStates.Stunned:
 			{
-				_canInput = true;
 				_applyHorFriction = true;
 				break;
 			}

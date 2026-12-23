@@ -390,7 +390,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 755, y: 340}
+  m_AnchoredPosition: {x: 633, y: -423}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &328102209
@@ -870,6 +870,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossEncounter
   _boss: {fileID: 926571194}
   _winScreen: {fileID: 542612804}
+  _winDelay: 2
 --- !u!1 &786180592
 GameObject:
   m_ObjectHideFlags: 0

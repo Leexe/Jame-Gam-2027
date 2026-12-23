@@ -417,11 +417,6 @@ public partial class BossEnemy : EnemyBase
 		}
 	}
 
-	public void TriggerGameWin()
-	{
-		GameManager.Instance.TriggerGameWin();
-	}
-
 	private void EnterPhase2()
 	{
 		_isPhase2 = true;

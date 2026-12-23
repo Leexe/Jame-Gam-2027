@@ -21,9 +21,10 @@ public class GameManager : MonoSingleton<GameManager>
 	private TransitionUI _transition;
 	private Checkpoint _activeCheckpoint;
 	private Vector2 _levelStart;
+	private bool _hasWon;
 
 	public MyCharacterController Player => _player;
-	public bool IsPlayerActive => _playerController && _playerController.IsAlive && !_player.IsMovementLocked;
+	public bool IsPlayerActive => _playerController && _playerController.IsAlive && !_player.IsInputLocked && !_hasWon;
 	public Vector2 RespawnPosition => _activeCheckpoint ? _activeCheckpoint.SpawnPosition : _levelStart;
 
 	public event Action OnResumeGame;
@@ -114,7 +115,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public void PauseGame()
 	{
-		if (TimeManager.Instance.IsPaused || (_transition && _transition.IsTransitioning))
+		if (_hasWon || TimeManager.Instance.IsPaused || (_transition && _transition.IsTransitioning))
 		{
 			return;
 		}
@@ -127,13 +128,13 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public void Resume()
 	{
-		if (!TimeManager.Instance.IsPaused)
+		if (_hasWon || !TimeManager.Instance.IsPaused)
 		{
 			return;
 		}
 
 		TimeManager.Instance.SetPaused(false);
-		if (!_player.IsMovementLocked)
+		if (!_player.IsInputLocked)
 		{
 			InputManager.Instance.EnablePlayerInput();
 		}
@@ -167,21 +168,35 @@ public class GameManager : MonoSingleton<GameManager>
 		FadeOut(() => LevelManager.Instance.SwitchScenes(nextSceneName));
 	}
 
-	public void TriggerGameWin()
+	public bool TryBeginVictory()
 	{
+		if (!IsPlayerActive)
+		{
+			return false;
+		}
+
+		// Prevent further hits and encounter triggers while the player can still move.
+		_hasWon = true;
+		return true;
+	}
+
+	public void FinishVictory()
+	{
+		LockPlayer();
+		TimeManager.Instance.SetPaused(true);
 		OnGameWin?.Invoke();
 		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EndingJingle_Sfx);
 	}
 
-	public void LockPlayer()
+	private void LockPlayer()
 	{
 		InputManager.Instance.DisablePlayerInput();
-		_player.SetMovementLocked(true);
+		_player.SetInputLocked(true);
 	}
 
 	private void UnlockPlayer()
 	{
-		_player.SetMovementLocked(false);
+		_player.SetInputLocked(false);
 		if (!TimeManager.Instance.IsPaused)
 		{
 			InputManager.Instance.EnablePlayerInput();
@@ -216,6 +231,12 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public void ResetLevel()
 	{
+		if (_hasWon)
+		{
+			_hasWon = false;
+			TimeManager.Instance.SetPaused(false);
+		}
+
 		BulletManager.Instance.ClearAllBullets();
 		OnLevelReset?.Invoke();
 		FadeIn();

@@ -50,7 +50,6 @@ public partial class MyCharacterController : MonoBehaviour
 
 	// Stun
 	private float _stunCounter;
-	private bool _canInput = true;
 
 	// Dash
 	private int _numAirDash;
@@ -71,21 +70,23 @@ public partial class MyCharacterController : MonoBehaviour
 	private Tween _dropThroughTween;
 	private MovingObject _movingGround;
 	private Vector2 _movementInput;
-	private RigidbodyConstraints2D _unlockedConstraints;
 	private bool _isLookingRight = true;
 	private bool _applyHorFriction = true;
-	public MovementStates MovementState { get; private set; }
-	public bool IsMovementLocked { get; private set; }
 
+	private bool CanAcceptInput => !IsInputLocked && MovementState != MovementStates.Stunned;
 	private float HorizontalMovement => _movementInput.x;
+
+	public MovementStates MovementState { get; private set; }
+	public bool IsInputLocked { get; private set; }
 	public int LookDir => _isLookingRight ? 1 : -1;
 	public Rigidbody2D Rb => _rb;
 	public bool IsGrounded => _lastGroundCollider != null;
 	public Vector2 PlatformVelocity => _movingGround == null ? Vector2.zero : _movingGround.Velocity;
 	public bool CanPrepareToShoot =>
-		_fireRateCounter <= 0
-		&& _fireBufferCounter > 0
-		&& MovementState is not (MovementStates.Stunned or MovementStates.ShootPrep);
+		CanAcceptInput
+		&& MovementState != MovementStates.ShootPrep
+		&& _fireRateCounter <= 0f
+		&& _fireBufferCounter > 0f;
 
 	public AimPose CurrentAim { get; private set; }
 	public Vector2 AimDirection =>
@@ -109,7 +110,7 @@ public partial class MyCharacterController : MonoBehaviour
 	private void OnEnable()
 	{
 		InputManager.Instance.OnMovement += OnMovementInput;
-		InputManager.Instance.OnJumpPerformed += OnVerticalMovementInput;
+		InputManager.Instance.OnJumpPerformed += OnJumpInput;
 		InputManager.Instance.OnDashPerformed += OnDashInput;
 		InputManager.Instance.OnShootingPerformed += OnShootInput;
 
@@ -121,7 +122,7 @@ public partial class MyCharacterController : MonoBehaviour
 		if (InputManager.Instance)
 		{
 			InputManager.Instance.OnMovement -= OnMovementInput;
-			InputManager.Instance.OnJumpPerformed -= OnVerticalMovementInput;
+			InputManager.Instance.OnJumpPerformed -= OnJumpInput;
 			InputManager.Instance.OnDashPerformed -= OnDashInput;
 			InputManager.Instance.OnShootingPerformed -= OnShootInput;
 		}
@@ -132,11 +133,6 @@ public partial class MyCharacterController : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (IsMovementLocked)
-		{
-			return;
-		}
-
 		float deltaTime = Time.fixedDeltaTime;
 		CheckIsGrounded();
 		HandleStun(deltaTime);
@@ -286,36 +282,34 @@ public partial class MyCharacterController : MonoBehaviour
 		}
 	}
 
-	private void OnVerticalMovementInput()
+	private void OnJumpInput()
 	{
-		if (!_canInput)
+		if (CanAcceptInput)
 		{
-			return;
+			_jumpBufferCounter = PlayerSettings.JumpBuffer;
 		}
-
-		_jumpBufferCounter = PlayerSettings.JumpBuffer;
 	}
 
 	private void OnDashInput()
 	{
-		if (!_canInput)
+		if (CanAcceptInput)
 		{
-			return;
+			_dashBufferCounter = PlayerSettings.DashBuffer;
 		}
+	}
 
-		_dashBufferCounter = PlayerSettings.DashBuffer;
+	private void OnShootInput()
+	{
+		if (CanAcceptInput)
+		{
+			_fireBufferCounter = PlayerSettings.FireBuffer;
+		}
 	}
 
 	private void OnMovementInput(Vector2 movement)
 	{
-		if (IsMovementLocked)
-		{
-			return;
-		}
-
-		_movementInput = movement;
-
-		if (!_canInput)
+		_movementInput = IsInputLocked ? Vector2.zero : movement;
+		if (!CanAcceptInput)
 		{
 			return;
 		}
@@ -338,16 +332,6 @@ public partial class MyCharacterController : MonoBehaviour
 
 		// Try to drop through platforms
 		TryDropThrough();
-	}
-
-	private void OnShootInput()
-	{
-		if (!_canInput)
-		{
-			return;
-		}
-
-		_fireBufferCounter = PlayerSettings.FireBuffer;
 	}
 
 	private void TryDropThrough()
@@ -378,12 +362,11 @@ public partial class MyCharacterController : MonoBehaviour
 		_droppingPlatform = null;
 	}
 
-	private void SetBuffersZero()
+	private void ClearInputBuffers()
 	{
 		_jumpBufferCounter = 0;
 		_dashBufferCounter = 0;
 		_fireBufferCounter = 0;
-		_fireDelayCounter = Mathf.Infinity;
 	}
 
 	private void CheckIsGrounded()
@@ -440,25 +423,13 @@ public partial class MyCharacterController : MonoBehaviour
 		_gravity = PlayerSettings.DefaultGravityScale;
 	}
 
-	public void SetMovementLocked(bool locked)
+	public void SetInputLocked(bool locked)
 	{
-		if (IsMovementLocked == locked)
-		{
-			return;
-		}
-
-		IsMovementLocked = locked;
+		IsInputLocked = locked;
 		if (locked)
 		{
 			_movementInput = Vector2.zero;
-			SetBuffersZero();
-			_rb.linearVelocity = Vector2.zero;
-			_unlockedConstraints = _rb.constraints;
-			_rb.constraints = RigidbodyConstraints2D.FreezeAll;
-		}
-		else
-		{
-			_rb.constraints = _unlockedConstraints;
+			ClearInputBuffers();
 		}
 	}
 
@@ -468,7 +439,7 @@ public partial class MyCharacterController : MonoBehaviour
 		EndDropThrough();
 		_lastGroundCollider = null;
 		_movingGround = null;
-		SetBuffersZero();
+		ClearInputBuffers();
 		_rb.linearVelocity = Vector2.zero;
 		_rb.position = position;
 		TransitionState(MovementStates.Stable);

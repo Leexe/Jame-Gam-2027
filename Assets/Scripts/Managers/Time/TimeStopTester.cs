@@ -1,29 +1,15 @@
 using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class TimeStopTester : MonoBehaviour
 {
     private Tween _tween;
 
-    private void Update()
-    {
-        if (Keyboard.current.jKey.wasPressedThisFrame)
-        {
-            StopTime();
-        }
-        if (Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            ResumeTime();
-        }
-    }
-
     private void OnDestroy()
     {
         _tween.Stop();
     }
-
 
     [Button]
     public void StopTime()

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class TimeManager : MonoSingleton<TimeManager>
 {
+	private const string TimeSlowParameter = "Timeslow";
+
 	// Time.timeScale should not be modified by gameplay elements.
 	// it is affected by pausing and debugTimeScale ONLY.
 
@@ -35,6 +37,12 @@ public class TimeManager : MonoSingleton<TimeManager>
 		_timeTween.Stop();
 		TimestopStrength = 0f;
 		IsPaused = false;
+
+		// FMOD global parameters outlive the scene's time manager.
+		if (IsActiveInstance && AudioManager.Instance && FMODUnity.RuntimeManager.IsInitialized)
+		{
+			AudioManager.Instance.SetGlobalParameter(TimeSlowParameter, 0f);
+		}
 	}
 
 	// timescale setters
@@ -65,7 +73,7 @@ public class TimeManager : MonoSingleton<TimeManager>
 			duration,
 			v => TimeManager.Instance.TimestopStrength = v
 		);
-		AudioManager.Instance.SetGlobalParameter("Timeslow", targetSpeed);
+		AudioManager.Instance.SetGlobalParameter(TimeSlowParameter, targetSpeed);
 	}
 
 	// helpers

@@ -86,7 +86,7 @@ public class TimeStopMeterUI : MonoBehaviour
 
 		if (_healthController != null)
 		{
-			_healthController.OnDeath += FadeOut;
+			_healthController.OnDeath -= FadeOut;
 		}
 	}
 

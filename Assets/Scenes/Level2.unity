@@ -69145,9 +69145,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4937728436932969351, guid: 8a9bbc75686a94272bdf2933bb0400df, type: 3}
       propertyPath: m_text
-      value: 'Hold w to aim upwards
+      value: 'Hold W to aim upwards
 
-        Hold W and S to aim diagonally upwards
+        Hold W + A/D to aim diagonally upwards
 
 '
       objectReference: {fileID: 0}

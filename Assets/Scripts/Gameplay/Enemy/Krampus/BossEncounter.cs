@@ -11,6 +11,14 @@ public sealed class BossEncounter : MonoBehaviour
 	[SerializeField]
 	private GameObject _winScreen;
 
+	[SerializeField, Min(0f)]
+	private float _winDelay = 2f;
+
+	private void Awake()
+	{
+		_winScreen.SetActive(false);
+	}
+
 	private void OnEnable()
 	{
 		GameManager.Instance.OnLevelReset += ResetEncounter;
@@ -47,22 +55,31 @@ public sealed class BossEncounter : MonoBehaviour
 	private void OnBossDeath()
 	{
 		AnimancerState death = _boss.PlayDeath();
-		if (GameManager.Instance.IsPlayerActive)
+		if (GameManager.Instance.TryBeginVictory())
 		{
-			GameManager.Instance.LockPlayer();
 			StartCoroutine(ShowWinScreen(death));
 		}
 	}
 
 	private IEnumerator ShowWinScreen(AnimancerState death)
 	{
+		float showAt = Time.time + _winDelay;
 		yield return null;
+		// You can die before you win
 		BulletManager.Instance.ClearAllBullets();
 		yield return death;
-		if (!death.IsInterrupted)
+		if (death.IsInterrupted)
 		{
-			_boss.gameObject.SetActive(false);
-			_winScreen.SetActive(true);
+			yield break;
 		}
+
+		_boss.gameObject.SetActive(false);
+		while (Time.time < showAt)
+		{
+			yield return null;
+		}
+
+		_winScreen.SetActive(true);
+		GameManager.Instance.FinishVictory();
 	}
 }
