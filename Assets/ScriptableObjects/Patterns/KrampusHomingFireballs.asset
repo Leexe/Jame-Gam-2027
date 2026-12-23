@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: KrampusHomingFireballs
   m_EditorClassIdentifier: Assembly-CSharp::PatternSO
   _attacks:
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
-  - Attack: {fileID: 11400000, guid: 81e5744389df34604aa3ac7bbd4d7713, type: 2}
+  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3

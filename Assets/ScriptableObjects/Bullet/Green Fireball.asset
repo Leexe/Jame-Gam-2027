@@ -18,4 +18,4 @@ MonoBehaviour:
   _damage: 1
   _knockback: 10
   _slowedTimeScale: 0
-  _visualScale: 0.35
+  _visualScale: 1.2

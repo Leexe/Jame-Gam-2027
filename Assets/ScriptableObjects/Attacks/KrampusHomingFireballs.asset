@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fd6476767660444eba8f75516e78836, type: 3}
+  m_Name: KrampusHomingFireballs
+  m_EditorClassIdentifier: Assembly-CSharp::PatternSO
+  _bulletSO: {fileID: 11400000, guid: 3ba48c43dd63047cab6a87379d49578d, type: 2}
+  _behavior: 4
+  _bulletCount: 3
+  _spreadAngle: 45
+  _startDistance: 0.1
+  _towardsPlayer: 1
+  _direction: 270
+  _baseSpeed: 10
+  _rotateTowardsDirection: 1
+  _lifeTime: 20
+  _fadeDuration: 0.25
+  _sineAmplitude: 5
+  _sineFrequency: 5
+  _trackingStrength: 3
+  _maxSteerForce: 1.6
+  _maxTurnRate: 20
+  _turnAcceleration: 300

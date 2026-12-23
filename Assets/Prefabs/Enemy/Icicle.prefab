@@ -52,6 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Icicle
   SlowedScale: 0
   Rb: {fileID: 5125137880125755956}
+  Collider: {fileID: 1890194333404339348}
   GroundLayerMask:
     serializedVersion: 2
     m_Bits: 1536
@@ -111,7 +112,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5562828452739616144, guid: 8da5bd12eace5954bbbca6e7cc5fea04, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
