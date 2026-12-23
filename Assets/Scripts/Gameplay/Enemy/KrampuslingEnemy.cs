@@ -1,0 +1,122 @@
+using Animancer;
+using UnityEngine;
+
+public sealed class KrampuslingEnemy : EnemyBase
+{
+	[Header("Fire Wave")]
+	[SerializeField]
+	private FirePillarAttack _wave;
+
+	[SerializeField, Min(0f)]
+	private float _attackCooldown = 2f;
+
+	[Header("Animations")]
+	[SerializeField]
+	private AnimancerComponent _animancer;
+
+	[SerializeField]
+	private AnimationClip _idle;
+
+	[SerializeField]
+	private AnimationClip _cast;
+
+	[SerializeField]
+	private AnimationClip _hurt;
+
+	[SerializeField]
+	private AnimationClip _death;
+
+	private PlayerController _player;
+	private AnimancerState _animation;
+	private float _cooldown;
+
+	private bool CanTargetPlayer =>
+		_player && _player.isActiveAndEnabled && _player.IsAlive && PlayerInDetectionRange();
+
+	protected override void OnInit()
+	{
+		Play(State.Idle, _idle);
+	}
+
+	private void Start()
+	{
+		MyCharacterController player = GameManager.Instance.Player;
+		_player = player.GetComponent<PlayerController>();
+	}
+
+	protected override void OnFixedUpdate(float fixedDt)
+	{
+		_animation.Speed = CurrentTimeScale;
+		if (fixedDt <= 0f)
+		{
+			return;
+		}
+
+		if (CurrentState != State.Idle)
+		{
+			if (_animation.NormalizedTime < 1f)
+			{
+				return;
+			}
+
+			if (CurrentState == State.Dead)
+			{
+				if (!_wave.HasActivePillars)
+				{
+					Destroy(gameObject);
+				}
+
+				return;
+			}
+
+			Play(State.Idle, _idle);
+		}
+
+		_cooldown -= fixedDt;
+		if (CanTargetPlayer)
+		{
+			FacePlayer();
+			if (_cooldown <= 0f)
+			{
+				Play(State.Attacking, _cast);
+			}
+		}
+	}
+
+	public void ReleaseWave()
+	{
+		if (CurrentState != State.Attacking || !CanTargetPlayer)
+		{
+			return;
+		}
+
+		_wave.SpawnInDirection(Root.localScale.x);
+		_cooldown = _attackCooldown;
+	}
+
+	protected override void OnTakeDamage(Bullet bullet)
+	{
+		if (!Health.TakeDamage(bullet.Damage, false))
+		{
+			return;
+		}
+
+		if (Health.IsDead)
+		{
+			AcceptsHits = false;
+			EntityCollider.enabled = false;
+			Play(State.Dead, _death);
+		}
+		else
+		{
+			Play(State.Damaged, _hurt);
+		}
+	}
+
+	private void Play(State state, AnimationClip clip)
+	{
+		ChangeState(state);
+		_animation = _animancer.Play(clip);
+		_animation.Time = 0f;
+	}
+}
