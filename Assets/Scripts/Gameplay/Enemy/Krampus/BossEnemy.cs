@@ -24,12 +24,14 @@ public partial class BossEnemy : EnemyBase
 
 	[Header("Animations")]
 	public AnimationClip IdleAnim;
+	public AnimationClip PhaseChangeAnim;
 	public AnimationClip DeathAnim;
 
 	//
 
 	private float _attackTimer;
 	private readonly List<Attack> _previousAttacks = new();
+	private bool _isPhase2 = false;
 
 	private AnimancerState _currentAnimationState;
 	private Sequence _deathSequence;
@@ -67,7 +69,15 @@ public partial class BossEnemy : EnemyBase
 			_attackTimer -= fixedDt;
 			if (_attackTimer <= 0f)
 			{
-				if (PickRandomAttack(out Attack atk))
+				// check for phase change.
+				if (Health.GetNormalizedHealth < Phase2HealthThreshold && !_isPhase2)
+				{
+					_isPhase2 = true;
+					PlayAnim(PhaseChangeAnim);
+					ChangeState(State.Damaged);
+				}
+
+				else if (PickRandomAttack(out Attack atk))
 				{
 					if (atk.FacePlayer)
 					{
@@ -77,6 +87,14 @@ public partial class BossEnemy : EnemyBase
 					_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
 					ChangeState(State.Attacking);
 				}
+			}
+		}
+		// we're using this state as the phase change state.
+		else if (CurrentState == State.Damaged)
+		{
+			if (_currentAnimationState.NormalizedTime >= 1f)
+			{
+				ChangeState(State.Active);
 			}
 		}
 		else if (CurrentState == State.Attacking)
@@ -117,22 +135,18 @@ public partial class BossEnemy : EnemyBase
 		int attackIdx = -1;
 		int numValidAttacks = 0;
 
-		Attack[] attacks = true ? Phase1Attacks : Phase2Attacks;
+		Attack[] attacks = _isPhase2 ? Phase2Attacks : Phase1Attacks;
 
 		for (int i = 0; i < attacks.Length; i++)
 		{
 			int lastUsedAt = _previousAttacks.IndexOf(attacks[i]);
-			Debug.Log(lastUsedAt);
 			if (lastUsedAt == -1 || lastUsedAt >= attacks[i].RepeatAfter)
 			{
-				// if (WithinHorzRange(attacks[i].RequiredDistance))
-				// {
-					numValidAttacks += 1;
-					if (UnityEngine.Random.value * numValidAttacks <= 1f)
-					{
-						attackIdx = i;
-					}
-				// }
+				numValidAttacks += 1;
+				if (UnityEngine.Random.value * numValidAttacks <= 1f)
+				{
+					attackIdx = i;
+				}
 			}
 		}
 
@@ -152,12 +166,8 @@ public partial class BossEnemy : EnemyBase
 
 	protected override void OnTakeDamage(Bullet b)
 	{
-		if (CurrentState is not (State.Damaged or State.Dead))
-		{
-			Alert();
-		}
-
-		if (CurrentState == State.Dead)
+		// doesn't take damage during phase transition
+		if (CurrentState is State.Dead or State.Damaged)
 		{
 			return;
 		}
@@ -178,11 +188,6 @@ public partial class BossEnemy : EnemyBase
 			// delay so the enemy gets hit by every shotgun shot, even though
 			// only like one of them was needed to kill the guy
 			_deathSequence = Sequence.Create().ChainDelay(0.05f).ChainCallback(() => AcceptsHits = false);
-		}
-		else
-		{
-			// PlayAnim(DamageAnim);
-			// ChangeState(State.Damaged);
 		}
 	}
 
