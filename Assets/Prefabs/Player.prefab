@@ -3037,7 +3037,7 @@ MonoBehaviour:
   Player: {fileID: 712701856273809098}
   MeleeLayerMask:
     serializedVersion: 2
-    m_Bits: 8192
+    m_Bits: 10240
 --- !u!1 &1262166902695448331
 GameObject:
   m_ObjectHideFlags: 0

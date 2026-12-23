@@ -1,23 +1,39 @@
 using UnityEngine;
 
-// allows the player to be hit by melee attacks
 public class PlayerMeleeAttackHandler : MonoBehaviour
 {
 	public PlayerController Player;
 	public LayerMask MeleeLayerMask;
 
-	private void OnTriggerEnter2D(Collider2D c)
+	private void OnTriggerEnter2D(Collider2D other)
 	{
-		if (((1 << c.gameObject.layer) & MeleeLayerMask.value) != 0)
-		{
-			if (c.TryGetComponent(out MeleeAttackData d))
-			{
-				Vector2 kbDirection = d.UsePlayerDirection
-					? Vector2.right * -Mathf.Sign(Player.PlayerMovement.Rb.linearVelocityX)
-					: d.KbDirection;
+		TryTakeHit(other, isStay: false);
+	}
 
-				Player.TakeHit(kbDirection, d.KbStrength);
-			}
+	private void OnTriggerStay2D(Collider2D other)
+	{
+		if (!Player.Health.IsInvincible)
+		{
+			TryTakeHit(other, isStay: true);
 		}
+	}
+
+	private void TryTakeHit(Collider2D other, bool isStay)
+	{
+		if (((1 << other.gameObject.layer) & MeleeLayerMask.value) == 0)
+		{
+			return;
+		}
+
+		if (!other.TryGetComponent(out MeleeAttackData attack) || (isStay && !attack.RepeatWhileTouching))
+		{
+			return;
+		}
+
+		Vector2 knockbackDirection = attack.UsePlayerDirection
+			? Vector2.right * -Mathf.Sign(Player.PlayerMovement.Rb.linearVelocityX)
+			: attack.KbDirection;
+
+		Player.TakeHit(knockbackDirection, attack.KbStrength);
 	}
 }
