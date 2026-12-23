@@ -20,7 +20,7 @@ MonoBehaviour:
   <RegenerationDelay>k__BackingField: 5
   <SpawnInvincibility>k__BackingField: 0
   <HitInvincibility>k__BackingField: 2
-  <GodMode>k__BackingField: 1
+  <GodMode>k__BackingField: 0
   BaseMoveSpeed: 7
   HorizontalAcceleration: 10
   HorizontalDeacceleration: 15

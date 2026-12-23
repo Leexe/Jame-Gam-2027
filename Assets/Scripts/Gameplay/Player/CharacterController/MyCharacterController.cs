@@ -403,7 +403,7 @@ public partial class MyCharacterController : MonoBehaviour
 			if (!_lastGroundCollider)
 			{
 				OnLand?.Invoke();
-				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Land_Sfx);
+				// AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Land_Sfx);
 			}
 			_lastGroundCollider = hit.collider;
 			int layerBit = 1 << _lastGroundCollider.gameObject.layer;

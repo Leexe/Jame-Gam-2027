@@ -302,7 +302,8 @@ public class BulletManager : MonoSingleton<BulletManager>
 		BulletTeam team,
 		float speedOverride,
 		float? directionOverride = null,
-		float? rotationOverride = null
+		float? rotationOverride = null,
+		Action<AttackSO, Vector2> onBulletSpawned = null
 	)
 	{
 		if (!pattern.BulletSO)
@@ -371,6 +372,7 @@ public class BulletManager : MonoSingleton<BulletManager>
 			_bullets[index].MaxTurnRate = pattern.MaxTurnRate;
 			_bullets[index].TurnAcceleration = pattern.TurnAcceleration;
 
+			onBulletSpawned?.Invoke(pattern, _bullets[index].Position);
 			currentAngle += angleStep;
 		}
 	}

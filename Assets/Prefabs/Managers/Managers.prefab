@@ -312,6 +312,13 @@ MonoBehaviour:
       Data3: 1067762110
       Data4: -117002075
     Path: event:/SFX/Enemy/Firepillar
+  <Icicles_Sfx>k__BackingField:
+    Guid:
+      Data1: 1728125722
+      Data2: 1289343389
+      Data3: 251836301
+      Data4: 215449349
+    Path: event:/SFX/Enemy/Boss/Icicles
   <FireEnemyPreFire_Sfx>k__BackingField:
     Guid:
       Data1: 999050621

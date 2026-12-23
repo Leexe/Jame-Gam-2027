@@ -35,6 +35,8 @@ public class BulletShooter : TimeScaleBehaviour
 	[SerializeField]
 	private bool _enableShooting;
 
+	public event System.Action<AttackSO, Vector2> BulletSpawned;
+
 	protected override void OnFixedUpdate(float fixedDt)
 	{
 		HandleShooting(fixedDt);
@@ -68,7 +70,14 @@ public class BulletShooter : TimeScaleBehaviour
 				UpdateFiringPosition();
 			}
 
-			BulletManager.Instance.FireAttack(entry.Attack, _patternOrigin, _patternAngle, _team);
+			BulletManager.Instance.FireAttack(
+				entry.Attack,
+				_patternOrigin,
+				_patternAngle,
+				_team,
+				entry.Attack.BaseSpeed,
+				onBulletSpawned: BulletSpawned
+			);
 			_shootPointIndex = (_shootPointIndex + 1) % _shootPoints.Count;
 		}
 

@@ -809,11 +809,11 @@ MonoBehaviour:
   _oscillateDuration: 1.5
   _hoverSound:
     Guid:
-      Data1: -264942427
-      Data2: 1141169266
-      Data3: -113391465
-      Data4: 203290222
-    Path: event:/SFX/Player/Timeresume
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   _useUnscaledTime: 1
 --- !u!1 &1840886880
 GameObject:

@@ -32,6 +32,15 @@ public class MainMenuController : MonoBehaviour
 			return;
 		}
 
+#if UNITY_EDITOR
+		// Let the Inspector release its image preview during the fade, before the menu unloads.
+		Transform selected = UnityEditor.Selection.activeTransform;
+		if (selected && selected.IsChildOf(transform))
+		{
+			UnityEditor.Selection.activeObject = null;
+		}
+#endif
+
 		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.StartGame_Sfx);
 		_transitionUI.FadeOut(SwitchScenes);
 	}
