@@ -10,10 +10,19 @@ public class IcicleSpawner : TimeScaleBehaviour
     public float SpawnRate = 20f;
     public float HorizontalExtent = 5f;
 
-    
-
     private float _icicleAttackTimer = 0f;
     private float _icicleSpawnTimer = 0f;
+
+    public void ClearIcicles()
+    {
+        _icicleAttackTimer = 0f;
+        _icicleSpawnTimer = 0f;
+        foreach (Icicle icicle in GetComponentsInChildren<Icicle>())
+        {
+            icicle.gameObject.SetActive(false);
+            Destroy(icicle.gameObject);
+        }
+    }
 
     [Button]
     public void TriggerIcicles()

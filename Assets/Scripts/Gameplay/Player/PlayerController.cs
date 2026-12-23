@@ -64,7 +64,7 @@ public class PlayerController : MonoBehaviour
 	// Makes the player take damage and knocks them back 45 degrees in the direction of the attack
 	public void TakeHit(Vector2 attackVelocity, float knockbackForce, bool activateIframes = true)
 	{
-		if (_isDashInvincible)
+		if (_isDashInvincible || PlayerMovement.IsMovementLocked)
 		{
 			return;
 		}

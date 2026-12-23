@@ -93,6 +93,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionUI
   _animancer: {fileID: 2024275650}
+  _canvasGroup: {fileID: 1664881237321973925}
   _fadeIn: {fileID: 7400000, guid: f9ced5668a1aa4c38908297df65238e2, type: 2}
   _fadeOut: {fileID: 7400000, guid: 64f6d3d44bb65409b9de6699eb7e2d46, type: 2}
 --- !u!225 &1664881237321973925

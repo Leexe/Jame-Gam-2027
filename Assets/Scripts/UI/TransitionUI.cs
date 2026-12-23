@@ -3,11 +3,15 @@ using System.Collections;
 using Animancer;
 using UnityEngine;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class TransitionUI : MonoBehaviour
 {
-	[Header("Settings")]
+	[Header("References")]
 	[SerializeField]
 	private AnimancerComponent _animancer;
+
+	[SerializeField]
+	private CanvasGroup _canvasGroup;
 
 	[Header("Animations")]
 	[SerializeField]
@@ -16,39 +20,39 @@ public class TransitionUI : MonoBehaviour
 	[SerializeField]
 	private AnimationClip _fadeOut;
 
-	private bool _fadingOut;
+	public bool IsTransitioning { get; private set; }
 
-	private void Start() => FadeIn();
-
-	public void FadeIn(float speed = 1f)
+	public void FadeIn(float speed = 1f, Action onComplete = null)
 	{
-		_fadingOut = false;
-		AnimancerState state = _animancer.Play(_fadeIn);
-		state.Time = 0f;
-		state.Speed = speed;
+		StartCoroutine(PlayFade(_fadeIn, speed, onComplete));
 	}
 
 	public void FadeOut(Action onComplete)
 	{
 		// Stay black during scene loading and ignore duplicate exit triggers.
-		if (_fadingOut)
+		if (IsTransitioning)
 		{
 			return;
 		}
 
-		_fadingOut = true;
-		StartCoroutine(PlayFadeOut(onComplete));
+		StartCoroutine(PlayFade(_fadeOut, 1f, onComplete));
 	}
 
-	private IEnumerator PlayFadeOut(Action onComplete)
+	private IEnumerator PlayFade(AnimationClip clip, float speed, Action onComplete)
 	{
-		AnimancerState state = _animancer.Play(_fadeOut);
+		IsTransitioning = true;
+		_canvasGroup.blocksRaycasts = true;
+		AnimancerState state = _animancer.Play(clip);
 		state.Time = 0f;
+		state.Speed = speed;
 		// Respawn plays animations on other characters, outside this Animancer's event dispatch.
 		yield return state;
 		if (!state.IsInterrupted)
 		{
-			onComplete();
+			// Remain locked while the next scene loads or until the respawn fade-in finishes.
+			IsTransitioning = clip == _fadeOut;
+			_canvasGroup.blocksRaycasts = IsTransitioning;
+			onComplete?.Invoke();
 		}
 	}
 }

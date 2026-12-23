@@ -14,6 +14,15 @@ public partial class BossEnemy : EnemyBase
 	public SpriteGroup VisualSpriteGroup;
 	public AfterImagesVfx AfterImages;
 
+	[SerializeField]
+	private IciclesAbility _icicles;
+
+	[SerializeField]
+	private FirePillarsAbility _firePillars;
+
+	[SerializeField]
+	private PlatformsAbility _platforms;
+
 	[Header("Damage Flash")]
 	public Color DamageFlashColor = Color.red;
 	public float DamageFlashTime = 0.3f;
@@ -50,6 +59,7 @@ public partial class BossEnemy : EnemyBase
 	[Header("Animations")]
 	[Range(0f, 1f)]
 	public float Phase2SlowedScale = 0.5f;
+	public AnimationClip SpawnAnim;
 	public AnimationClip IdleAnim;
 	public AnimationClip PhaseChangeAnim;
 	public AnimationClip DeathAnim;
@@ -75,22 +85,37 @@ public partial class BossEnemy : EnemyBase
 	private float _damageFlashTimer;
 
 	private AnimancerState _currentAnimationState;
-	private Sequence _deathSequence;
+	private Vector3 _spawnPosition;
+	private float _phase1SlowedScale;
 
 	public bool IsPhase2 => Health.GetNormalizedHealth <= Phase2HealthThreshold;
 
+#if UNITY_EDITOR
+	private void OnValidate()
+	{
+		if (!_icicles)
+		{
+			TryGetComponent(out _icicles);
+		}
+		if (!_firePillars)
+		{
+			TryGetComponent(out _firePillars);
+		}
+		if (!_platforms)
+		{
+			TryGetComponent(out _platforms);
+		}
+	}
+#endif
+
 	protected override void OnInit()
 	{
+		_spawnPosition = transform.position;
+		_phase1SlowedScale = SlowedScale;
 		if (TryGetComponent(out _teleport))
 		{
 			_teleport.Teleported += OnTeleported;
 		}
-
-		_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
-		AcceptsHits = true;
-		PlayAnim(IdleAnim);
-		ChangeState(State.Idle);
-		AfterImages.StartImages(_afterImageSettings);
 	}
 
 	private void OnDestroy()
@@ -99,8 +124,45 @@ public partial class BossEnemy : EnemyBase
 		{
 			_teleport.Teleported -= OnTeleported;
 		}
+	}
 
-		_deathSequence.Stop();
+	public void Spawn()
+	{
+		gameObject.SetActive(true);
+		AcceptsHits = false;
+		EntityCollider.enabled = false;
+		FacePlayer();
+		ChangeState(State.Idle);
+		PlayAnim(SpawnAnim);
+	}
+
+	public void ResetFight()
+	{
+		if (_currentAnimationState == null)
+		{
+			return;
+		}
+
+		StopAttacks();
+		AfterImages.EndImages(0f);
+		_currentAnimationState.Stop();
+		_currentAnimationState = null;
+		AcceptsHits = false;
+		EntityCollider.enabled = false;
+		_currentAttack = null;
+		_previousAttacks.Clear();
+		_isPhase2 = false;
+		SlowedScale = _phase1SlowedScale;
+		_damageFlashTimer = 0f;
+		VisualSpriteGroup.Color = Color.white;
+		_targetIndex = 0;
+		_direction = 1;
+		_moveProgress = 0f;
+		_pointPauseRemaining = 0f;
+		Rb.linearVelocity = Vector2.zero;
+		Health.Revive();
+		gameObject.SetActive(false);
+		transform.position = _spawnPosition;
 	}
 
 	protected override void OnUpdate(float dt)
@@ -112,12 +174,26 @@ public partial class BossEnemy : EnemyBase
 
 	protected override void OnFixedUpdate(float fixedDt)
 	{
-		// state machine...
+		// The spawn and death clips play at normal speed even during time slow.
 		if (CurrentState == State.Idle)
 		{
-			Alert();
+			if (_currentAnimationState.NormalizedTime >= 1f)
+			{
+				_attackTimer = UnityEngine.Random.Range(AttackWaitTime.x, AttackWaitTime.y);
+				AcceptsHits = true;
+				EntityCollider.enabled = true;
+				PlayAnim(IdleAnim);
+				ChangeState(State.Active);
+				AfterImages.StartImages(_afterImageSettings);
+			}
+			return;
 		}
-		else if (CurrentState == State.Active)
+		if (CurrentState == State.Dead)
+		{
+			return;
+		}
+
+		if (CurrentState == State.Active)
 		{
 			if (AlwaysFacePlayer)
 			{
@@ -156,6 +232,7 @@ public partial class BossEnemy : EnemyBase
 		{
 			if (_currentAnimationState.NormalizedTime >= 1f)
 			{
+				PlayAnim(IdleAnim);
 				ChangeState(State.Active);
 			}
 		}
@@ -169,15 +246,12 @@ public partial class BossEnemy : EnemyBase
 			}
 		}
 
-		if (CurrentState != State.Dead && _currentAttack?.StopMovement != true)
+		if (_currentAttack?.StopMovement != true)
 		{
 			MoveBetweenPoints(fixedDt);
 		}
 
-		if (_currentAnimationState != null)
-		{
-			_currentAnimationState.Speed = CurrentTimeScale;
-		}
+		_currentAnimationState.Speed = CurrentTimeScale;
 	}
 
 	private void OnTeleported(Transform point)
@@ -250,17 +324,12 @@ public partial class BossEnemy : EnemyBase
 		return _moveProgress >= 1f;
 	}
 
-	protected override void OnAlert()
-	{
-		ChangeState(State.Active);
-	}
-
-	//
-
 	private void PlayAnim(AnimationClip clip)
 	{
 		_currentAnimationState?.Stop();
 		_currentAnimationState = Animancer.Play(clip);
+		_currentAnimationState.Time = 0f;
+		_currentAnimationState.Speed = 1f;
 	}
 
 	private bool PickRandomAttack(out Attack attack)
@@ -300,41 +369,52 @@ public partial class BossEnemy : EnemyBase
 
 	protected override void OnTakeDamage(Bullet b)
 	{
-		// Can't take damage in certain states
-		if (CurrentState is State.Dead or State.Damaged || _currentAttack?.Invincible == true)
+		if (!AcceptsHits || CurrentState == State.Damaged || _currentAttack?.Invincible == true)
 		{
 			return;
 		}
 
-		// doesn't take damage during phase transition
-		if (CurrentState is State.Dead or State.Damaged)
+		if (Health.TakeDamage(b.Damage, false))
 		{
-			return;
-		}
-
-		// deal knockback
-		Health.TakeDamage(b.Damage, false);
-		_damageFlashTimer = DamageFlashTime;
-
-		if (Health.IsDead)
-		{
-			PlayAnim(DeathAnim);
-			ChangeState(State.Dead);
-			AfterImages.EndImages();
-
-			// stop bullets
-			foreach (BulletShooter bs in BulletShooters)
-			{
-				bs.StopShooting();
-			}
-
-			// delay so the enemy gets hit by every shotgun shot, even though
-			// only like one of them was needed to kill the guy
-			_deathSequence = Sequence.Create().ChainDelay(0.05f).ChainCallback(() => AcceptsHits = false);
+			_damageFlashTimer = DamageFlashTime;
 		}
 	}
 
-	private void OnReset() { }
+	public AnimancerState PlayDeath()
+	{
+		AcceptsHits = false;
+		EntityCollider.enabled = false;
+		Rb.linearVelocity = Vector2.zero;
+		ChangeState(State.Dead);
+		StopAttacks();
+		AfterImages.EndImages();
+		PlayAnim(DeathAnim);
+		return _currentAnimationState;
+	}
+
+	private void StopAttacks()
+	{
+		foreach (BulletShooter shooter in BulletShooters)
+		{
+			if (shooter)
+			{
+				shooter.StopShooting();
+			}
+		}
+
+		if (_icicles)
+		{
+			_icicles.ClearIcicles();
+		}
+		if (_firePillars)
+		{
+			_firePillars.ClearPillars();
+		}
+		if (_platforms)
+		{
+			_platforms.RestorePlatforms();
+		}
+	}
 
 	//
 

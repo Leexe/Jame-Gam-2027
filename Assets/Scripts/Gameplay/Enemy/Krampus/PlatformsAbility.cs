@@ -16,6 +16,13 @@ public class PlatformsAbility : TimeScaleBehaviour
         _platformFadeSequence.Stop();
     }
 
+    public void RestorePlatforms()
+    {
+        _platformFadeSequence.Stop();
+        Collider.enabled = true;
+        Renderer.material.SetFloat("_Alpha", 1f);
+    }
+
     private void Update()
     {
         if (_platformFadeSequence.isAlive)

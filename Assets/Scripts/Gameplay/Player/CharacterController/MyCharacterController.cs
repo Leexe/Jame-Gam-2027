@@ -71,9 +71,11 @@ public partial class MyCharacterController : MonoBehaviour
 	private Tween _dropThroughTween;
 	private MovingObject _movingGround;
 	private Vector2 _movementInput;
+	private RigidbodyConstraints2D _unlockedConstraints;
 	private bool _isLookingRight = true;
 	private bool _applyHorFriction = true;
 	public MovementStates MovementState { get; private set; }
+	public bool IsMovementLocked { get; private set; }
 
 	private float HorizontalMovement => _movementInput.x;
 	public int LookDir => _isLookingRight ? 1 : -1;
@@ -130,6 +132,11 @@ public partial class MyCharacterController : MonoBehaviour
 
 	private void FixedUpdate()
 	{
+		if (IsMovementLocked)
+		{
+			return;
+		}
+
 		float deltaTime = Time.fixedDeltaTime;
 		CheckIsGrounded();
 		HandleStun(deltaTime);
@@ -301,6 +308,11 @@ public partial class MyCharacterController : MonoBehaviour
 
 	private void OnMovementInput(Vector2 movement)
 	{
+		if (IsMovementLocked)
+		{
+			return;
+		}
+
 		_movementInput = movement;
 
 		if (!_canInput)
@@ -426,6 +438,28 @@ public partial class MyCharacterController : MonoBehaviour
 		_gravity = PlayerSettings.DefaultGravityScale;
 	}
 
+	public void SetMovementLocked(bool locked)
+	{
+		if (IsMovementLocked == locked)
+		{
+			return;
+		}
+
+		IsMovementLocked = locked;
+		if (locked)
+		{
+			_movementInput = Vector2.zero;
+			SetBuffersZero();
+			_rb.linearVelocity = Vector2.zero;
+			_unlockedConstraints = _rb.constraints;
+			_rb.constraints = RigidbodyConstraints2D.FreezeAll;
+		}
+		else
+		{
+			_rb.constraints = _unlockedConstraints;
+		}
+	}
+
 	public void RespawnAt(Vector2 position)
 	{
 		_dropThroughTween.Stop();
@@ -435,6 +469,7 @@ public partial class MyCharacterController : MonoBehaviour
 		SetBuffersZero();
 		_rb.linearVelocity = Vector2.zero;
 		_rb.position = position;
+		TransitionState(MovementStates.Stable);
 		ResetGravity();
 		HandleGrounded();
 	}

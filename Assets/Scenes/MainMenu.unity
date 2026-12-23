@@ -240,7 +240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   _startLevelSceneName: Level1
   _startButton: {fileID: 1130408165}
-  _transitionUI: {fileID: 0}
+  _transitionUI: {fileID: 1929150666}
 --- !u!1 &97991826
 GameObject:
   m_ObjectHideFlags: 0
@@ -993,6 +993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionUI
   _animancer: {fileID: 1929150667}
+  _canvasGroup: {fileID: 1929150665}
   _fadeIn: {fileID: 7400000, guid: f9ced5668a1aa4c38908297df65238e2, type: 2}
   _fadeOut: {fileID: 7400000, guid: 64f6d3d44bb65409b9de6699eb7e2d46, type: 2}
 --- !u!114 &1929150667

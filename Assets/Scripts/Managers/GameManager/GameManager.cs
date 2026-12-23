@@ -22,6 +22,7 @@ public class GameManager : MonoSingleton<GameManager>
 	private Vector2 _levelStart;
 
 	public MyCharacterController Player => _player;
+	public bool IsPlayerActive => _playerController && _playerController.IsAlive && !_player.IsMovementLocked;
 	public Vector2 RespawnPosition => _activeCheckpoint ? _activeCheckpoint.SpawnPosition : _levelStart;
 
 	public event Action OnResumeGame;
@@ -35,6 +36,7 @@ public class GameManager : MonoSingleton<GameManager>
 			_playerController = _player.GetComponent<PlayerController>();
 			_transition = FindAnyObjectByType<TransitionUI>();
 			_levelStart = _player.transform.position;
+			FadeIn();
 		}
 	}
 
@@ -92,7 +94,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public void PauseGame()
 	{
-		if (TimeManager.Instance.IsPaused)
+		if (TimeManager.Instance.IsPaused || (_transition && _transition.IsTransitioning))
 		{
 			return;
 		}
@@ -111,7 +113,10 @@ public class GameManager : MonoSingleton<GameManager>
 		}
 
 		TimeManager.Instance.SetPaused(false);
-		InputManager.Instance.EnablePlayerInput();
+		if (!_player.IsMovementLocked)
+		{
+			InputManager.Instance.EnablePlayerInput();
+		}
 		LevelManager.Instance.HideCursor();
 		OnResumeGame?.Invoke();
 	}
@@ -134,7 +139,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public void ExitLevel(string nextSceneName)
 	{
-		if (!_playerController.IsAlive)
+		if (!IsPlayerActive)
 		{
 			return;
 		}
@@ -142,8 +147,37 @@ public class GameManager : MonoSingleton<GameManager>
 		FadeOut(() => LevelManager.Instance.SwitchScenes(nextSceneName));
 	}
 
+	public void LockPlayer()
+	{
+		InputManager.Instance.DisablePlayerInput();
+		_player.SetMovementLocked(true);
+	}
+
+	private void UnlockPlayer()
+	{
+		_player.SetMovementLocked(false);
+		if (!TimeManager.Instance.IsPaused)
+		{
+			InputManager.Instance.EnablePlayerInput();
+		}
+	}
+
+	private void FadeIn()
+	{
+		if (_transition && _transition.isActiveAndEnabled)
+		{
+			LockPlayer();
+			_transition.FadeIn(onComplete: UnlockPlayer);
+		}
+		else
+		{
+			UnlockPlayer();
+		}
+	}
+
 	private void FadeOut(Action onComplete)
 	{
+		LockPlayer();
 		if (_transition && _transition.isActiveAndEnabled)
 		{
 			_transition.FadeOut(onComplete);
@@ -158,9 +192,6 @@ public class GameManager : MonoSingleton<GameManager>
 	{
 		BulletManager.Instance.ClearAllBullets();
 		OnLevelReset?.Invoke();
-		if (_transition && _transition.isActiveAndEnabled)
-		{
-			_transition.FadeIn();
-		}
+		FadeIn();
 	}
 }

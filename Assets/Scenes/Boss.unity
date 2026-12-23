@@ -462,7 +462,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &542612805
 RectTransform:
   m_ObjectHideFlags: 0
@@ -558,7 +558,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 50
   m_TargetDisplay: 0
 --- !u!1 &603508551
 GameObject:
@@ -754,7 +754,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 733f621fb2d1b44f284d597880c7bb5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IciclesAbility
+  m_EditorClassIdentifier: Assembly-CSharp::IcicleSpawner
   SlowedScale: 0
   IciclePrefab: {fileID: 4443187420992804221, guid: 8b2baac52e969407cb11603d5b8a1b97, type: 3}
   SpawnDuration: 4
@@ -785,6 +785,7 @@ GameObject:
   m_Component:
   - component: {fileID: 783665609}
   - component: {fileID: 783665610}
+  - component: {fileID: 783665611}
   m_Layer: 0
   m_Name: Boss Spawn Collider
   m_TagString: Untagged
@@ -837,7 +838,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -853,6 +854,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 9.519886, y: 13.899066}
   m_EdgeRadius: 0
+--- !u!114 &783665611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783665608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ea12e7c5d534ad0b883efa42cb74e1c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BossEncounter
+  _boss: {fileID: 926571194}
+  _winScreen: {fileID: 542612804}
 --- !u!1 &786180592
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1054,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &926571183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1193,9 +1208,14 @@ MonoBehaviour:
   GroupId: 
   DetectionRadius: 10
   Animancer: {fileID: 926571191}
-  BulletShooters: []
+  BulletShooters:
+  - {fileID: 603508553}
+  - {fileID: 229642752}
   VisualSpriteGroup: {fileID: 1260510428}
   AfterImages: {fileID: 1903110536}
+  _icicles: {fileID: 926571199}
+  _firePillars: {fileID: 926571195}
+  _platforms: {fileID: 926571197}
   DamageFlashColor: {r: 1, g: 0, b: 0, a: 1}
   DamageFlashTime: 0.3
   MoveSpeed: 1
@@ -1267,6 +1287,7 @@ MonoBehaviour:
     Invincible: 1
     RecoveryTime: 0
   Phase2SlowedScale: 0.5
+  SpawnAnim: {fileID: 7400000, guid: 82d52f0c16557431c8ba8766bd3f60ef, type: 2}
   IdleAnim: {fileID: 7400000, guid: a117c3da3a5b942488033e04550efe4f, type: 2}
   PhaseChangeAnim: {fileID: 7400000, guid: dedfa27015581487cb5626b870c9fb81, type: 2}
   DeathAnim: {fileID: 7400000, guid: f7edbb65e244045e18389880e9f98390, type: 2}
@@ -38512,7 +38533,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 733f621fb2d1b44f284d597880c7bb5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IciclesAbility
+  m_EditorClassIdentifier: Assembly-CSharp::IcicleSpawner
   SlowedScale: 0
   IciclePrefab: {fileID: 4443187420992804221, guid: cb82184c028a14388a63b2245e51df0e, type: 3}
   SpawnDuration: 4

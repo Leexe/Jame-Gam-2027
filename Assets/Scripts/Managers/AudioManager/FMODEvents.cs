@@ -25,6 +25,7 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 
 	#region SFX
 
+	[field: Header("Player")]
 	[field: SerializeField]
 	public EventReference Dash_Sfx { get; private set; }
 
@@ -35,7 +36,10 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 	public EventReference Jump_Sfx { get; private set; }
 
 	[field: SerializeField]
-	public EventReference Prefire_Sfx { get; private set; }
+	public EventReference Land_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference PlayerDeath_Sfx { get; private set; }
 
 	[field: SerializeField]
 	public EventReference LowTime_Sfx { get; private set; }
@@ -46,6 +50,7 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 	[field: SerializeField]
 	public EventReference Timestop_Sfx { get; private set; }
 
+	[field: Header("Enemy")]
 	[field: SerializeField]
 	public EventReference EnemyHurt_Sfx { get; private set; }
 
@@ -57,6 +62,31 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 
 	[field: SerializeField]
 	public EventReference FireEnemyPreFire_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference BossDeath_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Fireball_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference PlatformFadeIn_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference SecondPhase_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Teleport_Sfx { get; private set; }
+
+	[field: Header("UI")]
+	[field: SerializeField]
+	public EventReference Click_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Pause_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference StartGame_Sfx { get; private set; }
 
 	#endregion
 

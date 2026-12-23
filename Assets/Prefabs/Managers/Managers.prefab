@@ -256,13 +256,20 @@ MonoBehaviour:
       Data3: -1185470555
       Data4: 1741127358
     Path: event:/SFX/Player/Jump
-  <Prefire_Sfx>k__BackingField:
+  <Land_Sfx>k__BackingField:
     Guid:
-      Data1: -2051309400
-      Data2: 1244220361
-      Data3: 1977135021
-      Data4: -2088467917
-    Path: event:/SFX/Player/Prefire
+      Data1: -429583411
+      Data2: 1301983365
+      Data3: -830090068
+      Data4: -46380009
+    Path: event:/SFX/Player/Land
+  <PlayerDeath_Sfx>k__BackingField:
+    Guid:
+      Data1: -472379146
+      Data2: 1107730424
+      Data3: 657375897
+      Data4: -1942302693
+    Path: event:/SFX/Player/PlayerDeath
   <LowTime_Sfx>k__BackingField:
     Guid:
       Data1: -172406573
@@ -312,6 +319,62 @@ MonoBehaviour:
       Data3: -1634540627
       Data4: 1070691218
     Path: event:/SFX/Enemy/KlingPrefire
+  <BossDeath_Sfx>k__BackingField:
+    Guid:
+      Data1: -1132766283
+      Data2: 1079017172
+      Data3: 1258444467
+      Data4: -1164580799
+    Path: event:/SFX/Enemy/BossDeath
+  <Fireball_Sfx>k__BackingField:
+    Guid:
+      Data1: -1751040548
+      Data2: 1176462764
+      Data3: -387517555
+      Data4: -1861353742
+    Path: event:/SFX/Enemy/Fireball
+  <PlatformFadeIn_Sfx>k__BackingField:
+    Guid:
+      Data1: -791926791
+      Data2: 1224289690
+      Data3: 1886634908
+      Data4: -1035424522
+    Path: event:/SFX/Enemy/PlatformFadein
+  <SecondPhase_Sfx>k__BackingField:
+    Guid:
+      Data1: 1855268991
+      Data2: 1150231536
+      Data3: -803216245
+      Data4: -2041058051
+    Path: event:/SFX/Enemy/SecondPhase
+  <Teleport_Sfx>k__BackingField:
+    Guid:
+      Data1: 215125771
+      Data2: 1299579461
+      Data3: -1748268898
+      Data4: -511008372
+    Path: event:/SFX/Enemy/Teleport
+  <Click_Sfx>k__BackingField:
+    Guid:
+      Data1: 1903587933
+      Data2: 1135333206
+      Data3: 284992942
+      Data4: -2013923117
+    Path: event:/SFX/UI/Click
+  <Pause_Sfx>k__BackingField:
+    Guid:
+      Data1: -1777081491
+      Data2: 1213009782
+      Data3: -901323364
+      Data4: -928045570
+    Path: event:/SFX/UI/Pause
+  <StartGame_Sfx>k__BackingField:
+    Guid:
+      Data1: 941286975
+      Data2: 1160983352
+      Data3: 94280871
+      Data4: -127487515
+    Path: event:/SFX/UI/Start Game
 --- !u!1 &6314510591222276881
 GameObject:
   m_ObjectHideFlags: 0
