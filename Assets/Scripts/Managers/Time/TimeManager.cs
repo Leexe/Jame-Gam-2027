@@ -65,6 +65,7 @@ public class TimeManager : MonoSingleton<TimeManager>
 			duration,
 			v => TimeManager.Instance.TimestopStrength = v
 		);
+		AudioManager.Instance.SetGlobalParameter("Timeslow", targetSpeed);
 	}
 
 	// helpers

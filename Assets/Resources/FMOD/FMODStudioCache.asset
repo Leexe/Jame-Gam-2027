@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639335738169936057
+  lastModified: 639335742147224106
   FileSizes: []
   Exists: 1
 --- !u!114 &-7776529189561115337
@@ -144,10 +144,10 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639335738169939156
+  lastModified: 639335742147229437
   FileSizes:
   - Name: 
-    Value: 1686
+    Value: 1648
   Exists: 1
 --- !u!114 &-2737606389058945325
 MonoBehaviour:
@@ -215,7 +215,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &-1407270601829448808
@@ -268,7 +268,6 @@ MonoBehaviour:
   - {fileID: -2288456988084573862}
   - {fileID: -5094448172649294522}
   - {fileID: -6738583445321933786}
-  - {fileID: 2586675634830577877}
   - {fileID: 4643005075955890608}
   - {fileID: 7559438256019049950}
   - {fileID: -1407270601829448808}
@@ -276,13 +275,14 @@ MonoBehaviour:
   - {fileID: 3309111205288170675}
   - {fileID: -4355117061483361679}
   - {fileID: 6289180821392258550}
-  EditorParameters: []
+  EditorParameters:
+  - {fileID: 977370463743304646}
   MasterBanks:
   - {fileID: -8943133245046094570}
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639335738169955088
+  cacheTime: 639335742147963950
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -290,23 +290,21 @@ MonoBehaviour:
     index: 1
   - key: event:/SFX/Player/Timeresume
     index: 2
-  - key: event:/SFX/Player/Prefire
-    index: 3
   - key: event:/SFX/Player/Gunshot
-    index: 4
+    index: 3
   - key: event:/SFX/Player/Timer
-    index: 5
+    index: 4
   - key: event:/SFX/Player/Dash
-    index: 6
+    index: 5
   - key: event:/SFX/Enemy/Firepillar
-    index: 7
+    index: 6
   - key: event:/SFX/Enemy/KlingPrefire
-    index: 8
+    index: 7
   - key: event:/SFX/Enemy/KlingHurt
-    index: 9
+    index: 8
   - key: event:/SFX/Enemy/KlingDeath
-    index: 10
---- !u!114 &2586675634830577877
+    index: 9
+--- !u!114 &977370463743304646
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -315,25 +313,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Player/Prefire
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/Player/Prefire
-  Guid:
-    Data1: -2051309400
-    Data2: 1244220361
-    Data3: 1977135021
-    Data4: -2088467917
-  Banks:
-  - {fileID: 6728408073003996708}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 5271018945797698561}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Timeslow
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Timeslow
+  StudioPath: parameter:/Timeslow
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 4021051103
+    data2: 1898348385
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &3309111205288170675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,7 +377,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &4643005075955890608
@@ -414,30 +408,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &5271018945797698561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Prefire/Timeslow
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: Timeslow
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 4021051103
-    data2: 1898348385
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &6018017972478186757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,7 +429,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &6289180821392258550
@@ -505,7 +475,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639335738169955088
+  lastModified: 639335742147963950
   FileSizes: []
   Exists: 1
 --- !u!114 &7559438256019049950
@@ -556,7 +526,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &7747682886370472349
@@ -598,7 +568,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &8872167563426548944
@@ -622,7 +592,7 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &9006686549487990364
@@ -646,6 +616,6 @@ MonoBehaviour:
     data1: 4021051103
     data2: 1898348385
   Type: 0
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
