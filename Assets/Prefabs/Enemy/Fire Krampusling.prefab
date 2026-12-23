@@ -238,6 +238,7 @@ MonoBehaviour:
   EntityCollider: {fileID: 5515139667777178024}
   GroupId: 
   DetectionRadius: 13
+  _bulletShooter: {fileID: 0}
   _wave: {fileID: 5912636195517561317}
   _attackCooldown: 2
   _animancer: {fileID: 332841981798661817}

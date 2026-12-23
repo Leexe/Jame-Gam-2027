@@ -317,11 +317,15 @@ PrefabInstance:
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: _player
       value: 
+      objectReference: {fileID: 1679861011}
+    - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+      propertyPath: _checkPoints.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 4923290398552645496, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -345,7 +349,7 @@ PrefabInstance:
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: _playerTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1703176671}
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: _playerHurtboxRadius
       value: 0.23
@@ -357,7 +361,7 @@ PrefabInstance:
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -907,7 +911,7 @@ MonoBehaviour:
   Rb: {fileID: 926571185}
   Root: {fileID: 1260510427}
   Health: {fileID: 926571183}
-  EntityCollider: {fileID: 0}
+  EntityCollider: {fileID: 926571193}
   GroupId: 
   DetectionRadius: 10
   Animancer: {fileID: 926571191}
@@ -9714,6 +9718,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 801527814}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1679861011 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4243650778743321695, guid: 07e94d38d54b84df0a2f727be71ba8da, type: 3}
+  m_PrefabInstance: {fileID: 667342768}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c5b50683761451687142f7f9374c0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1695964236
 GameObject:
   m_ObjectHideFlags: 0
@@ -9763,6 +9778,11 @@ MonoBehaviour:
   SpawnDuration: 4
   SpawnRate: 28
   HorizontalExtent: 12.5
+--- !u!4 &1703176671 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5220016846937850724, guid: 07e94d38d54b84df0a2f727be71ba8da, type: 3}
+  m_PrefabInstance: {fileID: 667342768}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1709441836
 GameObject:
   m_ObjectHideFlags: 0

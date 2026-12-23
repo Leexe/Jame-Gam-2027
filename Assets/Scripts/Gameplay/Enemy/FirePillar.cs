@@ -46,12 +46,24 @@ public class FirePillar : TimeScaleBehaviour
 		_animancerState.Speed = _playbackSpeed * CurrentTimeScale;
 		if (_animancerState.NormalizedTime >= 1f)
 		{
-			_triggered = false;
-			SpriteRenderer.enabled = false;
-			Hitbox.enabled = false;
-			gameObject.SetActive(false);
-			Finished?.Invoke(this);
+			Finish();
 		}
+	}
+
+	public void Finish()
+	{
+		if (!_triggered)
+		{
+			return;
+		}
+
+		_triggered = false;
+		_timer = 0f;
+		_animancerState.Stop();
+		SpriteRenderer.enabled = false;
+		Hitbox.enabled = false;
+		gameObject.SetActive(false);
+		Finished?.Invoke(this);
 	}
 
 	[Button, DisableInEditorMode]

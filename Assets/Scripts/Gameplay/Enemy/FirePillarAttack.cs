@@ -20,20 +20,47 @@ public class FirePillarAttack : MonoBehaviour
 	public float GroundCastDistance = 0.2f;
 
 	private Stack<FirePillar> _firePillars;
-	private int _poolSize;
+	private FirePillar[] _allPillars;
 
-	public bool HasActivePillars => _firePillars != null && _firePillars.Count < _poolSize;
+	public bool HasActivePillars => _firePillars != null && _firePillars.Count < _allPillars.Length;
 
 	private void Awake()
 	{
-		_poolSize = Mathf.Max(0, PillarCount);
-		_firePillars = new Stack<FirePillar>(_poolSize);
-		for (int i = 0; i < _poolSize; i++)
+		_allPillars = new FirePillar[Mathf.Max(0, PillarCount)];
+		_firePillars = new Stack<FirePillar>(_allPillars.Length);
+		for (int i = 0; i < _allPillars.Length; i++)
 		{
 			FirePillar pillar = Instantiate(FirePillarPrefab, transform);
 			pillar.gameObject.SetActive(false);
 			pillar.Finished += _firePillars.Push;
+			_allPillars[i] = pillar;
 			_firePillars.Push(pillar);
+		}
+
+		if (GameManager.Instance)
+		{
+			GameManager.Instance.OnLevelReset += ClearPillars;
+		}
+	}
+
+	private void OnDestroy()
+	{
+		if (GameManager.Instance)
+		{
+			GameManager.Instance.OnLevelReset -= ClearPillars;
+		}
+	}
+
+	public void ClearPillars()
+	{
+		if (!HasActivePillars)
+		{
+			return;
+		}
+
+		foreach (FirePillar pillar in _allPillars)
+		{
+			pillar.Finish();
 		}
 	}
 
