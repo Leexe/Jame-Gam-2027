@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AfterImages;
 using Animancer;
 using PrimeTween;
 using UnityEngine;
@@ -10,15 +11,26 @@ public partial class BossEnemy : EnemyBase
 	public AnimancerComponent Animancer;
 	public BulletShooter[] BulletShooters = new BulletShooter[0];
 	public SpriteGroup VisualSpriteGroup;
+	public AfterImagesVfx AfterImages;
 
 	[Header("Damage Flash")]
 	public Color DamageFlashColor = Color.red;
 	public float DamageFlashTime = 0.3f;
 
 	[Header("Movement")]
+	[Tooltip("Average units per second between the Teleport Ability's points")]
+	[Min(0f)]
 	public float MoveSpeed = 3f;
+
+	[Tooltip("Seconds to wait at each movement point. Set to 0 for continuous movement")]
+	[Min(0f)]
+	public float PointPauseDuration = 0.5f;
+
 	public LayerMask WallLayerMask;
 	public bool AlwaysFacePlayer = false;
+
+	[Tooltip("0 moves at constant speed, 1 eases in and out at each point")]
+	[Range(0f, 1f)]
 	public float MovementSharpness = 1f;
 
 	[Header("Attacks")]
@@ -33,11 +45,23 @@ public partial class BossEnemy : EnemyBase
 	public AnimationClip PhaseChangeAnim;
 	public AnimationClip DeathAnim;
 
+	[Header("After Image Settings")]
+	[SerializeField]
+	private AfterimageSettings _afterImageSettings;
+
 	//
 
 	private float _attackTimer;
+	private Attack _currentAttack;
 	private readonly List<Attack> _previousAttacks = new();
 	private bool _isPhase2 = false;
+
+	private TeleportAbility _teleport;
+	private int _targetIndex;
+	private int _direction = 1;
+	private Vector2 _moveStart;
+	private float _moveProgress;
+	private float _pointPauseRemaining;
 
 	private float _damageFlashTimer;
 
@@ -48,14 +72,25 @@ public partial class BossEnemy : EnemyBase
 
 	protected override void OnInit()
 	{
+		if (TryGetComponent(out _teleport))
+		{
+			_teleport.Teleported += OnTeleported;
+		}
+
 		_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
 		AcceptsHits = true;
 		PlayAnim(IdleAnim);
 		ChangeState(State.Idle);
+		AfterImages.StartImages(_afterImageSettings);
 	}
 
 	private void OnDestroy()
 	{
+		if (_teleport)
+		{
+			_teleport.Teleported -= OnTeleported;
+		}
+
 		_deathSequence.Stop();
 	}
 
@@ -93,6 +128,7 @@ public partial class BossEnemy : EnemyBase
 				}
 				else if (PickRandomAttack(out Attack atk))
 				{
+					_currentAttack = atk;
 					if (atk.FacePlayer)
 					{
 						FacePlayer();
@@ -116,19 +152,88 @@ public partial class BossEnemy : EnemyBase
 		{
 			if (_currentAnimationState.NormalizedTime >= 1f)
 			{
+				_currentAttack = null;
 				PlayAnim(IdleAnim);
 				ChangeState(State.Active);
 			}
 		}
-		else if (CurrentState == State.Dead)
+
+		if (CurrentState != State.Dead && _currentAttack?.StopMovement != true)
 		{
-			// do nothing...
+			MoveBetweenPoints(fixedDt);
 		}
 
 		if (_currentAnimationState != null)
 		{
 			_currentAnimationState.Speed = CurrentTimeScale;
 		}
+	}
+
+	private void OnTeleported(Transform point)
+	{
+		// Restart from the landing point instead of continuing the old tween.
+		_moveProgress = 0f;
+		_pointPauseRemaining = 0f;
+		_targetIndex = Mathf.Max(0, Array.IndexOf(_teleport.TeleportPoints, point));
+	}
+
+	private void MoveBetweenPoints(float fixedDt)
+	{
+		if (fixedDt <= 0f || MoveSpeed <= 0f || !_teleport)
+		{
+			return;
+		}
+
+		if (_pointPauseRemaining > 0f)
+		{
+			_pointPauseRemaining -= fixedDt;
+			return;
+		}
+
+		Transform[] points = _teleport.TeleportPoints;
+		if (points.Length < 2)
+		{
+			return;
+		}
+
+		Transform target = points[_targetIndex];
+		if (target)
+		{
+			if (!MoveToPoint(target.position, fixedDt))
+			{
+				return;
+			}
+
+			_pointPauseRemaining = PointPauseDuration;
+		}
+
+		_moveProgress = 0f;
+		if (_targetIndex == 0 || _targetIndex == points.Length - 1)
+		{
+			_direction = _targetIndex == 0 ? 1 : -1;
+		}
+		_targetIndex += _direction;
+	}
+
+	private bool MoveToPoint(Vector2 end, float fixedDt)
+	{
+		if (_moveProgress == 0f)
+		{
+			_moveStart = Rb.position;
+		}
+
+		float distance = Vector2.Distance(_moveStart, end);
+		if (distance == 0f)
+		{
+			return true;
+		}
+
+		// Advance with the same scaled physics time as the boss's attacks.
+		_moveProgress = Mathf.Min(1f, _moveProgress + (fixedDt * MoveSpeed / distance));
+		float eased = PrimeTween.Easing.Evaluate(_moveProgress, Ease.InOutSine);
+		float t = Mathf.Lerp(_moveProgress, eased, MovementSharpness);
+		Rb.MovePosition(Vector2.Lerp(_moveStart, end, t));
+		return _moveProgress >= 1f;
 	}
 
 	protected override void OnAlert()
@@ -195,6 +300,7 @@ public partial class BossEnemy : EnemyBase
 		{
 			PlayAnim(DeathAnim);
 			ChangeState(State.Dead);
+			AfterImages.EndImages();
 
 			// stop bullets
 			foreach (BulletShooter bs in BulletShooters)

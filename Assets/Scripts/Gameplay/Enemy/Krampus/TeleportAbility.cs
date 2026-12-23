@@ -9,29 +9,45 @@ public class TeleportAbility : MonoBehaviour
     [Header("Environment")]
     public Transform[] TeleportPoints = new Transform[0];
 
+    public event System.Action<Transform> Teleported;
+
     // teleports to SelectedTransform (which you'd set in the animation)
     public void Teleport()
     {
-        transform.position = SelectedTransform.position;
+        TeleportTo(SelectedTransform);
     }
 
     // teleports to random position from TeleportPoints that isn't the current position
     public void TeleportRandom()
     {
-        List<Vector2> candidates = new();
+        List<Transform> candidates = new();
 
         foreach (Transform t in TeleportPoints)
         {
-            if (Vector2.Distance(transform.position, t.position) > 2f)
+            if (t && Vector2.Distance(transform.position, t.position) > 2f)
             {
-                candidates.Add(t.position);
+                candidates.Add(t);
             }
         }
 
         if (candidates.Count > 0)
         {
             int idx = Random.Range(0, candidates.Count);
-            transform.position = candidates[idx];
+            TeleportTo(candidates[idx]);
         }
+    }
+
+    private void TeleportTo(Transform point)
+    {
+        if (TryGetComponent(out Rigidbody2D body))
+        {
+            body.position = point.position;
+        }
+        else
+        {
+            transform.position = point.position;
+        }
+
+        Teleported?.Invoke(point);
     }
 }
