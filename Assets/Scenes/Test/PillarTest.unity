@@ -258,7 +258,7 @@ MonoBehaviour:
   StartDistance: 1
   PillarDuration: 1
   PillarTimeSpacing: 0.3
-  PillarSpacing: 2.45
+  PillarSpacing: 2.6
   PillarScale: {x: 2, y: 2.5}
   GroundCastOffset: 0.1
   GroundCastDistance: 1
@@ -580,7 +580,7 @@ MonoBehaviour:
   StartDistance: 1
   PillarDuration: 1
   PillarTimeSpacing: 0.3
-  PillarSpacing: 2.45
+  PillarSpacing: 2.6
   PillarScale: {x: 2, y: 2.5}
   GroundCastOffset: 0.1
   GroundCastDistance: 1
@@ -864,6 +864,9 @@ MonoBehaviour:
   DetectionRadius: 10
   Animancer: {fileID: 926571191}
   BulletShooters: []
+  VisualSpriteGroup: {fileID: 1260510428}
+  DamageFlashColor: {r: 1, g: 0, b: 0, a: 1}
+  DamageFlashTime: 0.3
   MoveSpeed: 3
   WallLayerMask:
     serializedVersion: 2
@@ -871,6 +874,7 @@ MonoBehaviour:
   AlwaysFacePlayer: 1
   MovementSharpness: 1
   AttackWaitTime: {x: 1, y: 2}
+  AttackWaitTimePhase2: {x: 0.4, y: 1}
   Phase2HealthThreshold: 0.5
   Phase1Attacks:
   - Anim: {fileID: 7400000, guid: 9b4be46b590af4d3c81fc67143dd2fdd, type: 2}
@@ -990,6 +994,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1260510427}
+  - component: {fileID: 1260510428}
   m_Layer: 6
   m_Name: Root
   m_TagString: Untagged
@@ -1015,6 +1020,21 @@ Transform:
   - {fileID: 1507288112}
   m_Father: {fileID: 926571190}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1260510428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260510426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3143d62e30714ccaa099345daaaef75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteGroup
+  _sprites:
+  - {fileID: 1374185893}
+  - {fileID: 1507288113}
 --- !u!1 &1316235453
 GameObject:
   m_ObjectHideFlags: 0
@@ -1776,7 +1796,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

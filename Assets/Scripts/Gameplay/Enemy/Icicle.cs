@@ -5,6 +5,7 @@ using UnityEngine;
 public class Icicle : TimeScaleBehaviour
 {
     public Rigidbody2D Rb; // kinematic
+    public Collider2D Collider;
     public LayerMask GroundLayerMask;
     public AnimancerComponent Animancer;
     public AnimationClip BreakClip;
@@ -92,6 +93,7 @@ public class Icicle : TimeScaleBehaviour
             {
                 _animancerState = Animancer.Play(BreakClip);
                 _isBreaking = true;
+                Collider.enabled = false;
             }
 
             Vector2 finalPos = new(_startPos.x, Mathf.Max(_floorHeight, _fallPos));

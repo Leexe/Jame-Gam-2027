@@ -9,6 +9,11 @@ public partial class BossEnemy : EnemyBase
 	[Header("References")]
 	public AnimancerComponent Animancer;
 	public BulletShooter[] BulletShooters = new BulletShooter[0];
+	public SpriteGroup VisualSpriteGroup;
+
+	[Header("Damage Flash")]
+	public Color DamageFlashColor = Color.red;
+	public float DamageFlashTime = 0.3f;
 
 	[Header("Movement")]
 	public float MoveSpeed = 3f;
@@ -18,6 +23,7 @@ public partial class BossEnemy : EnemyBase
 
 	[Header("Attacks")]
 	public Vector2 AttackWaitTime = new(3f, 5f);
+	public Vector2 AttackWaitTimePhase2 = new(2f, 3f);
 	public float Phase2HealthThreshold = 0.5f;
 	public Attack[] Phase1Attacks;
 	public Attack[] Phase2Attacks;
@@ -32,6 +38,8 @@ public partial class BossEnemy : EnemyBase
 	private float _attackTimer;
 	private readonly List<Attack> _previousAttacks = new();
 	private bool _isPhase2 = false;
+
+	private float _damageFlashTimer;
 
 	private AnimancerState _currentAnimationState;
 	private Sequence _deathSequence;
@@ -49,6 +57,13 @@ public partial class BossEnemy : EnemyBase
 	private void OnDestroy()
 	{
 		_deathSequence.Stop();
+	}
+
+	protected override void OnUpdate(float dt)
+	{
+		_damageFlashTimer -= dt;
+		float t = Mathf.Clamp01(_damageFlashTimer / DamageFlashTime);
+		VisualSpriteGroup.Color = Color.Lerp(Color.white, DamageFlashColor, t);
 	}
 
 	protected override void OnFixedUpdate(float fixedDt)
@@ -84,7 +99,8 @@ public partial class BossEnemy : EnemyBase
 						FacePlayer();
 					}
 					PlayAnim(atk.Anim);
-					_attackTimer = UnityEngine.Random.Range(AttackWaitTime[0], AttackWaitTime[1]);
+					Vector2 waitTime = _isPhase2 ? AttackWaitTimePhase2 : AttackWaitTime;
+					_attackTimer = UnityEngine.Random.Range(waitTime[0], waitTime[1]);
 					ChangeState(State.Attacking);
 				}
 			}
@@ -174,6 +190,8 @@ public partial class BossEnemy : EnemyBase
 
 		// deal knockback
 		Health.TakeDamage(b.Damage, false);
+		_damageFlashTimer = DamageFlashTime;
+
 		if (Health.IsDead)
 		{
 			PlayAnim(DeathAnim);
