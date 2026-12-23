@@ -15,9 +15,36 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639334091678297925
+  lastModified: 639335686227608950
   FileSizes: []
   Exists: 1
+--- !u!114 &-7776529189561115337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/Firepillar
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/Firepillar
+  Guid:
+    Data1: -1778031860
+    Data2: 1217163832
+    Data3: 1067762110
+    Data4: -117002075
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-6738583445321933786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,6 +99,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4355117061483361679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/KlingHurt
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/KlingHurt
+  Guid:
+    Data1: 1319687551
+    Data2: 1148837623
+    Data3: -1371596113
+    Data4: -1611222158
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-4207714771634582165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,10 +141,10 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639334091678302261
+  lastModified: 639335686227614498
   FileSizes:
   - Name: 
-    Value: 1438
+    Value: 1636
   Exists: 1
 --- !u!114 &-2737606389058945325
 MonoBehaviour:
@@ -190,13 +244,17 @@ MonoBehaviour:
   - {fileID: 4643005075955890608}
   - {fileID: 7559438256019049950}
   - {fileID: -1407270601829448808}
+  - {fileID: -7776529189561115337}
+  - {fileID: 3309111205288170675}
+  - {fileID: -4355117061483361679}
+  - {fileID: 6289180821392258550}
   EditorParameters: []
   MasterBanks:
   - {fileID: -8943133245046094570}
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639334838945027849
+  cacheTime: 639335686228707051
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -212,6 +270,14 @@ MonoBehaviour:
     index: 5
   - key: event:/SFX/Player/Dash
     index: 6
+  - key: event:/SFX/Enemy/Firepillar
+    index: 7
+  - key: event:/SFX/Enemy/KlingPrefire
+    index: 8
+  - key: event:/SFX/Enemy/KlingHurt
+    index: 9
+  - key: event:/SFX/Enemy/KlingDeath
+    index: 10
 --- !u!114 &2586675634830577877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,6 +300,33 @@ MonoBehaviour:
   - {fileID: 6728408073003996708}
   IsStream: 0
   Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3309111205288170675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/KlingPrefire
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/KlingPrefire
+  Guid:
+    Data1: 999050621
+    Data2: 1172393100
+    Data3: -1634540627
+    Data4: 1070691218
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 1
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
@@ -266,6 +359,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &6289180821392258550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/KlingDeath
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/KlingDeath
+  Guid:
+    Data1: -729030676
+    Data2: 1192659173
+    Data3: 263667620
+    Data4: 56229499
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &6728408073003996708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,7 +401,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639334838945027849
+  lastModified: 639335686228707051
   FileSizes: []
   Exists: 1
 --- !u!114 &7559438256019049950
