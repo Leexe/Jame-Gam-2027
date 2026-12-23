@@ -291,6 +291,13 @@ MonoBehaviour:
       Data3: -1216109923
       Data4: -616794234
     Path: event:/SFX/Player/Timestop
+  <Respawn_Sfx>k__BackingField:
+    Guid:
+      Data1: 1308370525
+      Data2: 1250717723
+      Data3: -398096468
+      Data4: -1213596766
+    Path: event:/SFX/Player/Respawn
   <EnemyHurt_Sfx>k__BackingField:
     Guid:
       Data1: 1319687551
@@ -332,7 +339,7 @@ MonoBehaviour:
       Data2: 1079017172
       Data3: 1258444467
       Data4: -1164580799
-    Path: event:/SFX/Enemy/BossDeath
+    Path: event:/SFX/Enemy/Boss/BossDeath
   <Fireball_Sfx>k__BackingField:
     Guid:
       Data1: -1751040548
@@ -346,21 +353,21 @@ MonoBehaviour:
       Data2: 1224289690
       Data3: 1886634908
       Data4: -1035424522
-    Path: event:/SFX/Enemy/PlatformFadein
+    Path: event:/SFX/Enemy/Boss/PlatformFadein
   <SecondPhase_Sfx>k__BackingField:
     Guid:
       Data1: 1855268991
       Data2: 1150231536
       Data3: -803216245
       Data4: -2041058051
-    Path: event:/SFX/Enemy/SecondPhase
+    Path: event:/SFX/Enemy/Boss/SecondPhase
   <Teleport_Sfx>k__BackingField:
     Guid:
       Data1: 215125771
       Data2: 1299579461
       Data3: -1748268898
       Data4: -511008372
-    Path: event:/SFX/Enemy/Teleport
+    Path: event:/SFX/Enemy/Boss/Teleport
   <Click_Sfx>k__BackingField:
     Guid:
       Data1: 1903587933

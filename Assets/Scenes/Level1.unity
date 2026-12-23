@@ -317,26 +317,6 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-    - target: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: <Prefire_Sfx>k__BackingField.Path
-      value: event:/SFX/Enemy/KlingPrefire
-      objectReference: {fileID: 0}
-    - target: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: <Prefire_Sfx>k__BackingField.Guid.Data1
-      value: 999050621
-      objectReference: {fileID: 0}
-    - target: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: <Prefire_Sfx>k__BackingField.Guid.Data2
-      value: 1172393100
-      objectReference: {fileID: 0}
-    - target: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: <Prefire_Sfx>k__BackingField.Guid.Data3
-      value: -1634540627
-      objectReference: {fileID: 0}
-    - target: {fileID: 154324445676724958, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: <Prefire_Sfx>k__BackingField.Guid.Data4
-      value: 1070691218
-      objectReference: {fileID: 0}
     - target: {fileID: 3336594654288083377, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1605,13 +1585,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1530033936851221451, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.07
+    - target: {fileID: 25015208864750624, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 0.94
       objectReference: {fileID: 0}
-    - target: {fileID: 1530033936851221451, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
+    - target: {fileID: 427942604614489225, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.39
+      value: -0.112
       objectReference: {fileID: 0}
     - target: {fileID: 1806014915545703985, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1653,49 +1633,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1806014915545703985, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3805615632883413700, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: m_Size.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3805615632883413700, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: m_Size.y
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 3835129501900098088, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_Name
       value: Checkpoint
       objectReference: {fileID: 0}
-    - target: {fileID: 4720857555249457661, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: _activeColor.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4720857555249457661, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: _inactiveColor.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7811579056654053735, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7826279522482060999, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7826279522482060999, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7826279522482060999, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7826279522482060999, guid: cd4d9842da9c0455b93cb7978cbf9150, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.22
+      value: 2.089
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
