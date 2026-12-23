@@ -2331,6 +2331,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &578514003
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1018585059744839176, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_Name
+      value: Moving Saw
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 24.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7795781308837644827, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 41b25c065e2e744e285493b583a3045b, type: 3}
 --- !u!1001 &676055873
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2730,7 +2787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5912636195517561317, guid: 0474a334555164ee389f31b18994005a, type: 3}
       propertyPath: PillarCount
-      value: 22
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6947307383091930627, guid: 0474a334555164ee389f31b18994005a, type: 3}
       propertyPath: DetectionRadius
@@ -64831,8 +64888,8 @@ Tilemap:
     - m_LocalIndex: 66
       m_Tile:
         serializedVersion: 2
-        m_TileIndex: 13
-        m_TileSpriteIndex: 0
+        m_TileIndex: 14
+        m_TileSpriteIndex: 1
         m_TileMatrixIndex: 0
         m_TileColorIndex: 0
         m_TileObjectToInstantiateIndex: 65535
@@ -74867,10 +74924,10 @@ Tilemap:
     m_RefCount: 16
     m_Data: {fileID: 11400000, guid: 4ffa9c80abb0b441f831de4e693207e0, type: 2}
   - serializedVersion: 2
-    m_RefCount: 2928
+    m_RefCount: 2927
     m_Data: {fileID: 11400000, guid: b1d7c6f02d2204adda746429fb43b26c, type: 2}
   - serializedVersion: 2
-    m_RefCount: 12
+    m_RefCount: 13
     m_Data: {fileID: 11400000, guid: 8309d4fcdf6b549f498fcc3d51032cfc, type: 2}
   - serializedVersion: 2
     m_RefCount: 4
@@ -74901,10 +74958,10 @@ Tilemap:
     m_Data: {fileID: 0}
   m_TileSpriteArray:
   - serializedVersion: 2
-    m_RefCount: 2719
+    m_RefCount: 2718
     m_Data: {fileID: 747588568, guid: 7460214d190050c468c076d515751cfb, type: 3}
   - serializedVersion: 2
-    m_RefCount: 11
+    m_RefCount: 12
     m_Data: {fileID: 1880054933, guid: 7460214d190050c468c076d515751cfb, type: 3}
   - serializedVersion: 2
     m_RefCount: 155
@@ -75211,6 +75268,7 @@ SceneRoots:
   - {fileID: 756483019}
   - {fileID: 775538430}
   - {fileID: 1882288536}
+  - {fileID: 578514003}
   - {fileID: 1475173157}
   - {fileID: 1071846155}
   - {fileID: 1059388115}
