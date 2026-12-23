@@ -22,7 +22,7 @@ MonoBehaviour:
   _baseSpeed: 30
   _rotateTowardsDirection: 1
   _lifeTime: 20
-  _fadeDuration: 0.25
+  _fadeDuration: 0.02
   _sineAmplitude: 5
   _sineFrequency: 5
   _trackingStrength: 3
