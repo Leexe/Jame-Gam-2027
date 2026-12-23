@@ -126,6 +126,7 @@ public class PlayerController : MonoBehaviour
 		PlayerMovement.RespawnAt(position);
 		CinemachineCore.OnTargetObjectWarped(transform, delta);
 		Health.Revive();
+		GameManager.Instance.ResetLevel();
 	}
 
 	private void HandleRevive(float _, float _2)

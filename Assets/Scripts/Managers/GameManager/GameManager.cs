@@ -25,6 +25,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 	public event Action OnResumeGame;
 	public event Action OnPauseGame;
+	public event Action OnLevelReset;
 
 	private void Start()
 	{
@@ -117,5 +118,11 @@ public class GameManager : MonoSingleton<GameManager>
 	{
 		Resume();
 		LevelManager.Instance.SwitchScenes(LevelManager.Instance.MainMenuSceneName);
+	}
+
+	public void ResetLevel()
+	{
+		BulletManager.Instance.ClearAllBullets();
+		OnLevelReset?.Invoke();
 	}
 }

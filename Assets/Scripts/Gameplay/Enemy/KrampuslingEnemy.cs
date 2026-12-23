@@ -52,6 +52,19 @@ public sealed class KrampuslingEnemy : EnemyBase
 		_player = player.GetComponent<PlayerController>();
 	}
 
+	private void OnEnable()
+	{
+		GameManager.Instance.OnLevelReset += Respawn;
+	}
+
+	private void OnDisable()
+	{
+		if (GameManager.Instance)
+		{
+			GameManager.Instance.OnLevelReset -= Respawn;
+		}
+	}
+
 	protected override void OnFixedUpdate(float fixedDt)
 	{
 		_animation.Speed = CurrentTimeScale;
@@ -69,15 +82,6 @@ public sealed class KrampuslingEnemy : EnemyBase
 
 			if (CurrentState == State.Dead)
 			{
-				if (!_wave)
-				{
-					Destroy(gameObject);
-				}
-				else if (!_wave.HasActivePillars)
-				{
-					Destroy(gameObject);
-				}
-
 				return;
 			}
 
@@ -138,6 +142,15 @@ public sealed class KrampuslingEnemy : EnemyBase
 			Play(State.Damaged, _hurt);
 			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyHurt_Sfx);
 		}
+	}
+
+	private void Respawn()
+	{
+		Play(State.Idle, _idle);
+		Health.Revive();
+		AcceptsHits = true;
+		EntityCollider.enabled = true;
+		_cooldown = 0f;
 	}
 
 	private void Play(State state, AnimationClip clip)
