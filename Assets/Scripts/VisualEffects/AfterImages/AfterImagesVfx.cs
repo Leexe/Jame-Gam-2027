@@ -26,6 +26,9 @@ namespace AfterImages
 		[Min(0f)]
 		public float IntervalDuration;
 
+		[Tooltip("Maximum random offset shared by all sprites in an afterimage")]
+		public Vector2 RandomizedSpawnOffset;
+
 		[Tooltip("How fast to cycle through the gradient")]
 		[Min(0f)]
 		public float GradientSpeed;
@@ -36,7 +39,8 @@ namespace AfterImages
 			float fadeDuration,
 			float intervalDuration,
 			float gradientSpeed,
-			float afterImageDuration = -1f
+			float afterImageDuration = -1f,
+			Vector2 randomizedSpawnOffset = default
 		)
 		{
 			DashGradient = dashGradient;
@@ -45,6 +49,7 @@ namespace AfterImages
 			IntervalDuration = intervalDuration;
 			GradientSpeed = gradientSpeed;
 			AfterImageDuration = afterImageDuration;
+			RandomizedSpawnOffset = randomizedSpawnOffset;
 		}
 	}
 }
@@ -60,66 +65,73 @@ public class AfterImagesVfx : MonoBehaviour
 
 	[Header("Settings")]
 	[SerializeField]
+	[Min(1)]
 	[Tooltip("The number of pooled after image instances")]
 	private int _maxPoolCount = 20;
 
 	private AfterimageSettings? _settings;
-	private readonly List<List<AfterimageInstance>> _pool = new();
+	private AfterimageInstance[,] _pool;
 	private float _intervalCounter;
 	private int _poolIndex;
-	private bool _enableAfterImages;
 	private Tween _shutdownTween;
 
 	private void Start()
 	{
-		for (int i = 0; i < _spriteToCopy.Count; i++)
+		if (!_spriteRendererPrefab || !_spriteRendererPrefab.TryGetComponent(out AfterimageInstance prefab))
 		{
-			_pool.Add(new List<AfterimageInstance>());
-			for (int j = 0; j < _maxPoolCount; j++)
+			Debug.LogError("Assign a prefab with an AfterimageInstance component", this);
+			enabled = false;
+			return;
+		}
+
+		_pool = new AfterimageInstance[_maxPoolCount, _spriteToCopy.Count];
+		for (int i = 0; i < _maxPoolCount; i++)
+		{
+			for (int j = 0; j < _spriteToCopy.Count; j++)
 			{
-				AfterimageInstance instance = Instantiate(_spriteRendererPrefab).GetComponent<AfterimageInstance>();
-				_pool[i].Add(instance);
+				_pool[i, j] = Instantiate(prefab);
 			}
 		}
 	}
 
 	private void OnDisable()
 	{
-		_shutdownTween.Complete();
+		EndImages(0f);
 	}
 
-	private void Update()
+	private void LateUpdate()
 	{
-		if (_settings == null)
+		if (!_settings.HasValue || Time.deltaTime <= 0f)
 		{
 			return;
 		}
-		AfterimageSettings settings = _settings.Value;
 
-		if (!_enableAfterImages)
-		{
-			_intervalCounter = 0f;
-			return;
-		}
-
-		if (_intervalCounter <= 0f)
-		{
-			for (int i = 0; i < _pool.Count; i++)
-			{
-				List<AfterimageInstance> pool = _pool[i];
-				pool[_poolIndex]
-					.ShowImage(
-						_spriteToCopy[i].transform,
-						_spriteToCopy[i].sprite,
-						settings.DashGradient.Evaluate(Mathf.PingPong(Time.time * settings.GradientSpeed, 1f)),
-						settings.StartOpacity,
-						settings.FadeDuration
-					);
-			}
-			_poolIndex = (_poolIndex + 1) % _maxPoolCount;
-			_intervalCounter = settings.IntervalDuration;
-		}
 		_intervalCounter -= Time.deltaTime;
+		if (_intervalCounter > 0f)
+		{
+			return;
+		}
+
+		AfterimageSettings settings = _settings.Value;
+		Color color = settings.DashGradient.Evaluate(Mathf.PingPong(Time.time * settings.GradientSpeed, 1f));
+		color.a = settings.StartOpacity;
+
+		Vector2 range = settings.RandomizedSpawnOffset;
+		Vector3 offset =
+			range == Vector2.zero
+				? Vector3.zero
+				: new Vector3(Random.Range(-range.x / 2, range.x / 2), Random.Range(-range.y / 2, range.y / 2), 0f);
+		for (int i = 0; i < _spriteToCopy.Count; i++)
+		{
+			SpriteRenderer source = _spriteToCopy[i];
+			if (source && source.enabled && source.gameObject.activeInHierarchy && source.sprite)
+			{
+				_pool[_poolIndex, i].ShowImage(source, color, settings.FadeDuration, offset);
+			}
+		}
+
+		_poolIndex = (_poolIndex + 1) % _pool.GetLength(0);
+		_intervalCounter = settings.IntervalDuration;
 	}
 
 	public void StartImages(AfterimageSettings settings)
@@ -127,28 +139,29 @@ public class AfterImagesVfx : MonoBehaviour
 		_shutdownTween.Stop();
 		_settings = settings;
 		_intervalCounter = 0f;
-		_enableAfterImages = true;
 		if (settings.AfterImageDuration >= 0)
 		{
 			_shutdownTween = Tween.Delay(this, settings.AfterImageDuration, script => script.EndImages());
 		}
 	}
-	
+
 	public void EndImages(float fadeOutDuration)
-{
-    EndImages();
-    for (int i = 0; i < _pool.Count; i++)
-    {
-        for (int j = 0; j < _pool[i].Count; j++)
-        {
-            _pool[i][j].FadeOut(fadeOutDuration);
-        }
-    }
-}
+	{
+		EndImages();
+		if (_pool == null)
+		{
+			return;
+		}
+
+		foreach (AfterimageInstance image in _pool)
+		{
+			image.FadeOut(fadeOutDuration);
+		}
+	}
 
 	public void EndImages()
 	{
 		_shutdownTween.Stop();
-		_enableAfterImages = false;
+		_settings = null;
 	}
 }

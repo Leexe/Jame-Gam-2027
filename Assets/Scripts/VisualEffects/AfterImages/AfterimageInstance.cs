@@ -14,14 +14,18 @@ public class AfterimageInstance : MonoBehaviour
 		_fadeTween.Stop();
 	}
 
-	public void ShowImage(Transform t, Sprite sprite, Color color, float startOpacity, float fadeDuration)
+	public void ShowImage(SpriteRenderer source, Color color, float fadeDuration, Vector3 offset)
 	{
 		_fadeTween.Stop();
-		_spriteRenderer.sprite = sprite;
+		_spriteRenderer.sprite = source.sprite;
+		_spriteRenderer.flipX = source.flipX;
+		_spriteRenderer.flipY = source.flipY;
 		_spriteRenderer.color = color;
+
+		Transform t = source.transform;
 		transform.localScale = t.lossyScale;
-		transform.SetPositionAndRotation(t.position, t.rotation);
-		_fadeTween = Tween.Alpha(_spriteRenderer, startOpacity, 0f, fadeDuration);
+		transform.SetPositionAndRotation(t.position + offset, t.rotation);
+		_fadeTween = Tween.Alpha(_spriteRenderer, 0f, fadeDuration);
 	}
 
 	public void FadeOut(float duration)
@@ -31,7 +35,14 @@ public class AfterimageInstance : MonoBehaviour
 			return;
 		}
 
-		_fadeTween.Stop();
-		_fadeTween = Tween.Alpha(_spriteRenderer, _spriteRenderer.color.a, 0f, duration);
+		float remaining = _fadeTween.duration - _fadeTween.elapsedTime;
+		if (duration <= 0f || remaining <= 0f)
+		{
+			_fadeTween.Complete();
+			return;
+		}
+
+		// Fit the rest of this fade into the requested time without starting a second tween.
+		_fadeTween.timeScale = remaining / duration;
 	}
 }
