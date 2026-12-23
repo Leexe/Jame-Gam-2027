@@ -15,21 +15,21 @@ MonoBehaviour:
   _attacks:
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.2
-  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
+  - Attack: {fileID: 11400000, guid: e30fbc5b2b5f8490d90c40648c785668, type: 2}
     DelayAfter: 0.2
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.2
-  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
+  - Attack: {fileID: 11400000, guid: e30fbc5b2b5f8490d90c40648c785668, type: 2}
     DelayAfter: 0.2
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.2
-  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
+  - Attack: {fileID: 11400000, guid: e30fbc5b2b5f8490d90c40648c785668, type: 2}
     DelayAfter: 0.2
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.2
-  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
+  - Attack: {fileID: 11400000, guid: e30fbc5b2b5f8490d90c40648c785668, type: 2}
     DelayAfter: 0.2
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.2
-  - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
+  - Attack: {fileID: 11400000, guid: e30fbc5b2b5f8490d90c40648c785668, type: 2}
     DelayAfter: 0.2

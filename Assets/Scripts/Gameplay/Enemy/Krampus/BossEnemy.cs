@@ -91,7 +91,6 @@ public partial class BossEnemy : EnemyBase
 					PlayAnim(PhaseChangeAnim);
 					ChangeState(State.Damaged);
 				}
-
 				else if (PickRandomAttack(out Attack atk))
 				{
 					if (atk.FacePlayer)
@@ -222,8 +221,10 @@ public partial class BossEnemy : EnemyBase
 	{
 		public AnimationClip Anim;
 		public bool FacePlayer;
+
 		[Tooltip("How many other attacks must happen before this attack can appear again")]
 		public int RepeatAfter = 1;
+		public bool StopMovement;
 		public float RecoveryTime;
 	}
 }
