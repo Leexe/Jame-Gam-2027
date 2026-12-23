@@ -48,6 +48,8 @@ public partial class BossEnemy : EnemyBase
 	public Attack[] Phase2Attacks;
 
 	[Header("Animations")]
+	[Range(0f, 1f)]
+	public float Phase2SlowedScale = 0.5f;
 	public AnimationClip IdleAnim;
 	public AnimationClip PhaseChangeAnim;
 	public AnimationClip DeathAnim;
@@ -130,6 +132,8 @@ public partial class BossEnemy : EnemyBase
 				if (Health.GetNormalizedHealth < Phase2HealthThreshold && !_isPhase2)
 				{
 					_isPhase2 = true;
+					SlowedScale = Phase2SlowedScale;
+
 					PlayAnim(PhaseChangeAnim);
 					ChangeState(State.Damaged);
 				}
@@ -296,6 +300,12 @@ public partial class BossEnemy : EnemyBase
 
 	protected override void OnTakeDamage(Bullet b)
 	{
+		// Can't take damage in certain states
+		if (CurrentState is State.Dead or State.Damaged || _currentAttack?.Invincible == true)
+		{
+			return;
+		}
+
 		// doesn't take damage during phase transition
 		if (CurrentState is State.Dead or State.Damaged)
 		{
@@ -341,6 +351,7 @@ public partial class BossEnemy : EnemyBase
 		[Tooltip("How many other attacks must happen before this attack can appear again")]
 		public int RepeatAfter = 1;
 		public bool StopMovement;
+		public bool Invincible;
 		public float RecoveryTime;
 	}
 }

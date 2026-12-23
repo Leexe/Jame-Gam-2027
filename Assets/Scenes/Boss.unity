@@ -1174,38 +1174,58 @@ MonoBehaviour:
     FacePlayer: 0
     RepeatAfter: 1
     StopMovement: 0
+    Invincible: 1
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: 1cd39f2cdcd9d4d9e9dd6c7efe885e19, type: 2}
     FacePlayer: 0
     RepeatAfter: 2
     StopMovement: 0
+    Invincible: 0
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: 77dba7fc787b1407b9eb62def6992143, type: 2}
     FacePlayer: 1
     RepeatAfter: 2
     StopMovement: 0
+    Invincible: 0
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: f45f3e58af00f49a986c693d005cde2a, type: 2}
     FacePlayer: 1
     RepeatAfter: 2
     StopMovement: 0
+    Invincible: 0
     RecoveryTime: 0
   Phase2Attacks:
   - Anim: {fileID: 7400000, guid: 0dc62e7f307994b56ad8928f33746f56, type: 2}
     FacePlayer: 0
     RepeatAfter: 1
     StopMovement: 0
+    Invincible: 1
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: 4ed64dd50ca7c4efc99c24c2282e48b6, type: 2}
     FacePlayer: 0
     RepeatAfter: 2
     StopMovement: 0
+    Invincible: 0
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: 88b1e0b0176db444489da4a0b016c856, type: 2}
     FacePlayer: 1
     RepeatAfter: 2
     StopMovement: 0
+    Invincible: 0
     RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: 62ed7163b746f4384bbd2cca3f96c894, type: 2}
+    FacePlayer: 0
+    RepeatAfter: 2
+    StopMovement: 0
+    Invincible: 0
+    RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: 9b4be46b590af4d3c81fc67143dd2fdd, type: 2}
+    FacePlayer: 0
+    RepeatAfter: 2
+    StopMovement: 0
+    Invincible: 1
+    RecoveryTime: 0
+  Phase2SlowedScale: 0.5
   IdleAnim: {fileID: 7400000, guid: a117c3da3a5b942488033e04550efe4f, type: 2}
   PhaseChangeAnim: {fileID: 7400000, guid: dedfa27015581487cb5626b870c9fb81, type: 2}
   DeathAnim: {fileID: 7400000, guid: f7edbb65e244045e18389880e9f98390, type: 2}
@@ -1629,7 +1649,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3, y: 3}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
