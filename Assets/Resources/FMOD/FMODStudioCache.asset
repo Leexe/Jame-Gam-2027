@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639334091678297925
+  lastModified: 639335730001861599
   FileSizes: []
   Exists: 1
 --- !u!114 &-6738583445321933786
@@ -87,7 +87,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639334091678302261
+  lastModified: 639335730001865070
   FileSizes:
   - Name: 
     Value: 1438
@@ -196,7 +196,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639334838945027849
+  cacheTime: 639335730001885141
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -281,7 +281,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639334838945027849
+  lastModified: 639335730001885141
   FileSizes: []
   Exists: 1
 --- !u!114 &7559438256019049950
