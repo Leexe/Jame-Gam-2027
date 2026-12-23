@@ -63,7 +63,7 @@ MonoBehaviour:
   ShakeTime: 1
   ShakeFrequency: 14
   ShakeStrength: 0.2
-  FallSpeed: 20
+  FallSpeed: 14
   FallAccel: 10
 --- !u!212 &8746808290133205751
 SpriteRenderer:

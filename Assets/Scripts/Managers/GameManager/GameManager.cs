@@ -28,6 +28,7 @@ public class GameManager : MonoSingleton<GameManager>
 	public event Action OnResumeGame;
 	public event Action OnPauseGame;
 	public event Action OnLevelReset;
+	public event Action OnGameWin;
 
 	private void Start()
 	{
@@ -145,6 +146,11 @@ public class GameManager : MonoSingleton<GameManager>
 		}
 
 		FadeOut(() => LevelManager.Instance.SwitchScenes(nextSceneName));
+	}
+
+	public void TriggerGameWin()
+	{
+		OnGameWin?.Invoke();
 	}
 
 	public void LockPlayer()

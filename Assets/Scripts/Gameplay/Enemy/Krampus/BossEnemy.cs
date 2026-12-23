@@ -205,17 +205,7 @@ public partial class BossEnemy : EnemyBase
 			_attackTimer -= fixedDt;
 			if (_attackTimer <= 0f)
 			{
-				// check for phase change.
-				if (Health.GetNormalizedHealth < Phase2HealthThreshold && !_isPhase2)
-				{
-					_isPhase2 = true;
-					SlowedScale = Phase2SlowedScale;
-
-					PlayAnim(PhaseChangeAnim);
-					AudioManager.Instance.PlayOneShot(FMODEvents.Instance.SecondPhase_Sfx);
-					ChangeState(State.Damaged);
-				}
-				else if (PickRandomAttack(out Attack atk))
+				if (PickRandomAttack(out Attack atk))
 				{
 					_currentAttack = atk;
 					if (atk.FacePlayer)
@@ -378,7 +368,13 @@ public partial class BossEnemy : EnemyBase
 
 		if (Health.TakeDamage(b.Damage, false))
 		{
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyHurt_Sfx);
 			_damageFlashTimer = DamageFlashTime;
+
+			if (!_isPhase2 && IsPhase2 && !Health.IsDead)
+			{
+				EnterPhase2();
+			}
 		}
 	}
 
@@ -417,6 +413,24 @@ public partial class BossEnemy : EnemyBase
 		{
 			_platforms.RestorePlatforms();
 		}
+	}
+
+	public void TriggerGameWin()
+	{
+		GameManager.Instance.TriggerGameWin();
+	}
+
+	private void EnterPhase2()
+	{
+		_isPhase2 = true;
+		SlowedScale = Phase2SlowedScale;
+
+		_currentAttack = null;
+		_attackTimer = 0f;
+
+		ChangeState(State.Damaged);
+		PlayAnim(PhaseChangeAnim);
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.SecondPhase_Sfx);
 	}
 
 	//

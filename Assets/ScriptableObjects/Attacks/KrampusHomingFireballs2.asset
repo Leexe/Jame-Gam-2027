@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatternSO
   _bulletSO: {fileID: 11400000, guid: 3ba48c43dd63047cab6a87379d49578d, type: 2}
   _behavior: 4
-  _bulletCount: 5
-  _spreadAngle: 45
+  _bulletCount: 4
+  _spreadAngle: 60
   _startDistance: 0.1
   _towardsPlayer: 1
   _direction: 270
-  _baseSpeed: 8
+  _baseSpeed: 6
   _rotateTowardsDirection: 1
   _lifeTime: 20
   _fadeDuration: 0.25

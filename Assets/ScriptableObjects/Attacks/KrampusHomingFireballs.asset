@@ -19,7 +19,7 @@ MonoBehaviour:
   _startDistance: 0.1
   _towardsPlayer: 1
   _direction: 270
-  _baseSpeed: 10
+  _baseSpeed: 8
   _rotateTowardsDirection: 1
   _lifeTime: 20
   _fadeDuration: 0.25

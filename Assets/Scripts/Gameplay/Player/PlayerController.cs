@@ -117,8 +117,12 @@ public class PlayerController : MonoBehaviour
 	private void HandleDeath()
 	{
 		PlayerMovement.Stun();
-		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.PlayerDeath_Sfx);
 		GameManager.Instance.OnPlayerDeath?.Invoke();
+	}
+
+	public void PlayExplosionSound()
+	{
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.PlayerDeath_Sfx);
 	}
 
 	// Animation event on the final frame of UpperPlayerDeath.

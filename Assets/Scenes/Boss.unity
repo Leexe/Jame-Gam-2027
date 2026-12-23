@@ -259,7 +259,7 @@ MonoBehaviour:
   PillarDuration: 1
   PillarTimeSpacing: 0.3
   PillarSpacing: 2.6
-  PillarScale: {x: 2, y: 2.5}
+  PillarScale: {x: 2, y: 2.3}
   GroundCastOffset: 0.1
   GroundCastDistance: 1
 --- !u!1001 &261752106
@@ -456,13 +456,14 @@ GameObject:
   - component: {fileID: 542612808}
   - component: {fileID: 542612807}
   - component: {fileID: 542612806}
+  - component: {fileID: 542612810}
   m_Layer: 0
   m_Name: Win Screen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &542612805
 RectTransform:
   m_ObjectHideFlags: 0
@@ -560,6 +561,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 50
   m_TargetDisplay: 0
+--- !u!114 &542612810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542612804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f737bf04414641a7869c08cb0cb043d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _canvasGroup: {fileID: 542612806}
 --- !u!1 &603508551
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,7 +878,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ea12e7c5d534ad0b883efa42cb74e1c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossEncounter
   _boss: {fileID: 926571194}
   _winScreen: {fileID: 542612804}
@@ -952,7 +966,7 @@ MonoBehaviour:
   PillarDuration: 1
   PillarTimeSpacing: 0.3
   PillarSpacing: 2.6
-  PillarScale: {x: 2, y: 2.5}
+  PillarScale: {x: 2, y: 2.3}
   GroundCastOffset: 0.1
   GroundCastDistance: 1
 --- !u!1 &801527813
@@ -1054,7 +1068,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &926571183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1457,7 +1471,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.084905684, g: 0.084905684, b: 0.084905684, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -38537,7 +38551,7 @@ MonoBehaviour:
   SlowedScale: 0
   IciclePrefab: {fileID: 4443187420992804221, guid: cb82184c028a14388a63b2245e51df0e, type: 3}
   SpawnDuration: 4
-  SpawnRate: 28
+  SpawnRate: 24
   HorizontalExtent: 12.5
 --- !u!4 &1703176671 stripped
 Transform:
