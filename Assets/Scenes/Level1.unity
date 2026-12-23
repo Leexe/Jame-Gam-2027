@@ -362,13 +362,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 455090997}
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: _checkPoints.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: '_checkPoints.Array.data[0]'
       value: 
@@ -397,14 +393,6 @@ PrefabInstance:
       propertyPath: _playerTransform
       value: 
       objectReference: {fileID: 455090994}
-    - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: _playerHurtboxRadius
-      value: 0.23
-      objectReference: {fileID: 0}
-    - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
-      propertyPath: _playerHurtboxHalfExtent
-      value: 0.46
-      objectReference: {fileID: 0}
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 

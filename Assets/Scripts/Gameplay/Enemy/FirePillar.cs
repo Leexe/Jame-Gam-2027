@@ -38,6 +38,7 @@ public class FirePillar : TimeScaleBehaviour
 		if (!_animancerState.IsPlaying)
 		{
 			Animancer.Play(_animancerState);
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.FirePillar_Sfx, transform.position);
 			_animancerState.Time = 0f;
 			SpriteRenderer.enabled = true;
 		}

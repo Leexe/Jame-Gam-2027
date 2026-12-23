@@ -1,5 +1,5 @@
 using Animancer;
-using Sirenix.OdinInspector;
+using FMODUnity;
 using UnityEngine;
 
 public sealed class KrampuslingEnemy : EnemyBase
@@ -26,6 +26,10 @@ public sealed class KrampuslingEnemy : EnemyBase
 
 	[SerializeField]
 	private AnimationClip _death;
+
+	[Header("Sfx")]
+	[SerializeField]
+	private EventReference _attackSfx;
 
 	private PlayerController _player;
 	private AnimancerState _animation;
@@ -84,6 +88,11 @@ public sealed class KrampuslingEnemy : EnemyBase
 		}
 	}
 
+	public void PlayAttackSound()
+	{
+		AudioManager.Instance.PlayOneShot(_attackSfx);
+	}
+
 	public void ReleaseWave()
 	{
 		if (CurrentState != State.Attacking || !CanTargetPlayer)
@@ -107,10 +116,12 @@ public sealed class KrampuslingEnemy : EnemyBase
 			AcceptsHits = false;
 			EntityCollider.enabled = false;
 			Play(State.Dead, _death);
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyDeath_Sfx);
 		}
 		else
 		{
 			Play(State.Damaged, _hurt);
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyHurt_Sfx);
 		}
 	}
 

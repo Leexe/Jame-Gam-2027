@@ -57,6 +57,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _player: {fileID: 0}
+  _checkPoints:
+  - {fileID: 0}
 --- !u!1 &1589015870669368663
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,6 +284,34 @@ MonoBehaviour:
       Data3: -1216109923
       Data4: -616794234
     Path: event:/SFX/Player/Timestop
+  <EnemyHurt_Sfx>k__BackingField:
+    Guid:
+      Data1: 1319687551
+      Data2: 1148837623
+      Data3: -1371596113
+      Data4: -1611222158
+    Path: event:/SFX/Enemy/KlingHurt
+  <EnemyDeath_Sfx>k__BackingField:
+    Guid:
+      Data1: -729030676
+      Data2: 1192659173
+      Data3: 263667620
+      Data4: 56229499
+    Path: event:/SFX/Enemy/KlingDeath
+  <FirePillar_Sfx>k__BackingField:
+    Guid:
+      Data1: -1778031860
+      Data2: 1217163832
+      Data3: 1067762110
+      Data4: -117002075
+    Path: event:/SFX/Enemy/Firepillar
+  <FireEnemyPreFire_Sfx>k__BackingField:
+    Guid:
+      Data1: 999050621
+      Data2: 1172393100
+      Data3: -1634540627
+      Data4: 1070691218
+    Path: event:/SFX/Enemy/KlingPrefire
 --- !u!1 &6314510591222276881
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,8 +493,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _playerTransform: {fileID: 0}
-  _playerHurtboxRadius: 0.5
-  _playerHurtboxHalfExtent: 0.25
+  _playerHurtboxRadius: 0.23
+  _playerHurtboxHalfExtent: 0.46
   _bulletBounds: 100
   _drawHitboxes: 1
 --- !u!1 &8852585203629962460

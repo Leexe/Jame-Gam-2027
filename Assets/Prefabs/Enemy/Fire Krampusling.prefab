@@ -245,6 +245,13 @@ MonoBehaviour:
   _cast: {fileID: 7400000, guid: 73f79b26662b3484eb9e21ad08e43d31, type: 2}
   _hurt: {fileID: 7400000, guid: c78a493684ce84f23ac198b11eb4be19, type: 2}
   _death: {fileID: 7400000, guid: 2c0806646e89345e9bdff242ae642723, type: 2}
+  _attackSfx:
+    Guid:
+      Data1: 999050621
+      Data2: 1172393100
+      Data3: -1634540627
+      Data4: 1070691218
+    Path: event:/SFX/Enemy/KlingPrefire
 --- !u!1 &4616854679935101289
 GameObject:
   m_ObjectHideFlags: 0

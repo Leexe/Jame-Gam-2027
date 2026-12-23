@@ -113,7 +113,7 @@ public partial class MyCharacterController
 				SetGravity(PlayerSettings.ShootingGravityMult * PlayerSettings.DefaultGravityScale);
 				_fireDelayCounter = PlayerSettings.FireDelay;
 				_fireBufferCounter = 0f;
-				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Prefire_Sfx);
+				// AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Prefire_Sfx);
 				break;
 			}
 
@@ -122,7 +122,9 @@ public partial class MyCharacterController
 				OnShoot?.Invoke();
 				Vector2 relVel = _rb.linearVelocity - PlatformVelocity;
 				SetHorSpeed(
-					PlatformVelocity.x + (relVel.x * PlayerSettings.FireVelocityMult.x) - (AimDirection.x * PlayerSettings.FireKnockback)
+					PlatformVelocity.x
+						+ (relVel.x * PlayerSettings.FireVelocityMult.x)
+						- (AimDirection.x * PlayerSettings.FireKnockback)
 				);
 				SetVertSpeed(PlatformVelocity.y + (relVel.y * PlayerSettings.FireVelocityMult.y));
 				_fireRateCounter = 1f / PlayerSettings.FireRate;

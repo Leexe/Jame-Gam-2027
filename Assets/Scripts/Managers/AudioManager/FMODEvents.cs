@@ -46,6 +46,18 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 	[field: SerializeField]
 	public EventReference Timestop_Sfx { get; private set; }
 
+	[field: SerializeField]
+	public EventReference EnemyHurt_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference EnemyDeath_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference FirePillar_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference FireEnemyPreFire_Sfx { get; private set; }
+
 	#endregion
 
 	#region Looping SFX
