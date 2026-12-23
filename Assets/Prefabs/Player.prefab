@@ -2849,13 +2849,16 @@ MonoBehaviour:
   _playerCollider: {fileID: 2760903645136618685}
   PlayerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   _groundCheckTransform: {fileID: 4708914307212821860}
-  _groundCheckSize: {x: 0.69, y: 0.02}
+  _groundCheckSize: {x: 0.68, y: 0.02}
   _groundCheckLayerMask:
     serializedVersion: 2
-    m_Bits: 4608
+    m_Bits: 20992
   _platformLayerMask:
     serializedVersion: 2
     m_Bits: 4096
+  _movingObjectLayerMask:
+    serializedVersion: 2
+    m_Bits: 16384
   _enableDebugging: 1
 --- !u!114 &3138421485608791841
 MonoBehaviour:
@@ -6250,7 +6253,7 @@ Transform:
   m_GameObject: {fileID: 6765125116241384597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03, y: -0.849, z: 0}
+  m_LocalPosition: {x: 0.031, y: -0.819, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

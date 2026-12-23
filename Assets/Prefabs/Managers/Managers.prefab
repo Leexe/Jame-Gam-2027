@@ -458,7 +458,7 @@ MonoBehaviour:
   _maxBullets: 1000
   _wallLayerMask:
     serializedVersion: 2
-    m_Bits: 5632
+    m_Bits: 22016
   _enemyLayerMask:
     serializedVersion: 2
     m_Bits: 64

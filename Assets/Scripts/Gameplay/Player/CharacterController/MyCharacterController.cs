@@ -28,7 +28,12 @@ public partial class MyCharacterController : MonoBehaviour
 	private LayerMask _groundCheckLayerMask;
 
 	[SerializeField]
+	[Tooltip("One-way platforms the player can drop through.")]
 	private LayerMask _platformLayerMask;
+
+	[SerializeField]
+	[Tooltip("Solid ground that carries the player using its MovingObject velocity.")]
+	private LayerMask _movingObjectLayerMask;
 
 	[Header("Debugging")]
 	[SerializeField]
@@ -64,7 +69,7 @@ public partial class MyCharacterController : MonoBehaviour
 	private Collider2D _lastGroundCollider;
 	private Collider2D _droppingPlatform;
 	private Tween _dropThroughTween;
-	private MovingObject _currentPlatform;
+	private MovingObject _movingGround;
 	private Vector2 _movementInput;
 	private bool _isLookingRight = true;
 	private bool _applyHorFriction = true;
@@ -74,7 +79,7 @@ public partial class MyCharacterController : MonoBehaviour
 	public int LookDir => _isLookingRight ? 1 : -1;
 	public Rigidbody2D Rb => _rb;
 	public bool IsGrounded => _lastGroundCollider != null;
-	public Vector2 PlatformVelocity => _currentPlatform == null ? Vector2.zero : _currentPlatform.Velocity;
+	public Vector2 PlatformVelocity => _movingGround == null ? Vector2.zero : _movingGround.Velocity;
 	public bool CanPrepareToShoot =>
 		_fireRateCounter <= 0
 		&& _fireBufferCounter > 0
@@ -388,16 +393,16 @@ public partial class MyCharacterController : MonoBehaviour
 				OnLand?.Invoke();
 			}
 			_lastGroundCollider = hit.collider;
-			_currentPlatform =
-				((1 << hit.collider.gameObject.layer) & _platformLayerMask) != 0
-					? hit.collider.gameObject.GetComponentInParent<MovingObject>()
-					: null;
+			int layerBit = 1 << _lastGroundCollider.gameObject.layer;
+			_movingGround = (layerBit & _movingObjectLayerMask) != 0
+				? _lastGroundCollider.GetComponentInParent<MovingObject>()
+				: null;
 		}
 		// If player in the air, clear variables
 		else if (!hit)
 		{
 			_lastGroundCollider = null;
-			_currentPlatform = null;
+			_movingGround = null;
 		}
 	}
 
