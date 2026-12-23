@@ -3,7 +3,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class PlatformsAbility : MonoBehaviour
+public class PlatformsAbility : TimeScaleBehaviour
 {
     public float DisableDuration = 10f;
     public Renderer Renderer;
@@ -14,6 +14,14 @@ public class PlatformsAbility : MonoBehaviour
     private void OnDestroy()
     {
         _platformFadeSequence.Stop();
+    }
+
+    private void Update()
+    {
+        if (_platformFadeSequence.isAlive)
+        {
+            _platformFadeSequence.timeScale = CurrentTimeScale;
+        }
     }
 
     [Button]

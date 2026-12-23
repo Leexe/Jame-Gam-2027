@@ -4,13 +4,21 @@ using UnityEngine;
 // bullet pattern that it does.
 // since animations can only call functions on the same gameobject as the
 // animator, we use this script to trigger the correct shooting script.
+
+// YOU CAN'T ANIMATE COMPONENT REFERENCES, SO YOU JUST HAVE TO HARDCODE
+// EVERY BULLETSHOOTER THAT YOU USE HERE.
 public class StartShooterAbility : MonoBehaviour
 {
-    // should be set by animation prior to activation
-    public BulletShooter BulletShooter;
+    public BulletShooter HomingBulletShooter;
+    public BulletShooter OtherShooter;
 
-    public void ActivateShooter()
+    public void ActivateHomingShooter()
     {
-        BulletShooter.StartShooting();
+        HomingBulletShooter.StartShooting();
+    }
+
+    public void ActivateOtherShooter()
+    {
+        OtherShooter.StartShooting();
     }
 }

@@ -143,14 +143,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226735759}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -19.5, y: -2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 248456479}
   - {fileID: 797814233}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 852036078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &248456478
 GameObject:
@@ -309,6 +309,60 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+--- !u!1 &603508551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 603508552}
+  - component: {fileID: 603508553}
+  m_Layer: 6
+  m_Name: HomingBulletShooter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &603508552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603508551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 926571190}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &603508553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603508551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb78e101fd8d74687a4e82adb55f2d54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
+  SlowedScale: 0
+  _patterns:
+  - {fileID: 11400000, guid: e4f5e9418183e498f9a9e0a545343eac, type: 2}
+  _shootPoints:
+  - {fileID: 642021764}
+  _team: 1
+  _loop: 0
+  _positionUpdateMode: 0
+  _attackDelayMultiplier: 1
+  _enableShooting: 0
 --- !u!1 &642021763
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,6 +394,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1260510427}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -180}
+--- !u!1 &758665273
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 758665275}
+  - component: {fileID: 758665274}
+  m_Layer: 0
+  m_Name: IcicleSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &758665274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758665273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 733f621fb2d1b44f284d597880c7bb5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IciclesAbility
+  SlowedScale: 0
+  IciclePrefab: {fileID: 4443187420992804221, guid: 8b2baac52e969407cb11603d5b8a1b97, type: 3}
+  SpawnDuration: 4
+  SpawnRate: 20
+  HorizontalExtent: 12.5
+--- !u!4 &758665275
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758665273}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.5, y: 10.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 852036078}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &786180592
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,7 +554,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 801527813}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -19.5, y: -2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
@@ -459,6 +562,42 @@ Transform:
   - {fileID: 1424058534}
   - {fileID: 1667682167}
   - {fileID: 1462856828}
+  m_Father: {fileID: 852036078}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &852036077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 852036078}
+  m_Layer: 0
+  m_Name: Boss Objects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &852036078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 852036077}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 926571190}
+  - {fileID: 801527814}
+  - {fileID: 226735760}
+  - {fileID: 758665275}
+  - {fileID: 1695964237}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &890567133 stripped
@@ -485,6 +624,8 @@ GameObject:
   - component: {fileID: 926571196}
   - component: {fileID: 926571195}
   - component: {fileID: 926571197}
+  - component: {fileID: 926571198}
+  - component: {fileID: 926571199}
   m_Layer: 6
   m_Name: KRAMPUS
   m_TagString: Untagged
@@ -564,13 +705,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 926571182}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -19.5, y: 7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1260510427}
-  m_Father: {fileID: 0}
+  - {fileID: 603508552}
+  m_Father: {fileID: 852036078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &926571191
 MonoBehaviour:
@@ -662,6 +804,7 @@ MonoBehaviour:
   Rb: {fileID: 926571185}
   Root: {fileID: 1260510427}
   Health: {fileID: 926571183}
+  EntityCollider: {fileID: 0}
   GroupId: 
   DetectionRadius: 10
   Animancer: {fileID: 926571191}
@@ -681,11 +824,24 @@ MonoBehaviour:
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: 1cd39f2cdcd9d4d9e9dd6c7efe885e19, type: 2}
     FacePlayer: 0
+    RepeatAfter: 2
+    RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: 77dba7fc787b1407b9eb62def6992143, type: 2}
+    FacePlayer: 1
+    RepeatAfter: 2
+    RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: f45f3e58af00f49a986c693d005cde2a, type: 2}
+    FacePlayer: 0
+    RepeatAfter: 2
+    RecoveryTime: 0
+  Phase2Attacks:
+  - Anim: {fileID: 7400000, guid: 0dc62e7f307994b56ad8928f33746f56, type: 2}
+    FacePlayer: 0
     RepeatAfter: 1
     RecoveryTime: 0
-  Phase2Attacks: []
   IdleAnim: {fileID: 7400000, guid: a117c3da3a5b942488033e04550efe4f, type: 2}
-  DeathAnim: {fileID: 7400000, guid: a117c3da3a5b942488033e04550efe4f, type: 2}
+  PhaseChangeAnim: {fileID: 7400000, guid: dedfa27015581487cb5626b870c9fb81, type: 2}
+  DeathAnim: {fileID: 7400000, guid: f7edbb65e244045e18389880e9f98390, type: 2}
 --- !u!114 &926571195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -729,9 +885,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6b91da903784f5fa220b13dc2b18d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformsAbility
+  SlowedScale: 0
   DisableDuration: 10
   Renderer: {fileID: 1709441841}
   Collider: {fileID: 1709441840}
+--- !u!114 &926571198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926571182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d36c02592d6294790b8d2ff6f8e00434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartShooterAbility
+  HomingBulletShooter: {fileID: 603508553}
+  OtherShooter: {fileID: 0}
+--- !u!114 &926571199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926571182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54334fac2289346d592696ae2c73340f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IciclesAbility
+  Spawner: {fileID: 758665274}
+  Phase2Spawner: {fileID: 1695964238}
 --- !u!1 &1260510426
 GameObject:
   m_ObjectHideFlags: 0
@@ -873,7 +1058,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1260510427}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9408,6 +9593,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 801527814}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1695964236
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1695964237}
+  - component: {fileID: 1695964238}
+  m_Layer: 0
+  m_Name: IcicleSpawnerPhase2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1695964237
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695964236}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.5, y: 10.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 852036078}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1695964238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695964236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 733f621fb2d1b44f284d597880c7bb5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IciclesAbility
+  SlowedScale: 0
+  IciclePrefab: {fileID: 4443187420992804221, guid: cb82184c028a14388a63b2245e51df0e, type: 3}
+  SpawnDuration: 4
+  SpawnRate: 28
+  HorizontalExtent: 12.5
 --- !u!1 &1709441836
 GameObject:
   m_ObjectHideFlags: 0
@@ -21322,6 +21556,4 @@ SceneRoots:
   - {fileID: 1316235456}
   - {fileID: 1954338873}
   - {fileID: 1379777306}
-  - {fileID: 926571190}
-  - {fileID: 801527814}
-  - {fileID: 226735760}
+  - {fileID: 852036078}
