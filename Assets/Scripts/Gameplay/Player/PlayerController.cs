@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
 		Health.OnRevive += HandleRevive;
 		PlayerMovement.OnDashStart += StartDashIFrames;
 		PlayerMovement.OnDashEnd += EndDashIFrames;
+		GameManager.Instance.OnLevelReset += Respawn;
 
 		_isHitInvincible = Health.IsInvincible;
 		_isDashInvincible = false;
@@ -45,6 +46,11 @@ public class PlayerController : MonoBehaviour
 		{
 			PlayerMovement.OnDashStart -= StartDashIFrames;
 			PlayerMovement.OnDashEnd -= EndDashIFrames;
+		}
+
+		if (GameManager.Instance)
+		{
+			GameManager.Instance.OnLevelReset -= Respawn;
 		}
 
 		_isDashInvincible = false;
@@ -114,7 +120,13 @@ public class PlayerController : MonoBehaviour
 		GameManager.Instance.OnPlayerDeath?.Invoke();
 	}
 
-	public void Respawn()
+	// Animation event on the final frame of UpperPlayerDeath.
+	public void OnDeathAnimationEnd()
+	{
+		GameManager.Instance.RequestRespawn();
+	}
+
+	private void Respawn()
 	{
 		if (IsAlive)
 		{
@@ -126,7 +138,6 @@ public class PlayerController : MonoBehaviour
 		PlayerMovement.RespawnAt(position);
 		CinemachineCore.OnTargetObjectWarped(transform, delta);
 		Health.Revive();
-		GameManager.Instance.ResetLevel();
 	}
 
 	private void HandleRevive(float _, float _2)

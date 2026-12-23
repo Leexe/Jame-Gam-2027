@@ -6,12 +6,13 @@ public class LevelExit : TimeScaleBehaviour
     [SerializeField]
     private string _nextSceneName;
 
-    //
-
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // todo
-        LevelManager.Instance.SwitchScenes(_nextSceneName);
+        GameManager game = GameManager.Instance;
+        if (other.attachedRigidbody == game.Player.Rb)
+        {
+            game.ExitLevel(_nextSceneName);
+        }
     }
 
     private void OnDrawGizmos()

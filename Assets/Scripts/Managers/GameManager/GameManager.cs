@@ -17,6 +17,7 @@ public class GameManager : MonoSingleton<GameManager>
 	private List<Checkpoint> _checkPoints = new();
 
 	private PlayerController _playerController;
+	private TransitionUI _transition;
 	private Checkpoint _activeCheckpoint;
 	private Vector2 _levelStart;
 
@@ -32,6 +33,7 @@ public class GameManager : MonoSingleton<GameManager>
 		if (_player)
 		{
 			_playerController = _player.GetComponent<PlayerController>();
+			_transition = FindAnyObjectByType<TransitionUI>();
 			_levelStart = _player.transform.position;
 		}
 	}
@@ -120,9 +122,45 @@ public class GameManager : MonoSingleton<GameManager>
 		LevelManager.Instance.SwitchScenes(LevelManager.Instance.MainMenuSceneName);
 	}
 
+	public void RequestRespawn()
+	{
+		if (_playerController.IsAlive)
+		{
+			return;
+		}
+
+		FadeOut(ResetLevel);
+	}
+
+	public void ExitLevel(string nextSceneName)
+	{
+		if (!_playerController.IsAlive)
+		{
+			return;
+		}
+
+		FadeOut(() => LevelManager.Instance.SwitchScenes(nextSceneName));
+	}
+
+	private void FadeOut(Action onComplete)
+	{
+		if (_transition && _transition.isActiveAndEnabled)
+		{
+			_transition.FadeOut(onComplete);
+		}
+		else
+		{
+			onComplete();
+		}
+	}
+
 	public void ResetLevel()
 	{
 		BulletManager.Instance.ClearAllBullets();
 		OnLevelReset?.Invoke();
+		if (_transition && _transition.isActiveAndEnabled)
+		{
+			_transition.FadeIn();
+		}
 	}
 }

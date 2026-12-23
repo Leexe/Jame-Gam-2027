@@ -190,7 +190,8 @@ MonoBehaviour:
   SlowedScale: 0
   _visual: {fileID: 7916820508382763260}
   _elements: []
-  _spinRate: -360
+  _spinRate: 360
+  _pivotLinePrefab: {fileID: 0}
 --- !u!114 &8901385192207530318
 MonoBehaviour:
   m_ObjectHideFlags: 0
