@@ -29,7 +29,6 @@ public class TransitionUI : MonoBehaviour
 
 	public void FadeOut(Action onComplete)
 	{
-		// Stay black during scene loading and ignore duplicate exit triggers.
 		if (IsTransitioning)
 		{
 			return;
@@ -45,11 +44,9 @@ public class TransitionUI : MonoBehaviour
 		AnimancerState state = _animancer.Play(clip);
 		state.Time = 0f;
 		state.Speed = speed;
-		// Respawn plays animations on other characters, outside this Animancer's event dispatch.
 		yield return state;
 		if (!state.IsInterrupted)
 		{
-			// Remain locked while the next scene loads or until the respawn fade-in finishes.
 			IsTransitioning = clip == _fadeOut;
 			_canvasGroup.blocksRaycasts = IsTransitioning;
 			onComplete?.Invoke();
