@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: 8a9f087d1859dfb41bfcda03a9e1f0c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3772378299392636969
+    second: KrampusUpdatedSprites_0
+  - first:
+      213: -8232938308034764222
+    second: KrampusUpdatedSprites_1
+  - first:
+      213: 7403933458080889722
+    second: KrampusUpdatedSprites_2
+  - first:
+      213: 6867731271426732908
+    second: KrampusUpdatedSprites_3
+  - first:
+      213: 6579791223846505996
+    second: KrampusUpdatedSprites_4
+  - first:
+      213: -3693862003565412577
+    second: KrampusUpdatedSprites_5
+  - first:
+      213: 4619297613492041079
+    second: KrampusUpdatedSprites_6
+  - first:
+      213: -5652615234612939249
+    second: KrampusUpdatedSprites_7
+  - first:
+      213: -2885290057946691146
+    second: KrampusUpdatedSprites_8
+  - first:
+      213: -9072024803887337295
+    second: KrampusUpdatedSprites_9
+  - first:
+      213: -8759428458093991117
+    second: KrampusUpdatedSprites_10
+  - first:
+      213: -4380694258531796904
+    second: KrampusUpdatedSprites_11
+  - first:
+      213: -2102541666807279761
+    second: KrampusUpdatedSprites_12
+  - first:
+      213: 822988243309664247
+    second: KrampusUpdatedSprites_13
+  - first:
+      213: 4523100851337960389
+    second: KrampusUpdatedSprites_14
+  - first:
+      213: 3997510444211433206
+    second: KrampusUpdatedSprites_15
+  - first:
+      213: -3196978653097639123
+    second: KrampusUpdatedSprites_16
+  - first:
+      213: -6352402731116940643
+    second: KrampusUpdatedSprites_17
+  - first:
+      213: -6843204072688669089
+    second: KrampusUpdatedSprites_18
+  - first:
+      213: -2135026267179799241
+    second: KrampusUpdatedSprites_19
+  - first:
+      213: 15452258809476048
+    second: KrampusUpdatedSprites_20
+  - first:
+      213: 8695906510331222240
+    second: KrampusUpdatedSprites_21
+  - first:
+      213: -5108526482208439089
+    second: KrampusUpdatedSprites_22
+  - first:
+      213: -5614425694386881395
+    second: KrampusUpdatedSprites_23
+  - first:
+      213: -6275382844696859046
+    second: KrampusUpdatedSprites_24
+  - first:
+      213: 291725126524524296
+    second: KrampusUpdatedSprites_25
+  - first:
+      213: -274699750157740109
+    second: KrampusUpdatedSprites_26
+  - first:
+      213: 7340873802854441294
+    second: KrampusUpdatedSprites_27
+  - first:
+      213: -717560588303647645
+    second: KrampusUpdatedSprites_28
+  - first:
+      213: -4075610797022199512
+    second: KrampusUpdatedSprites_29
+  - first:
+      213: -2174120866426160910
+    second: KrampusUpdatedSprites_30
+  - first:
+      213: 4413551985101860413
+    second: KrampusUpdatedSprites_31
+  - first:
+      213: -8049997379192199622
+    second: KrampusUpdatedSprites_32
+  - first:
+      213: 715039302086987803
+    second: KrampusUpdatedSprites_33
+  - first:
+      213: 2201037149078151490
+    second: KrampusUpdatedSprites_34
+  - first:
+      213: -3133822575979288505
+    second: KrampusUpdatedSprites_35
+  - first:
+      213: -1546140093004310594
+    second: KrampusUpdatedSprites_36
+  - first:
+      213: 7458985881966800207
+    second: KrampusUpdatedSprites_37
+  - first:
+      213: 2448619629302951583
+    second: KrampusUpdatedSprites_38
+  - first:
+      213: 8166971376239308770
+    second: KrampusUpdatedSprites_39
+  - first:
+      213: 3725726463822736197
+    second: KrampusUpdatedSprites_40
+  - first:
+      213: -2077201756226527851
+    second: KrampusUpdatedSprites_41
+  - first:
+      213: 4206043823702327881
+    second: KrampusUpdatedSprites_42
+  - first:
+      213: 3225414108324461836
+    second: KrampusUpdatedSprites_43
+  - first:
+      213: -5464572870216038774
+    second: KrampusUpdatedSprites_44
+  - first:
+      213: 4252654380271760716
+    second: KrampusUpdatedSprites_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrampusAngry1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d74f427ce1d5abc0800000000000000
+      internalID: -3772378299392636969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusAngry2
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242e1e39a3abebd80800000000000000
+      internalID: -8232938308034764222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusAngry3
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b7a8d904e00c660800000000000000
+      internalID: 7403933458080889722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusAngry4
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c637b3e54351f4f50800000000000000
+      internalID: 6867731271426732908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath1
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e8a91c14d105b50800000000000000
+      internalID: 6579791223846505996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fbb242414ccbcc0800000000000000
+      internalID: -3693862003565412577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775b00494ba0b1040800000000000000
+      internalID: 4619297613492041079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath4
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f063fe89460ed81b0800000000000000
+      internalID: -5652615234612939249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b90f1eaaf365f7d0800000000000000
+      internalID: -2885290057946691146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrampusDeath6
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b033caa181b91280800000000000000
+      internalID: -9072024803887337295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f082a362bf5b89c4a9b94441622c5d48
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":300.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      KrampusAngry1: -3772378299392636969
+      KrampusAngry2: -8232938308034764222
+      KrampusAngry3: 7403933458080889722
+      KrampusAngry4: 6867731271426732908
+      KrampusDeath1: 6579791223846505996
+      KrampusDeath2: -3693862003565412577
+      KrampusDeath3: 4619297613492041079
+      KrampusDeath4: -5652615234612939249
+      KrampusDeath5: -2885290057946691146
+      KrampusDeath6: -9072024803887337295
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
