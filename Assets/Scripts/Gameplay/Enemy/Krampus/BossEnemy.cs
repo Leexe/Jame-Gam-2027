@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AfterImages;
 using Animancer;
 using PrimeTween;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public partial class BossEnemy : EnemyBase
@@ -17,7 +18,7 @@ public partial class BossEnemy : EnemyBase
 	public Color DamageFlashColor = Color.red;
 	public float DamageFlashTime = 0.3f;
 
-	[Header("Movement")]
+	[Title("Movement")]
 	[Tooltip("Average units per second between the Teleport Ability's points")]
 	[Min(0f)]
 	public float MoveSpeed = 3f;
@@ -32,6 +33,12 @@ public partial class BossEnemy : EnemyBase
 	[Tooltip("0 moves at constant speed, 1 eases in and out at each point")]
 	[Range(0f, 1f)]
 	public float MovementSharpness = 1f;
+
+	[Min(0f)]
+	public float BobAmplitude = 0.5f;
+
+	[Min(1)]
+	public int BobCycles = 2;
 
 	[Header("Attacks")]
 	public Vector2 AttackWaitTime = new(3f, 5f);
@@ -228,11 +235,14 @@ public partial class BossEnemy : EnemyBase
 			return true;
 		}
 
-		// Advance with the same scaled physics time as the boss's attacks.
+		// Advance with the same scaled physics time as the boss's attacks
 		_moveProgress = Mathf.Min(1f, _moveProgress + (fixedDt * MoveSpeed / distance));
 		float eased = PrimeTween.Easing.Evaluate(_moveProgress, Ease.InOutSine);
 		float t = Mathf.Lerp(_moveProgress, eased, MovementSharpness);
-		Rb.MovePosition(Vector2.Lerp(_moveStart, end, t));
+		var position = Vector2.Lerp(_moveStart, end, t);
+		float yOffset = Mathf.Sin(_moveProgress * Mathf.PI * 2f * BobCycles) * BobAmplitude;
+		position.y += yOffset;
+		Rb.MovePosition(position);
 		return _moveProgress >= 1f;
 	}
 
