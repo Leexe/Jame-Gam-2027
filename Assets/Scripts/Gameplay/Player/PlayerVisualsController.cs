@@ -105,7 +105,7 @@ public class PlayerVisualsController : MonoBehaviour
 		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_playerHealth.OnDeath += PlayDeathEffect;
 		_playerHealth.OnDamage += ShowDamageVfx;
-		_playerHealth.OnRegen += HideDamageVfx;
+		_playerHealth.OnHealthChanged += HideDamageVfx;
 		_timeSlow.OnTimeStopStart += ShowTimeSlowAfterimages;
 		_timeSlow.OnTimeStopEnd += StopTimeSlowAfterimages;
 	}
@@ -133,7 +133,7 @@ public class PlayerVisualsController : MonoBehaviour
 			_playerHealth.OnIFramesStart -= PlayDamageEffect;
 			_playerHealth.OnDeath -= PlayDeathEffect;
 			_playerHealth.OnDamage -= ShowDamageVfx;
-			_playerHealth.OnRegen -= HideDamageVfx;
+			_playerHealth.OnHealthChanged -= HideDamageVfx;
 		}
 
 		if (_timeSlow)
@@ -165,6 +165,7 @@ public class PlayerVisualsController : MonoBehaviour
 	private void ShowDamageVfx(float _, float _2, float _3)
 	{
 		_hurtVfxTween.Stop();
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyHurt_Sfx);
 		_hurtVfxTween = Tween
 			.Alpha(_hurtVfx, 1f, _hurtFadeInDuration)
 			.OnComplete(
@@ -184,9 +185,9 @@ public class PlayerVisualsController : MonoBehaviour
 			);
 	}
 
-	private void HideDamageVfx(float deltaRegen, float currentHealth, float maxHealth)
+	private void HideDamageVfx(float _, float currentHealth, float maxHealth)
 	{
-		if (currentHealth >= maxHealth)
+		if (currentHealth >= maxHealth && _hurtVfxTween.isAlive)
 		{
 			_hurtVfxTween.Stop();
 			_hurtVfxTween = Tween.Alpha(_hurtVfx, 0f, _hurtFadeOutDuration);
@@ -227,9 +228,13 @@ public class PlayerVisualsController : MonoBehaviour
 		float fadeDuration = _playerSettings.HitStunDuration * (1 - _hurtHold) / 2;
 		return Sequence
 			.Create()
-			.Chain(Tween.Custom(_spriteGroup, Color.white, _hurtFlashColor, fadeDuration, (sg, color) => sg.Color = color))
+			.Chain(
+				Tween.Custom(_spriteGroup, Color.white, _hurtFlashColor, fadeDuration, (sg, color) => sg.Color = color)
+			)
 			.ChainDelay(_playerSettings.HitStunDuration * _hurtHold)
-			.Chain(Tween.Custom(_spriteGroup, _hurtFlashColor, Color.white, fadeDuration, (sg, color) => sg.Color = color));
+			.Chain(
+				Tween.Custom(_spriteGroup, _hurtFlashColor, Color.white, fadeDuration, (sg, color) => sg.Color = color)
+			);
 	}
 
 	private void StartDoubleJumpAfterimages()

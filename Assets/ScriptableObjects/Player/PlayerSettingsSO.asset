@@ -56,7 +56,7 @@ MonoBehaviour:
   ShootingGravityMult: 0.1
   TimeFadeInDuration: 0.1
   TimeFadeOutDuration: 0.5
-  TimeFreezeMaxDuration: 4
+  TimeFreezeMaxDuration: 5
   TimeFreezeRechargeRate: 25
   TimeFreezeRechargeDelay: 0.6
   SlowestTimeScale: 0.15

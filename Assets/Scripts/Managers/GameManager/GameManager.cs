@@ -1,19 +1,62 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class GameManager : MonoSingleton<GameManager>
 {
+	[Header("References")]
 	[HideInInspector]
 	public UnityEvent OnPlayerDeath;
 
 	[SerializeField]
 	private MyCharacterController _player;
 
+	[Header("Settings")]
+	[SerializeField]
+	private List<Checkpoint> _checkPoints = new();
+
+	private PlayerController _playerController;
+	private Checkpoint _activeCheckpoint;
+	private Vector2 _levelStart;
+
 	public MyCharacterController Player => _player;
+	public Vector2 RespawnPosition => _activeCheckpoint ? _activeCheckpoint.SpawnPosition : _levelStart;
 
 	public event Action OnResumeGame;
 	public event Action OnPauseGame;
+
+	private void Start()
+	{
+		if (_player)
+		{
+			_playerController = _player.GetComponent<PlayerController>();
+			_levelStart = _player.transform.position;
+		}
+	}
+
+	public void ActivateCheckpoint(Checkpoint checkpoint)
+	{
+		if (!_playerController || !_playerController.IsAlive)
+		{
+			Debug.Log("No Player Detected Buh");
+			return;
+		}
+
+		if (!checkpoint || checkpoint == _activeCheckpoint || !_checkPoints.Contains(checkpoint))
+		{
+			Debug.Log("No Checkpoint Detected");
+			return;
+		}
+
+		if (_activeCheckpoint)
+		{
+			_activeCheckpoint.SetActiveMarker(false);
+		}
+
+		_activeCheckpoint = checkpoint;
+		_activeCheckpoint.SetActiveMarker(true);
+	}
 
 	private void OnEnable()
 	{

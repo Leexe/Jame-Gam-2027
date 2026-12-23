@@ -1,4 +1,4 @@
-using PrimeTween;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -111,10 +111,26 @@ public class PlayerController : MonoBehaviour
 	private void HandleDeath()
 	{
 		PlayerMovement.Stun();
+		GameManager.Instance.OnPlayerDeath?.Invoke();
+	}
+
+	public void Respawn()
+	{
+		if (IsAlive)
+		{
+			return;
+		}
+
+		Vector2 position = GameManager.Instance.RespawnPosition;
+		Vector2 delta = position - PlayerMovement.Rb.position;
+		PlayerMovement.RespawnAt(position);
+		CinemachineCore.OnTargetObjectWarped(transform, delta);
+		Health.Revive();
 	}
 
 	private void HandleRevive(float _, float _2)
 	{
 		PlayerMovement.UnStun();
+		UpdatePlayerHitbox();
 	}
 }
