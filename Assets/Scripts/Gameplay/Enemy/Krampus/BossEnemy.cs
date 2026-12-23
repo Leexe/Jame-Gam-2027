@@ -133,6 +133,7 @@ public partial class BossEnemy : EnemyBase
 		EntityCollider.enabled = false;
 		FacePlayer();
 		ChangeState(State.Idle);
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Teleport_Sfx);
 		PlayAnim(SpawnAnim);
 	}
 
@@ -211,6 +212,7 @@ public partial class BossEnemy : EnemyBase
 					SlowedScale = Phase2SlowedScale;
 
 					PlayAnim(PhaseChangeAnim);
+					AudioManager.Instance.PlayOneShot(FMODEvents.Instance.SecondPhase_Sfx);
 					ChangeState(State.Damaged);
 				}
 				else if (PickRandomAttack(out Attack atk))
@@ -386,6 +388,7 @@ public partial class BossEnemy : EnemyBase
 		EntityCollider.enabled = false;
 		Rb.linearVelocity = Vector2.zero;
 		ChangeState(State.Dead);
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.BossDeath_Sfx);
 		StopAttacks();
 		AfterImages.EndImages();
 		PlayAnim(DeathAnim);

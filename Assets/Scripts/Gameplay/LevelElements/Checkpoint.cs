@@ -22,6 +22,8 @@ public class Checkpoint : MonoBehaviour
 	[SerializeField]
 	private Color _inactiveColor = Color.red;
 
+	private bool _hasBeenActivated;
+
 	public Vector2 SpawnPosition => _spawnPoint ? _spawnPoint.position : transform.position;
 
 	private void OnTriggerEnter2D(Collider2D other)
@@ -37,6 +39,12 @@ public class Checkpoint : MonoBehaviour
 		if (_marker)
 		{
 			_marker.color = active ? _activeColor : _inactiveColor;
+		}
+
+		if (active && !_hasBeenActivated)
+		{
+			_hasBeenActivated = true;
+			AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Respawn_Sfx);
 		}
 	}
 }

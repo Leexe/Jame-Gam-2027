@@ -117,6 +117,7 @@ public class PlayerController : MonoBehaviour
 	private void HandleDeath()
 	{
 		PlayerMovement.Stun();
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.PlayerDeath_Sfx);
 		GameManager.Instance.OnPlayerDeath?.Invoke();
 	}
 

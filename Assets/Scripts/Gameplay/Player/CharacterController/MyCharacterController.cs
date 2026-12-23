@@ -403,12 +403,14 @@ public partial class MyCharacterController : MonoBehaviour
 			if (!_lastGroundCollider)
 			{
 				OnLand?.Invoke();
+				AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Land_Sfx);
 			}
 			_lastGroundCollider = hit.collider;
 			int layerBit = 1 << _lastGroundCollider.gameObject.layer;
-			_movingGround = (layerBit & _movingObjectLayerMask) != 0
-				? _lastGroundCollider.GetComponentInParent<MovingObject>()
-				: null;
+			_movingGround =
+				(layerBit & _movingObjectLayerMask) != 0
+					? _lastGroundCollider.GetComponentInParent<MovingObject>()
+					: null;
 		}
 		// If player in the air, clear variables
 		else if (!hit)

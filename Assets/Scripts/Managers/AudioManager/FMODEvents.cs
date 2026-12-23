@@ -50,6 +50,9 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 	[field: SerializeField]
 	public EventReference Timestop_Sfx { get; private set; }
 
+	[field: SerializeField]
+	public EventReference Respawn_Sfx { get; private set; }
+
 	[field: Header("Enemy")]
 	[field: SerializeField]
 	public EventReference EnemyHurt_Sfx { get; private set; }
@@ -59,6 +62,9 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 
 	[field: SerializeField]
 	public EventReference FirePillar_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference Icicles_Sfx { get; private set; }
 
 	[field: SerializeField]
 	public EventReference FireEnemyPreFire_Sfx { get; private set; }

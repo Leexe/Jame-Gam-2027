@@ -39,7 +39,9 @@ public class PauseMenuUI : MonoBehaviour
 		_gameManager = GameManager.Instance;
 		_gameManager.OnPauseGame += OpenUI;
 		_gameManager.OnResumeGame += CloseUI;
+		_resumeButton.onClick.AddListener(PlayClickSound);
 		_resumeButton.onClick.AddListener(_gameManager.Resume);
+		_mainMenuButton.onClick.AddListener(PlayClickSound);
 		_mainMenuButton.onClick.AddListener(_gameManager.GoToMainMenu);
 
 		foreach (var control in _volumeSliders)
@@ -55,7 +57,9 @@ public class PauseMenuUI : MonoBehaviour
 		_fadeTween.Stop();
 		_gameManager.OnPauseGame -= OpenUI;
 		_gameManager.OnResumeGame -= CloseUI;
+		_resumeButton.onClick.RemoveListener(PlayClickSound);
 		_resumeButton.onClick.RemoveListener(_gameManager.Resume);
+		_mainMenuButton.onClick.RemoveListener(PlayClickSound);
 		_mainMenuButton.onClick.RemoveListener(_gameManager.GoToMainMenu);
 
 		foreach (var control in _volumeSliders)
@@ -64,7 +68,13 @@ public class PauseMenuUI : MonoBehaviour
 		}
 	}
 
-	private void OpenUI() => SetVisible(true);
+	private static void PlayClickSound() => AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Click_Sfx);
+
+	private void OpenUI()
+	{
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Pause_Sfx);
+		SetVisible(true);
+	}
 
 	private void CloseUI()
 	{

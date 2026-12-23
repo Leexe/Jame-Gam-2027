@@ -225,11 +225,11 @@ MonoBehaviour:
   _death: {fileID: 7400000, guid: 39fb8a7247eab4598b6e6c1ac0f39a64, type: 2}
   _attackSfx:
     Guid:
-      Data1: 999050621
-      Data2: 1172393100
-      Data3: -1634540627
-      Data4: 1070691218
-    Path: event:/SFX/Enemy/KlingPrefire
+      Data1: -1751040548
+      Data2: 1176462764
+      Data3: -387517555
+      Data4: -1861353742
+    Path: event:/SFX/Enemy/Fireball
 --- !u!114 &8981092374670548977
 MonoBehaviour:
   m_ObjectHideFlags: 0

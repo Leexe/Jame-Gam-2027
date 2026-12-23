@@ -39,7 +39,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639335990306063262
+  lastModified: 639336011748876743
   FileSizes: []
   Exists: 1
 --- !u!114 &-7776529189561115337
@@ -88,6 +88,33 @@ MonoBehaviour:
     Data2: 1141169266
     Data3: -113391465
     Data4: 203290222
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6060281284750394593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/Boss/BossDeath
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/Boss/BossDeath
+  Guid:
+    Data1: -1132766283
+    Data2: 1079017172
+    Data3: 1258444467
+    Data4: -1164580799
   Banks:
   - {fileID: 6728408073003996708}
   IsStream: 0
@@ -180,6 +207,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4271095083427866772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/Boss/SecondPhase
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/Boss/SecondPhase
+  Guid:
+    Data1: 1855268991
+    Data2: 1150231536
+    Data3: -803216245
+    Data4: -2041058051
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-4207714771634582165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,12 +249,12 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639335990306071289
+  lastModified: 639336011748884341
   FileSizes:
   - Name: 
-    Value: 2066
+    Value: 2158
   Exists: 1
---- !u!114 &-3285041340667284152
+--- !u!114 &-3426841335724862376
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -210,9 +264,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemy/Teleport
+  m_Name: event:/SFX/Enemy/Boss/Teleport
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/Enemy/Teleport
+  Path: event:/SFX/Enemy/Boss/Teleport
   Guid:
     Data1: 215125771
     Data2: 1299579461
@@ -324,7 +378,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 500
---- !u!114 &-988013921886271212
+--- !u!114 &-1160212688491908492
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -334,21 +388,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemy/PlatformFadein
+  m_Name: event:/SFX/Player/Respawn
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/Enemy/PlatformFadein
+  Path: event:/SFX/Player/Respawn
   Guid:
-    Data1: -791926791
-    Data2: 1224289690
-    Data3: 1886634908
-    Data4: -1035424522
+    Data1: 1308370525
+    Data2: 1250717723
+    Data3: -398096468
+    Data4: -1213596766
   Banks:
   - {fileID: 6728408073003996708}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
-  Parameters:
-  - {fileID: 8105546089933822201}
+  Parameters: []
   MinDistance: 1
   MaxDistance: 20
   Length: 0
@@ -409,16 +462,18 @@ MonoBehaviour:
   - {fileID: 3309111205288170675}
   - {fileID: -4355117061483361679}
   - {fileID: 6289180821392258550}
-  - {fileID: -3285041340667284152}
   - {fileID: -4808637003294351032}
   - {fileID: 2680657751607228623}
   - {fileID: 6037799247736775853}
-  - {fileID: 5895851809412613305}
-  - {fileID: 3147175856217818832}
   - {fileID: 8210803740504335825}
   - {fileID: -868710625008800593}
   - {fileID: 8011373346364463457}
-  - {fileID: -988013921886271212}
+  - {fileID: -3426841335724862376}
+  - {fileID: 4632726817669081792}
+  - {fileID: -1160212688491908492}
+  - {fileID: -4271095083427866772}
+  - {fileID: -6060281284750394593}
+  - {fileID: 4338430600117442907}
   EditorParameters:
   - {fileID: 977370463743304646}
   MasterBanks:
@@ -426,7 +481,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639335990308043814
+  cacheTime: 639336011750655308
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -448,26 +503,30 @@ MonoBehaviour:
     index: 8
   - key: event:/SFX/Enemy/KlingDeath
     index: 9
-  - key: event:/SFX/Enemy/Teleport
-    index: 10
   - key: event:/SFX/UI/Start Game
-    index: 11
+    index: 10
   - key: event:/SFX/UI/Click
-    index: 12
+    index: 11
   - key: event:/SFX/UI/Pause
-    index: 13
-  - key: event:/SFX/Enemy/SecondPhase
-    index: 14
-  - key: event:/SFX/Enemy/BossDeath
-    index: 15
+    index: 12
   - key: event:/SFX/Player/Land
-    index: 16
+    index: 13
   - key: event:/SFX/Enemy/Fireball
-    index: 17
+    index: 14
   - key: event:/SFX/Player/PlayerDeath
+    index: 15
+  - key: event:/SFX/Enemy/Boss/Teleport
+    index: 16
+  - key: event:/SFX/Enemy/Boss/Icicles
+    index: 17
+  - key: event:/SFX/Player/Respawn
     index: 18
-  - key: event:/SFX/Enemy/PlatformFadein
+  - key: event:/SFX/Enemy/Boss/SecondPhase
     index: 19
+  - key: event:/SFX/Enemy/Boss/BossDeath
+    index: 20
+  - key: event:/SFX/Enemy/Boss/PlatformFadein
+    index: 21
 --- !u!114 &977370463743304646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,33 +569,6 @@ MonoBehaviour:
     Data2: 1135333206
     Data3: 284992942
     Data4: -2013923117
-  Banks:
-  - {fileID: 6728408073003996708}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &3147175856217818832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemy/BossDeath
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/Enemy/BossDeath
-  Guid:
-    Data1: -1132766283
-    Data2: 1079017172
-    Data3: 1258444467
-    Data4: -1164580799
   Banks:
   - {fileID: 6728408073003996708}
   IsStream: 0
@@ -598,6 +630,62 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &4338430600117442907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/Boss/PlatformFadein
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/Boss/PlatformFadein
+  Guid:
+    Data1: -791926791
+    Data2: 1224289690
+    Data3: 1886634908
+    Data4: -1035424522
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 5294624962260004004}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4632726817669081792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Enemy/Boss/Icicles
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Enemy/Boss/Icicles
+  Guid:
+    Data1: 1728125722
+    Data2: 1289343389
+    Data3: 251836301
+    Data4: 215449349
+  Banks:
+  - {fileID: 6728408073003996708}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 7500142946728253800}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5986
 --- !u!114 &4643005075955890608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626,7 +714,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &5895851809412613305
+--- !u!114 &5294624962260004004
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -635,24 +723,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemy/SecondPhase
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/Enemy/SecondPhase
-  Guid:
-    Data1: 1855268991
-    Data2: 1150231536
-    Data3: -803216245
-    Data4: -2041058051
-  Banks:
-  - {fileID: 6728408073003996708}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlatformFadein/Timeslow
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Timeslow
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 4021051103
+    data2: 1898348385
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &6018017972478186757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -747,8 +832,32 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639335990308043814
+  lastModified: 639336011750655308
   FileSizes: []
+  Exists: 1
+--- !u!114 &7500142946728253800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Icicles/Timeslow
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Timeslow
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 4021051103
+    data2: 1898348385
+  Type: 0
+  IsGlobal: 1
+  Labels: []
   Exists: 1
 --- !u!114 &7559438256019049950
 MonoBehaviour:
@@ -870,30 +979,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8105546089933822201
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/PlatformFadein/Timeslow
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: Timeslow
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 4021051103
-    data2: 1898348385
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &8210803740504335825
 MonoBehaviour:
   m_ObjectHideFlags: 0

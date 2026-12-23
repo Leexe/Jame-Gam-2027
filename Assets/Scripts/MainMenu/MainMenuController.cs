@@ -27,6 +27,12 @@ public class MainMenuController : MonoBehaviour
 
 	private void StartGame()
 	{
+		if (_transitionUI.IsTransitioning)
+		{
+			return;
+		}
+
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.StartGame_Sfx);
 		_transitionUI.FadeOut(SwitchScenes);
 	}
 
