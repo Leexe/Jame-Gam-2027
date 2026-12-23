@@ -11,7 +11,7 @@ public class BulletShooter : TimeScaleBehaviour
 	private List<Transform> _shootPoints;
 
 	[SerializeField]
-	private BulletTeam _team =  BulletTeam.Enemy;
+	private BulletTeam _team = BulletTeam.Enemy;
 
 	[SerializeField]
 	private bool _loop = true;
@@ -61,7 +61,7 @@ public class BulletShooter : TimeScaleBehaviour
 		AttackEntry entry = currentPattern.Attacks[_attackIndex];
 
 		// Fire the attack
-		if (entry.Attack != null)
+		if (entry.Attack)
 		{
 			if (_positionUpdateMode == PositionUpdateMode.Always)
 			{
@@ -127,14 +127,14 @@ public class BulletShooter : TimeScaleBehaviour
 		_delayTimer = 0f;
 	}
 
-    //
+	//
 
-    private void OnDrawGizmos()
-    {
-        // shoot points
+	private void OnDrawGizmos()
+	{
+		// shoot points
 		if (_shootPoints != null)
 		{
-        	Gizmos.color = Color.red;
+			Gizmos.color = Color.red;
 
 			foreach (Transform t in _shootPoints)
 			{
@@ -142,7 +142,7 @@ public class BulletShooter : TimeScaleBehaviour
 				Gizmos.DrawRay(t.position, t.right);
 			}
 		}
-    }
+	}
 
 	//
 
@@ -150,6 +150,6 @@ public class BulletShooter : TimeScaleBehaviour
 	{
 		Start,
 		PerPattern,
-		Always
+		Always,
 	}
 }

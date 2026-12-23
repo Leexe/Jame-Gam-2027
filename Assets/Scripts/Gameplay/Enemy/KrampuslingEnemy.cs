@@ -1,4 +1,5 @@
 using Animancer;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public sealed class KrampuslingEnemy : EnemyBase

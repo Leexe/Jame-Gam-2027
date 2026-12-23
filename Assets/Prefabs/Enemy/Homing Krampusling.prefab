@@ -46,8 +46,8 @@ GameObject:
   - component: {fileID: 3554651327632612189}
   - component: {fileID: 1320527383070684227}
   - component: {fileID: 332841981798661817}
-  - component: {fileID: 5912636195517561317}
   - component: {fileID: 6947307383091930627}
+  - component: {fileID: 8981092374670548977}
   m_Layer: 6
   m_Name: Homing Krampusling
   m_TagString: Untagged
@@ -195,30 +195,6 @@ MonoBehaviour:
   _Animator: {fileID: 1320527383070684227}
   _Transitions: {fileID: 0}
   _ActionOnDisable: 0
---- !u!114 &5912636195517561317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2972720178349609063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0831ad1fe9cdc4f7bb815aaf9aad5a8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FirePillarAttack
-  FirePillarPrefab: {fileID: 4847400670727483239, guid: e63260897008849b0879bd5f27a7f3a9, type: 3}
-  TerrainLayerMask:
-    serializedVersion: 2
-    m_Bits: 22016
-  PillarCount: 15
-  StartDistance: 0.6
-  PillarDuration: 0.3
-  PillarTimeSpacing: 0.1
-  PillarSpacing: 1.1
-  PillarScale: {x: 1.75, y: 1.55}
-  GroundCastOffset: 0.18
-  GroundCastDistance: 0.8
 --- !u!114 &6947307383091930627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,13 +214,33 @@ MonoBehaviour:
   EntityCollider: {fileID: 5515139667777178024}
   GroupId: 
   DetectionRadius: 13
-  _wave: {fileID: 5912636195517561317}
+  _wave: {fileID: 0}
   _attackCooldown: 2
   _animancer: {fileID: 332841981798661817}
   _idle: {fileID: 7400000, guid: 5db28f628f4fa48ceb107b78d8610782, type: 2}
   _cast: {fileID: 7400000, guid: 73f79b26662b3484eb9e21ad08e43d31, type: 2}
   _hurt: {fileID: 7400000, guid: c78a493684ce84f23ac198b11eb4be19, type: 2}
   _death: {fileID: 7400000, guid: 2c0806646e89345e9bdff242ae642723, type: 2}
+--- !u!114 &8981092374670548977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2972720178349609063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb78e101fd8d74687a4e82adb55f2d54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
+  SlowedScale: 0
+  _patterns: []
+  _shootPoints: []
+  _team: 1
+  _loop: 1
+  _positionUpdateMode: 2
+  _attackDelayMultiplier: 1
+  _enableShooting: 0
 --- !u!1 &4616854679935101289
 GameObject:
   m_ObjectHideFlags: 0
