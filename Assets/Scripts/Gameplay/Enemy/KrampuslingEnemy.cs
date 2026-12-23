@@ -4,7 +4,10 @@ using UnityEngine;
 
 public sealed class KrampuslingEnemy : EnemyBase
 {
-	[Header("Fire Wave")]
+	[Header("Attack")]
+	[SerializeField]
+	private BulletShooter _bulletShooter;
+
 	[SerializeField]
 	private FirePillarAttack _wave;
 
@@ -66,7 +69,11 @@ public sealed class KrampuslingEnemy : EnemyBase
 
 			if (CurrentState == State.Dead)
 			{
-				if (!_wave.HasActivePillars)
+				if (!_wave)
+				{
+					Destroy(gameObject);
+				}
+				else if (!_wave.HasActivePillars)
 				{
 					Destroy(gameObject);
 				}
@@ -77,13 +84,17 @@ public sealed class KrampuslingEnemy : EnemyBase
 			Play(State.Idle, _idle);
 		}
 
-		_cooldown -= fixedDt;
+		if (CurrentState != State.Attacking)
+		{
+			_cooldown -= fixedDt;
+		}
 		if (CanTargetPlayer)
 		{
 			FacePlayer();
 			if (_cooldown <= 0f)
 			{
 				Play(State.Attacking, _cast);
+				_cooldown = _attackCooldown;
 			}
 		}
 	}
@@ -101,7 +112,6 @@ public sealed class KrampuslingEnemy : EnemyBase
 		}
 
 		_wave.SpawnInDirection(Root.localScale.x);
-		_cooldown = _attackCooldown;
 	}
 
 	protected override void OnTakeDamage(Bullet bullet)
@@ -109,6 +119,11 @@ public sealed class KrampuslingEnemy : EnemyBase
 		if (!Health.TakeDamage(bullet.Damage, false))
 		{
 			return;
+		}
+
+		if (_bulletShooter)
+		{
+			_bulletShooter.StopShooting();
 		}
 
 		if (Health.IsDead)

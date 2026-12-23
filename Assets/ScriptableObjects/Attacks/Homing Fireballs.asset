@@ -19,7 +19,7 @@ MonoBehaviour:
   _startDistance: 0.1
   _towardsPlayer: 1
   _direction: 270
-  _baseSpeed: 8
+  _baseSpeed: 10
   _rotateTowardsDirection: 0
   _lifeTime: 20
   _fadeDuration: 0.25
@@ -27,5 +27,5 @@ MonoBehaviour:
   _sineFrequency: 5
   _trackingStrength: 3
   _maxSteerForce: 1.6
-  _maxTurnRate: 40
-  _turnAcceleration: 1000
+  _maxTurnRate: 35
+  _turnAcceleration: 300
