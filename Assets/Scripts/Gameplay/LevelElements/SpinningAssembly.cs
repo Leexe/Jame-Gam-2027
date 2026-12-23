@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// a spinning thing.
-// the children do not spin with it.
+// The visual rotates, while the elements orbit without inheriting its rotation.
 [SelectionBase]
 public class SpinningAssembly : TimeScaleBehaviour
 {
@@ -15,6 +14,10 @@ public class SpinningAssembly : TimeScaleBehaviour
 	[SerializeField]
 	private float _spinRate;
 
+	[SerializeField]
+	[Tooltip("Optional line from the pivot to each orbiting element.")]
+	private LineRenderer _pivotLinePrefab;
+
 	private float _angle;
 	private float _initialVisualRotation;
 	private Vector2[] _initialOffsets;
@@ -26,7 +29,19 @@ public class SpinningAssembly : TimeScaleBehaviour
 		_initialVisualRotation = _visual.rotation;
 		for (int i = 0; i < _elements.Length; i++)
 		{
-			_initialOffsets[i] = _elements[i].position - _visual.position;
+			Rigidbody2D element = _elements[i];
+			if (!element)
+			{
+				continue;
+			}
+
+			_initialOffsets[i] = element.position - _visual.position;
+			if (_pivotLinePrefab)
+			{
+				// The pivot carries the line through the same rotation as the element.
+				LineRenderer line = Instantiate(_pivotLinePrefab, _visual.transform, false);
+				line.SetPosition(1, line.transform.InverseTransformPoint(element.transform.position));
+			}
 		}
 	}
 
@@ -34,27 +49,41 @@ public class SpinningAssembly : TimeScaleBehaviour
 	{
 		_angle += _spinRate * fixedDt;
 
-		_visual.rotation = _angle + _initialVisualRotation;
+		_visual.MoveRotation(_angle + _initialVisualRotation);
 		var quat = Quaternion.Euler(0f, 0f, _angle);
 
 		for (int i = 0; i < _elements.Length; i++)
 		{
-			_elements[i].MovePosition(_visual.position + (Vector2)(quat * _initialOffsets[i]));
+			if (_elements[i])
+			{
+				_elements[i].MovePosition(_visual.position + (Vector2)(quat * _initialOffsets[i]));
+			}
 		}
 	}
 
 	private void OnDrawGizmos()
 	{
-        float largestDistance = 1f;
-
-		foreach (Rigidbody2D rb in _elements)
+		if (!_visual || _elements == null || _elements.Length == 0)
 		{
-			Gizmos.color = Color.limeGreen;
-			Gizmos.DrawLine(transform.position, rb.transform.position);
-            largestDistance = Mathf.Max(largestDistance, Vector2.Distance(transform.position, rb.transform.position));
+			return;
 		}
 
-        Gizmos.color = Color.white;
-        Gizmos.DrawWireSphere(transform.position, largestDistance);
+		Vector3 pivot = _visual.transform.position;
+		float largestDistance = 0f;
+		Gizmos.color = Color.limeGreen;
+		foreach (Rigidbody2D element in _elements)
+		{
+			if (!element)
+			{
+				continue;
+			}
+
+			Vector3 position = element.transform.position;
+			Gizmos.DrawLine(pivot, position);
+			largestDistance = Mathf.Max(largestDistance, Vector2.Distance(pivot, position));
+		}
+
+		Gizmos.color = Color.white;
+		Gizmos.DrawWireSphere(pivot, largestDistance);
 	}
 }
