@@ -2849,7 +2849,7 @@ MonoBehaviour:
   _playerCollider: {fileID: 2760903645136618685}
   PlayerSettings: {fileID: 11400000, guid: 1879e0a4aeb194094a24fe937aac8157, type: 2}
   _groundCheckTransform: {fileID: 4708914307212821860}
-  _groundCheckSize: {x: 0.68, y: 0.02}
+  _groundCheckSize: {x: 0.65, y: 0.05}
   _groundCheckLayerMask:
     serializedVersion: 2
     m_Bits: 20992
