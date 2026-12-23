@@ -17,6 +17,7 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 	public Rigidbody2D Rb;
 	public Transform Root;
 	public HealthController Health;
+	public Collider2D EntityCollider;
 
 	[Header("EnemyBase Params")]
 	[Tooltip("Enemies with the same group id will all become alerted when one of them is alerted")]
