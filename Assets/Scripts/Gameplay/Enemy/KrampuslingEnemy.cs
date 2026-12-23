@@ -61,7 +61,11 @@ public sealed class KrampuslingEnemy : EnemyBase
 
 			if (CurrentState == State.Dead)
 			{
-				Destroy(gameObject);
+				if (!_wave.HasActivePillars)
+				{
+					Destroy(gameObject);
+				}
+
 				return;
 			}
 
@@ -100,6 +104,7 @@ public sealed class KrampuslingEnemy : EnemyBase
 		if (Health.IsDead)
 		{
 			AcceptsHits = false;
+			EntityCollider.enabled = false;
 			Play(State.Dead, _death);
 		}
 		else

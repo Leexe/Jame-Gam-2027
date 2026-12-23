@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class FirePillarAttack : MonoBehaviour
 	public FirePillar FirePillarPrefab;
 	public LayerMask TerrainLayerMask;
 
+	[Min(0)]
 	public int PillarCount = 3;
 	public float StartDistance = 1f;
 	public float PillarDuration = 1f;
@@ -17,9 +19,25 @@ public class FirePillarAttack : MonoBehaviour
 	public float GroundCastOffset = 0.1f;
 	public float GroundCastDistance = 0.2f;
 
-	public bool HasActivePillars => GetComponentInChildren<FirePillar>() != null;
+	private Stack<FirePillar> _firePillars;
+	private int _poolSize;
 
-	[Button]
+	public bool HasActivePillars => _firePillars != null && _firePillars.Count < _poolSize;
+
+	private void Awake()
+	{
+		_poolSize = Mathf.Max(0, PillarCount);
+		_firePillars = new Stack<FirePillar>(_poolSize);
+		for (int i = 0; i < _poolSize; i++)
+		{
+			FirePillar pillar = Instantiate(FirePillarPrefab, transform);
+			pillar.gameObject.SetActive(false);
+			pillar.Finished += _firePillars.Push;
+			_firePillars.Push(pillar);
+		}
+	}
+
+	[Button, DisableInEditorMode]
 	public void Spawn() => SpawnInDirection(transform.right.x);
 
 	public void SpawnInDirection(float facing)
@@ -38,7 +56,7 @@ public class FirePillarAttack : MonoBehaviour
 			actualPillarCount = Mathf.Max(0, 1 + Mathf.FloorToInt((hit.distance - StartDistance) / PillarSpacing));
 		}
 
-		for (int i = 0; i < actualPillarCount; i++)
+		for (int i = 0; i < actualPillarCount && _firePillars.Count > 0; i++)
 		{
 			float dist = StartDistance + (i * PillarSpacing);
 			Vector2 groundCheckPos = (Vector2)transform.position + (dist * dir) + (Vector2.up * GroundCastOffset);
@@ -49,21 +67,15 @@ public class FirePillarAttack : MonoBehaviour
 				TerrainLayerMask
 			);
 
-			if (groundHit)
+			if (!groundHit)
 			{
-				FirePillar go = Instantiate(FirePillarPrefab, null);
-				// set afterwards so attack gameobject's transform doesn't apply
-				go.transform.SetParent(transform);
-
-				// fancy editor shenanigans
-				go.hideFlags = Application.isEditor
-					? HideFlags.DontSaveInEditor | HideFlags.NotEditable
-					: HideFlags.None;
-
-				go.transform.position = groundHit.point;
-				go.transform.localScale = new(PillarScale.x, PillarScale.y, 1f);
-				go.Trigger(PillarDuration, isRight ? 1f : -1f, PillarTimeSpacing * i);
+				continue;
 			}
+
+			FirePillar pillar = _firePillars.Pop();
+			pillar.transform.SetPositionAndRotation(groundHit.point, Quaternion.identity);
+			pillar.transform.localScale = new(PillarScale.x, PillarScale.y, 1f);
+			pillar.Trigger(PillarDuration, dir.x, PillarTimeSpacing * i);
 		}
 	}
 
