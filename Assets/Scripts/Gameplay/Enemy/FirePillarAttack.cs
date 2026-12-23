@@ -18,10 +18,11 @@ public class FirePillarAttack : MonoBehaviour
     public float GroundCastDistance = 0.2f;
 
     [Button]
-    public void Spawn()
+    public void Spawn() => SpawnInDirection(transform.right.x);
+
+    public void SpawnInDirection(float facing)
     {
-        Vector2 rightVec = transform.TransformDirection(Vector3.right);
-        bool isRight = rightVec.x > 0f;
+        bool isRight = facing > 0f;
         Vector2 dir = isRight ? Vector3.right : Vector3.left;
 
         int actualPillarCount = PillarCount;
