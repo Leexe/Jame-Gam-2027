@@ -81,12 +81,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 20426137e2d4f924d890126e9235c0e4, type: 3}
-  m_Color: {r: 0.754717, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: bd530e321c07e2547a0fe74069032ed6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.75, y: 0.75}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -141,12 +141,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _spawnPoint: {fileID: 1530033936851221451}
   _marker: {fileID: 7811579056654053735}
+  _collider: {fileID: 3805615632883413700}
   _playerLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  _collider: {fileID: 3805615632883413700}
-  _activeColor: {r: 0.24313726, g: 0.87058824, b: 0.4117647, a: 1}
-  _inactiveColor: {r: 1, g: 0, b: 0, a: 1}
+  _activeColor: {r: 1, g: 1, b: 1, a: 1}
+  _inactiveColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!61 &3805615632883413700
 BoxCollider2D:
   m_ObjectHideFlags: 0
