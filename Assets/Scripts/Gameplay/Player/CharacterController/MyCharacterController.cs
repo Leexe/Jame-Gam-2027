@@ -426,6 +426,19 @@ public partial class MyCharacterController : MonoBehaviour
 		_gravity = PlayerSettings.DefaultGravityScale;
 	}
 
+	public void RespawnAt(Vector2 position)
+	{
+		_dropThroughTween.Stop();
+		EndDropThrough();
+		_lastGroundCollider = null;
+		_movingGround = null;
+		SetBuffersZero();
+		_rb.linearVelocity = Vector2.zero;
+		_rb.position = position;
+		ResetGravity();
+		HandleGrounded();
+	}
+
 	public void TakeKnockback(Vector2 knockbackVelocity)
 	{
 		_rb.linearVelocity = knockbackVelocity;

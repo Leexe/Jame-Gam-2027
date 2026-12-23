@@ -6,7 +6,7 @@ public class LevelEntrance : MonoBehaviour
 	[SerializeField]
 	private MyCharacterController _player;
 
-	private void Start()
+	private void Awake()
 	{
 		DoEnterAnim();
 	}

@@ -105,7 +105,7 @@ public class PlayerVisualsController : MonoBehaviour
 		_playerHealth.OnIFramesStart += PlayDamageEffect;
 		_playerHealth.OnDeath += PlayDeathEffect;
 		_playerHealth.OnDamage += ShowDamageVfx;
-		_playerHealth.OnRegen += HideDamageVfx;
+		_playerHealth.OnHealthChanged += HideDamageVfx;
 		_timeSlow.OnTimeStopStart += ShowTimeSlowAfterimages;
 		_timeSlow.OnTimeStopEnd += StopTimeSlowAfterimages;
 	}
@@ -133,7 +133,7 @@ public class PlayerVisualsController : MonoBehaviour
 			_playerHealth.OnIFramesStart -= PlayDamageEffect;
 			_playerHealth.OnDeath -= PlayDeathEffect;
 			_playerHealth.OnDamage -= ShowDamageVfx;
-			_playerHealth.OnRegen -= HideDamageVfx;
+			_playerHealth.OnHealthChanged -= HideDamageVfx;
 		}
 
 		if (_timeSlow)
@@ -184,9 +184,9 @@ public class PlayerVisualsController : MonoBehaviour
 			);
 	}
 
-	private void HideDamageVfx(float deltaRegen, float currentHealth, float maxHealth)
+	private void HideDamageVfx(float _, float currentHealth, float maxHealth)
 	{
-		if (currentHealth >= maxHealth)
+		if (currentHealth >= maxHealth && _hurtVfxTween.isAlive)
 		{
 			_hurtVfxTween.Stop();
 			_hurtVfxTween = Tween.Alpha(_hurtVfx, 0f, _hurtFadeOutDuration);
