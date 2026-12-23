@@ -2010,6 +2010,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5595033130512944987, guid: 8842243dad2494e77bf6b1d05a55db1f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6036138455215748581, guid: 8842243dad2494e77bf6b1d05a55db1f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -68844,7 +68848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4937728436932969351, guid: 8a9bbc75686a94272bdf2933bb0400df, type: 3}
       propertyPath: m_text
-      value: 'Defeat krampus take back your workshop.
+      value: 'Defeat krampus and take back your workshop.
 
 
 '
