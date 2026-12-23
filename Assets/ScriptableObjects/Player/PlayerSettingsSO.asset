@@ -59,6 +59,6 @@ MonoBehaviour:
   TimeFreezeMaxDuration: 4
   TimeFreezeRechargeRate: 25
   TimeFreezeRechargeDelay: 0.6
-  SlowestTimeScale: 0.05
+  SlowestTimeScale: 0.15
   TimeFreezeCooldown: 0.8
   TimeFreezeBurnOutCooldown: 1.6

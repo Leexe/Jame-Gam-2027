@@ -112,6 +112,7 @@ MonoBehaviour:
   - {fileID: 2368363999556882680}
   - {fileID: 2931680217462294371}
   _spinRate: 90
+  _pivotLinePrefab: {fileID: 1446959988991884301, guid: d56fd1e2916d54d1c964357a80a917a9, type: 3}
 --- !u!1001 &4677113571541219796
 PrefabInstance:
   m_ObjectHideFlags: 0
