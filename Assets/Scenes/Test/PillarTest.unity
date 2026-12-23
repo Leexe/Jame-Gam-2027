@@ -152,6 +152,60 @@ Transform:
   - {fileID: 797814233}
   m_Father: {fileID: 852036078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &229642750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 229642751}
+  - component: {fileID: 229642752}
+  m_Layer: 6
+  m_Name: HomingBulletShooterPhase2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &229642751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229642750}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 926571190}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &229642752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229642750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb78e101fd8d74687a4e82adb55f2d54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
+  SlowedScale: 0
+  _patterns:
+  - {fileID: 11400000, guid: 2cbec6e8db13e44739c6865a8260b314, type: 2}
+  _shootPoints:
+  - {fileID: 642021764}
+  _team: 1
+  _loop: 0
+  _positionUpdateMode: 0
+  _attackDelayMultiplier: 1
+  _enableShooting: 0
 --- !u!1 &248456478
 GameObject:
   m_ObjectHideFlags: 0
@@ -303,7 +357,7 @@ PrefabInstance:
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -712,6 +766,7 @@ Transform:
   m_Children:
   - {fileID: 1260510427}
   - {fileID: 603508552}
+  - {fileID: 229642751}
   m_Father: {fileID: 852036078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &926571191
@@ -831,13 +886,21 @@ MonoBehaviour:
     RepeatAfter: 2
     RecoveryTime: 0
   - Anim: {fileID: 7400000, guid: f45f3e58af00f49a986c693d005cde2a, type: 2}
-    FacePlayer: 0
+    FacePlayer: 1
     RepeatAfter: 2
     RecoveryTime: 0
   Phase2Attacks:
   - Anim: {fileID: 7400000, guid: 0dc62e7f307994b56ad8928f33746f56, type: 2}
     FacePlayer: 0
     RepeatAfter: 1
+    RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: 4ed64dd50ca7c4efc99c24c2282e48b6, type: 2}
+    FacePlayer: 0
+    RepeatAfter: 2
+    RecoveryTime: 0
+  - Anim: {fileID: 7400000, guid: 88b1e0b0176db444489da4a0b016c856, type: 2}
+    FacePlayer: 1
+    RepeatAfter: 2
     RecoveryTime: 0
   IdleAnim: {fileID: 7400000, guid: a117c3da3a5b942488033e04550efe4f, type: 2}
   PhaseChangeAnim: {fileID: 7400000, guid: dedfa27015581487cb5626b870c9fb81, type: 2}
@@ -902,6 +965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartShooterAbility
   HomingBulletShooter: {fileID: 603508553}
+  HomingBulletShooterPhase2: {fileID: 229642752}
   OtherShooter: {fileID: 0}
 --- !u!114 &926571199
 MonoBehaviour:

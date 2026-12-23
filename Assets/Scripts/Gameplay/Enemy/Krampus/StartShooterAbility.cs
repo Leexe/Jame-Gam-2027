@@ -10,11 +10,16 @@ using UnityEngine;
 public class StartShooterAbility : MonoBehaviour
 {
     public BulletShooter HomingBulletShooter;
+    public BulletShooter HomingBulletShooterPhase2;
     public BulletShooter OtherShooter;
 
     public void ActivateHomingShooter()
     {
         HomingBulletShooter.StartShooting();
+    }
+    public void ActivateHomingShooterPhase2()
+    {
+        HomingBulletShooterPhase2.StartShooting();
     }
 
     public void ActivateOtherShooter()
