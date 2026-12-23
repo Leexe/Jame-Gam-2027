@@ -134,6 +134,7 @@ public partial class BossEnemy : EnemyBase
 		FacePlayer();
 		ChangeState(State.Idle);
 		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.Teleport_Sfx);
+		AudioManager.Instance.PlayMusic(FMODEvents.Instance.Boss_Bgm);
 		PlayAnim(SpawnAnim);
 	}
 
@@ -385,6 +386,7 @@ public partial class BossEnemy : EnemyBase
 		Rb.linearVelocity = Vector2.zero;
 		ChangeState(State.Dead);
 		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.BossDeath_Sfx);
+		AudioManager.Instance.StopMusic();
 		StopAttacks();
 		AfterImages.EndImages();
 		PlayAnim(DeathAnim);

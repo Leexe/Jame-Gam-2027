@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoSingleton<GameManager>
 {
@@ -71,6 +72,8 @@ public class GameManager : MonoSingleton<GameManager>
 		{
 			InputManager.Instance.OnEscapePerformed += ToggleGame;
 		}
+
+		PlaySongsOnLevel();
 	}
 
 	private void OnDisable()
@@ -78,6 +81,22 @@ public class GameManager : MonoSingleton<GameManager>
 		if (InputManager.Instance != null)
 		{
 			InputManager.Instance.OnEscapePerformed -= ToggleGame;
+		}
+	}
+
+	private void PlaySongsOnLevel()
+	{
+		if (SceneManager.GetActiveScene().name is "MainMenu")
+		{
+			AudioManager.Instance.PlayMusic(FMODEvents.Instance.MainMenu_Bgm);
+		}
+		else if (SceneManager.GetActiveScene().name is "Boss")
+		{
+			AudioManager.Instance.StopMusic();
+		}
+		else
+		{
+			AudioManager.Instance.PlayMusic(FMODEvents.Instance.Level_Bgm);
 		}
 	}
 
@@ -151,6 +170,7 @@ public class GameManager : MonoSingleton<GameManager>
 	public void TriggerGameWin()
 	{
 		OnGameWin?.Invoke();
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EndingJingle_Sfx);
 	}
 
 	public void LockPlayer()

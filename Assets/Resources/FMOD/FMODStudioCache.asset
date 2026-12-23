@@ -39,7 +39,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639336011748876743
+  lastModified: 639336110832065758
   FileSizes: []
   Exists: 1
 --- !u!114 &-7776529189561115337
@@ -249,10 +249,10 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639336011748884341
+  lastModified: 639336110832075197
   FileSizes:
   - Name: 
-    Value: 2158
+    Value: 2352
   Exists: 1
 --- !u!114 &-3426841335724862376
 MonoBehaviour:
@@ -474,6 +474,10 @@ MonoBehaviour:
   - {fileID: -4271095083427866772}
   - {fileID: -6060281284750394593}
   - {fileID: 4338430600117442907}
+  - {fileID: 9176543224605155568}
+  - {fileID: 3286121487588664136}
+  - {fileID: 6386681487741463682}
+  - {fileID: 1418376467592767473}
   EditorParameters:
   - {fileID: 977370463743304646}
   MasterBanks:
@@ -481,7 +485,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -4207714771634582165}
   cacheVersion: 132096
-  cacheTime: 639336024962371948
+  cacheTime: 639336110849651921
   SerializableEventsDict:
   - key: event:/SFX/Player/Timestop
     index: 0
@@ -527,6 +531,14 @@ MonoBehaviour:
     index: 20
   - key: event:/SFX/Enemy/Boss/PlatformFadein
     index: 21
+  - key: event:/BGM/Krampus Theme
+    index: 22
+  - key: event:/BGM/Menu
+    index: 23
+  - key: event:/BGM/Ending Screen
+    index: 24
+  - key: event:/BGM/Level Theme
+    index: 25
 --- !u!114 &977370463743304646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,6 +563,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &1418376467592767473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM/Level Theme
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BGM/Level Theme
+  Guid:
+    Data1: 233370318
+    Data2: 1199940922
+    Data3: -1306574917
+    Data4: 1340996236
+  Banks:
+  - {fileID: 7747682886370472349}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 150004
 --- !u!114 &2680657751607228623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,6 +617,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &3286121487588664136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM/Menu
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BGM/Menu
+  Guid:
+    Data1: -1905426884
+    Data2: 1154495924
+    Data3: 958420098
+    Data4: -799810202
+  Banks:
+  - {fileID: 7747682886370472349}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 14285
 --- !u!114 &3309111205288170675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -817,6 +883,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &6386681487741463682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM/Ending Screen
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BGM/Ending Screen
+  Guid:
+    Data1: 295809642
+    Data2: 1293048645
+    Data3: -740719986
+    Data4: -900471590
+  Banks:
+  - {fileID: 7747682886370472349}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &6728408073003996708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -832,7 +925,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639336024962371948
+  lastModified: 639336071723142520
   FileSizes: []
   Exists: 1
 --- !u!114 &7500142946728253800
@@ -925,7 +1018,7 @@ MonoBehaviour:
   Path: Assets/FMOD_Banks/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639334022045227937
+  lastModified: 639336110849651921
   FileSizes: []
   Exists: 1
 --- !u!114 &7772892595974091930
@@ -1054,3 +1147,30 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &9176543224605155568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM/Krampus Theme
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BGM/Krampus Theme
+  Guid:
+    Data1: 1302637178
+    Data2: 1249772384
+    Data3: -1745310841
+    Data4: 434459639
+  Banks:
+  - {fileID: 7747682886370472349}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 214736

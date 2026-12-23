@@ -9,9 +9,17 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 {
 	#region Music
 
-	// [field: SerializeField]
-	// [field: FoldoutGroup("Music", true)]
-	// public EventReference FightingGame_Bgm { get; private set; }
+	[field: SerializeField]
+	[field: FoldoutGroup("Music", true)]
+	public EventReference MainMenu_Bgm { get; private set; }
+
+	[field: SerializeField]
+	[field: FoldoutGroup("Music", true)]
+	public EventReference Level_Bgm { get; private set; }
+
+	[field: SerializeField]
+	[field: FoldoutGroup("Music", true)]
+	public EventReference Boss_Bgm { get; private set; }
 
 	#endregion
 
@@ -52,6 +60,9 @@ public class FMODEvents : MonoSingleton<FMODEvents>
 
 	[field: SerializeField]
 	public EventReference Respawn_Sfx { get; private set; }
+
+	[field: SerializeField]
+	public EventReference EndingJingle_Sfx { get; private set; }
 
 	[field: Header("Enemy")]
 	[field: SerializeField]

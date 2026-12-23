@@ -419,6 +419,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1245486090}
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
+      propertyPath: _checkPoints.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 0}

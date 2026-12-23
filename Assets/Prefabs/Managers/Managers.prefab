@@ -57,8 +57,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _player: {fileID: 0}
-  _checkPoints:
-  - {fileID: 0}
+  _checkPoints: []
 --- !u!1 &1589015870669368663
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,6 +234,27 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  <MainMenu_Bgm>k__BackingField:
+    Guid:
+      Data1: -1905426884
+      Data2: 1154495924
+      Data3: 958420098
+      Data4: -799810202
+    Path: event:/BGM/Menu
+  <Level_Bgm>k__BackingField:
+    Guid:
+      Data1: 233370318
+      Data2: 1199940922
+      Data3: -1306574917
+      Data4: 1340996236
+    Path: event:/BGM/Level Theme
+  <Boss_Bgm>k__BackingField:
+    Guid:
+      Data1: 1302637178
+      Data2: 1249772384
+      Data3: -1745310841
+      Data4: 434459639
+    Path: event:/BGM/Krampus Theme
   <Dash_Sfx>k__BackingField:
     Guid:
       Data1: 266726105
@@ -298,6 +318,13 @@ MonoBehaviour:
       Data3: -398096468
       Data4: -1213596766
     Path: event:/SFX/Player/Respawn
+  <EndingJingle_Sfx>k__BackingField:
+    Guid:
+      Data1: 295809642
+      Data2: 1293048645
+      Data3: -740719986
+      Data4: -900471590
+    Path: event:/BGM/Ending Screen
   <EnemyHurt_Sfx>k__BackingField:
     Guid:
       Data1: 1319687551
