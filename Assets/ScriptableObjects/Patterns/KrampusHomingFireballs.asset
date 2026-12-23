@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: KrampusHomingFireballs
   m_EditorClassIdentifier: Assembly-CSharp::PatternSO
   _attacks:
+  - Attack: {fileID: 11400000, guid: 4fb60b011aaed4ff49b1bad4532a4714, type: 2}
+    DelayAfter: 0
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}
     DelayAfter: 0.3
   - Attack: {fileID: 11400000, guid: 28c4a39d6c9d14ff5b8c649803cb464b, type: 2}

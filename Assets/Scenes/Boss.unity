@@ -1164,6 +1164,8 @@ MonoBehaviour:
     m_Bits: 1536
   AlwaysFacePlayer: 1
   MovementSharpness: 0.809
+  BobAmplitude: 0.5
+  BobCycles: 2
   AttackWaitTime: {x: 1, y: 2}
   AttackWaitTimePhase2: {x: 0.4, y: 1}
   Phase2HealthThreshold: 0.5
@@ -1186,7 +1188,7 @@ MonoBehaviour:
   - Anim: {fileID: 7400000, guid: f45f3e58af00f49a986c693d005cde2a, type: 2}
     FacePlayer: 1
     RepeatAfter: 2
-    StopMovement: 1
+    StopMovement: 0
     RecoveryTime: 0
   Phase2Attacks:
   - Anim: {fileID: 7400000, guid: 0dc62e7f307994b56ad8928f33746f56, type: 2}
