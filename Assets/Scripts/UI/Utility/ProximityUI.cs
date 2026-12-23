@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using PrimeTween;
 using UnityEngine;
 
+[RequireComponent(typeof(Collider2D))]
 public class ProximityUI : MonoBehaviour
 {
 	[SerializeField]

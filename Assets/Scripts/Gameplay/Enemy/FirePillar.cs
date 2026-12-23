@@ -1,70 +1,62 @@
-using System;
 using Animancer;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class FirePillar : TimeScaleBehaviour
 {
-	public SpriteRenderer SpriteRenderer;
-	public AnimancerComponent Animancer;
-	public AnimationClip PillarClip;
-	public Collider2D Hitbox;
+    public SpriteRenderer SpriteRenderer;
+    public AnimancerComponent Animancer;
+    public AnimationClip PillarClip;
 
-	public event Action<FirePillar> Finished;
+    private bool _isActive = false;
+    private float _timer;
 
-	private AnimancerState _animancerState;
-	private bool _triggered;
-	private float _timer;
-	private float _playbackSpeed;
+    private float _duration;
+    private AnimancerState _animancerState;
 
-	private void Awake()
-	{
-		_animancerState = Animancer.States.GetOrCreate(PillarClip);
-	}
+    protected override void OnFixedUpdate(float fixedDt)
+    {
+        if (!_isActive)
+        {
+            return;
+        }
 
-	protected override void OnFixedUpdate(float fixedDt)
-	{
-		if (!_triggered)
-		{
-			return;
-		}
+        if (_timer > 0f)
+        {
+            _timer -= fixedDt;
+            return;
+        }
+        
+        if (_animancerState == null)
+        {
+            SpriteRenderer.enabled = true;
+            _animancerState = Animancer.Play(PillarClip);
+        }
 
-		if (_timer > 0f)
-		{
-			_timer -= fixedDt;
-			return;
-		}
+        float baseSpeed = PillarClip.length / _duration;
+        _animancerState.Speed = baseSpeed * CurrentTimeScale;
 
-		if (!_animancerState.IsPlaying)
-		{
-			Animancer.Play(_animancerState);
-			_animancerState.Time = 0f;
-			SpriteRenderer.enabled = true;
-		}
+        if (_animancerState.NormalizedTime >= 1f)
+        {
+            if (Application.isEditor)
+            {
+                DestroyImmediate(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
 
-		_animancerState.Speed = _playbackSpeed * CurrentTimeScale;
-		if (_animancerState.NormalizedTime >= 1f)
-		{
-			_triggered = false;
-			SpriteRenderer.enabled = false;
-			Hitbox.enabled = false;
-			gameObject.SetActive(false);
-			Finished?.Invoke(this);
-		}
-	}
-
-	[Button, DisableInEditorMode]
-	public void Trigger(float duration, float direction = 1f, float delay = 0f)
-	{
-		Vector3 scale = transform.localScale;
-		scale.x = Mathf.Abs(scale.x) * direction;
-		transform.localScale = scale;
-
-		_triggered = true;
-		_timer = delay;
-		_playbackSpeed = PillarClip.length / Mathf.Max(duration, Time.fixedDeltaTime);
-		gameObject.SetActive(true);
-		SpriteRenderer.enabled = false;
-		Hitbox.enabled = false;
-	}
+    [Button]
+    public void Trigger(float duration, float direction = 1f, float delay = 0f)
+    {
+        _isActive = true;
+        transform.localScale = new(direction * transform.localScale.x, transform.localScale.y, transform.localScale.z);
+        SpriteRenderer.enabled = false;
+        
+        _timer = delay;
+        _duration = duration;
+    }
 }

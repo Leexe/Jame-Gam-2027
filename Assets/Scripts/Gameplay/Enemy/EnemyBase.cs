@@ -17,14 +17,13 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 	public Rigidbody2D Rb;
 	public Transform Root;
 	public HealthController Health;
-	public Collider2D EntityCollider;
 
 	[Header("EnemyBase Params")]
 	[Tooltip("Enemies with the same group id will all become alerted when one of them is alerted")]
 	public string GroupId;
 	public float DetectionRadius = 10f;
 
-	//
+    //
 
 	protected State CurrentState = State.Idle;
 	protected bool IsAlerted = false;
@@ -32,12 +31,12 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 
 	public bool CanBeHit => AcceptsHits;
 
-	// lifecycle
+    // lifecycle
 
 	private void Awake()
 	{
 		IsAlerted = false;
-		OnInit();
+        OnInit();
 	}
 
 	private void OnEnable()
@@ -50,57 +49,69 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 		AllEnemies.Remove(this);
 	}
 
-	// main virtual funcs
+    // main virtual funcs
 
-	protected virtual void OnInit() { }
+    protected virtual void OnInit()
+    {
 
-	protected override void OnFixedUpdate(float fixedDt) { }
+    }
 
-	protected virtual void OnTakeDamage(Bullet b) { }
+	protected override void OnFixedUpdate(float fixedDt)
+	{
 
-	protected virtual void OnAlert() { }
+	}
 
-	// private methods
+    protected virtual void OnTakeDamage(Bullet b)
+    {
+		
+    }
 
-	protected void ChangeState(State to)
+    protected virtual void OnAlert()
+    {
+
+    }
+
+    // private methods
+
+    protected void ChangeState(State to)
 	{
 		CurrentState = to;
 	}
 
-	protected bool PlayerInDetectionRange()
-	{
-		Vector2 playerPos = GameManager.Instance.Player.Rb.position;
-		return Vector2.Distance(playerPos, Rb.position) < DetectionRadius;
-	}
+    protected bool PlayerInDetectionRange()
+    {
+        Vector2 playerPos = GameManager.Instance.Player.Rb.position;
+        return Vector2.Distance(playerPos, Rb.position) < DetectionRadius;
+    }
 
-	protected float HorzDistFromPlayer()
-	{
-		Vector2 playerPos = GameManager.Instance.Player.Rb.position;
-		return Mathf.Abs(playerPos.x - Rb.position.x);
-	}
+    protected float HorzDistFromPlayer()
+    {
+        Vector2 playerPos = GameManager.Instance.Player.Rb.position;
+        return Mathf.Abs(playerPos.x - Rb.position.x);
+    }
 
-	protected float TowardPlayer()
-	{
-		Vector2 playerPos = GameManager.Instance.Player.Rb.position;
-		return playerPos.x > Rb.position.x ? 1f : -1f;
-	}
+    protected float TowardPlayer()
+    {
+        Vector2 playerPos = GameManager.Instance.Player.Rb.position;
+        return playerPos.x > Rb.position.x ? 1f : -1f;
+    }
 
-	protected bool WithinHorzRange(Vector2 range, float buffer = 0f)
-	{
-		float offset = HorzDistFromPlayer();
-		return offset >= range[0] - buffer && offset <= range[1] + buffer;
-	}
+    protected bool WithinHorzRange(Vector2 range, float buffer = 0f)
+    {
+        float offset = HorzDistFromPlayer();
+        return offset >= range[0] - buffer && offset <= range[1] + buffer;
+    }
 
 	protected void Face(float dir)
 	{
-		Root.localScale = new(Mathf.Sign(dir), Root.localScale.y, Root.localScale.z);
+        Root.localScale = new(Mathf.Sign(dir), Root.localScale.y, Root.localScale.z);
 	}
 
-	// public methods
+    // public methods
 
 	public void TakeDamage(Bullet b)
 	{
-		OnTakeDamage(b);
+        OnTakeDamage(b);
 	}
 
 	public void Alert(bool alertOthers = true)
@@ -108,7 +119,7 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 		if (!IsAlerted)
 		{
 			IsAlerted = true;
-			OnAlert();
+            OnAlert();
 
 			if (alertOthers && !string.IsNullOrWhiteSpace(GroupId))
 			{
@@ -123,11 +134,11 @@ public abstract partial class EnemyBase : TimeScaleBehaviour
 		}
 	}
 
-	// public so anims can trigger this as well.
-	public void FacePlayer()
-	{
+    // public so anims can trigger this as well.
+    public void FacePlayer()
+    {
 		Face(TowardPlayer());
-	}
+    }
 
 	//
 
