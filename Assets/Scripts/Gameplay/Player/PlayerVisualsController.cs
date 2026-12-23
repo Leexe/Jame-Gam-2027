@@ -165,6 +165,7 @@ public class PlayerVisualsController : MonoBehaviour
 	private void ShowDamageVfx(float _, float _2, float _3)
 	{
 		_hurtVfxTween.Stop();
+		AudioManager.Instance.PlayOneShot(FMODEvents.Instance.EnemyHurt_Sfx);
 		_hurtVfxTween = Tween
 			.Alpha(_hurtVfx, 1f, _hurtFadeInDuration)
 			.OnComplete(
@@ -227,9 +228,13 @@ public class PlayerVisualsController : MonoBehaviour
 		float fadeDuration = _playerSettings.HitStunDuration * (1 - _hurtHold) / 2;
 		return Sequence
 			.Create()
-			.Chain(Tween.Custom(_spriteGroup, Color.white, _hurtFlashColor, fadeDuration, (sg, color) => sg.Color = color))
+			.Chain(
+				Tween.Custom(_spriteGroup, Color.white, _hurtFlashColor, fadeDuration, (sg, color) => sg.Color = color)
+			)
 			.ChainDelay(_playerSettings.HitStunDuration * _hurtHold)
-			.Chain(Tween.Custom(_spriteGroup, _hurtFlashColor, Color.white, fadeDuration, (sg, color) => sg.Color = color));
+			.Chain(
+				Tween.Custom(_spriteGroup, _hurtFlashColor, Color.white, fadeDuration, (sg, color) => sg.Color = color)
+			);
 	}
 
 	private void StartDoubleJumpAfterimages()
