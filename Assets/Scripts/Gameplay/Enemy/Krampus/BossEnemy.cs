@@ -334,6 +334,8 @@ public partial class BossEnemy : EnemyBase
 		}
 	}
 
+	private void OnReset() { }
+
 	//
 
 	private void OnDrawGizmos()

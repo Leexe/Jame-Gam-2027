@@ -20,10 +20,12 @@ public class TransitionUI : MonoBehaviour
 
 	private void Start() => FadeIn();
 
-	public void FadeIn()
+	public void FadeIn(float speed = 1f)
 	{
 		_fadingOut = false;
-		_animancer.Play(_fadeIn).Time = 0f;
+		AnimancerState state = _animancer.Play(_fadeIn);
+		state.Time = 0f;
+		state.Speed = speed;
 	}
 
 	public void FadeOut(Action onComplete)
