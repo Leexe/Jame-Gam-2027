@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// The visual rotates, while the elements orbit without inheriting its rotation.
+// a spinning thing.
+// the children do not spin with it.
 [SelectionBase]
 public class SpinningAssembly : TimeScaleBehaviour
 {
@@ -15,7 +16,7 @@ public class SpinningAssembly : TimeScaleBehaviour
 	private float _spinRate;
 
 	[SerializeField]
-	[Tooltip("Optional line from the pivot to each orbiting element.")]
+	[Tooltip("Optional line from the pivot to each orbiting element")]
 	private LineRenderer _pivotLinePrefab;
 
 	private float _angle;
@@ -38,7 +39,6 @@ public class SpinningAssembly : TimeScaleBehaviour
 			_initialOffsets[i] = element.position - _visual.position;
 			if (_pivotLinePrefab)
 			{
-				// The pivot carries the line through the same rotation as the element.
 				LineRenderer line = Instantiate(_pivotLinePrefab, _visual.transform, false);
 				line.SetPosition(1, line.transform.InverseTransformPoint(element.transform.position));
 			}

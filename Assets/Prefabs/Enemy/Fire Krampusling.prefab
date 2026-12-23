@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 5912636195517561317}
   - component: {fileID: 6947307383091930627}
   m_Layer: 6
-  m_Name: Krampusling
+  m_Name: Fire Krampusling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

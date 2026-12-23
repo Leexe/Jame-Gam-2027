@@ -40,11 +40,8 @@ public sealed class KrampuslingEnemy : EnemyBase
 
 	private void Start()
 	{
-		var player = GameManager.Instance.Player;
-		if (player)
-		{
-			_player = player.GetComponent<PlayerController>();
-		}
+		MyCharacterController player = GameManager.Instance.Player;
+		_player = player.GetComponent<PlayerController>();
 	}
 
 	protected override void OnFixedUpdate(float fixedDt)
@@ -82,7 +79,6 @@ public sealed class KrampuslingEnemy : EnemyBase
 		}
 	}
 
-	// Animation event on the frame where the fireball hits the ground.
 	public void ReleaseWave()
 	{
 		if (CurrentState != State.Attacking || !CanTargetPlayer)
@@ -90,7 +86,6 @@ public sealed class KrampuslingEnemy : EnemyBase
 			return;
 		}
 
-		FacePlayer();
 		_wave.SpawnInDirection(Root.localScale.x);
 		_cooldown = _attackCooldown;
 	}
