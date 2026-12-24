@@ -15,6 +15,9 @@ public partial class BossEnemy : EnemyBase
 	public AfterImagesVfx AfterImages;
 
 	[SerializeField]
+	private GameObject _visual;
+
+	[SerializeField]
 	private IciclesAbility _icicles;
 
 	[SerializeField]
@@ -128,6 +131,8 @@ public partial class BossEnemy : EnemyBase
 
 	public void Spawn()
 	{
+		// A reset can interrupt the teleport while the body is hidden.
+		_visual.SetActive(true);
 		gameObject.SetActive(true);
 		AcceptsHits = false;
 		EntityCollider.enabled = false;

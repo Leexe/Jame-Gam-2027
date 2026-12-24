@@ -1216,6 +1216,7 @@ MonoBehaviour:
   - {fileID: 229642752}
   VisualSpriteGroup: {fileID: 1260510428}
   AfterImages: {fileID: 1903110536}
+  _visual: {fileID: 1374185891}
   _icicles: {fileID: 926571199}
   _firePillars: {fileID: 926571195}
   _platforms: {fileID: 926571197}
