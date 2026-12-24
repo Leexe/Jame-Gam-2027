@@ -425,7 +425,7 @@ PrefabInstance:
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     - target: {fileID: 3689892896684729110, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: '_checkPoints.Array.data[0]'
       value: 
@@ -465,7 +465,7 @@ PrefabInstance:
     - target: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8886027827119735462, guid: dfb4e4b44f4ae4e92984842bc209562e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -502,7 +502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
   SlowedScale: 0
   _patterns:
-  - {fileID: 11400000, guid: 9f89f8528c85848a794af3b9ffd7aa1c, type: 2}
+  - {fileID: 0}
   _shootPoints:
   - {fileID: 952724354}
   _team: 1

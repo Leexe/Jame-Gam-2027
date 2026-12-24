@@ -470,7 +470,7 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
-  _initVisualization: 1
+  _initVisualization: 0
 --- !u!1 &6926856024392771295
 GameObject:
   m_ObjectHideFlags: 0
